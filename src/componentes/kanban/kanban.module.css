@@ -1,0 +1,126 @@
+/* Três planos: a coluna fica um passo atrás, e o cartão, na frente dela. */
+.kanban { --_plano: var(--g-kanban-plane, color-mix(in oklab, var(--g-surface-2) 60%, var(--g-bg))); position: relative; box-sizing: border-box; min-width: 0; color: var(--g-text); font: var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.kanban:focus { outline: none; }
+.kanban:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+/* position: o texto só para leitor de tela rola junto, em vez de alargar a página. */
+.colunas { position: relative; display: flex; align-items: flex-start; gap: var(--g-kanban-gap, 12px); height: 100%; padding-bottom: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+.coluna {
+  --_cor: var(--g-kanban-color, var(--g-accent));
+  box-sizing: border-box; flex: 1 0 min(var(--g-kanban-column, 272px), 82%); min-width: 0; max-width: var(--g-kanban-column-max, 360px); max-height: 100%; display: flex; flex-direction: column;
+  border: 1px solid var(--g-border); border-radius: var(--g-radius-lg); background: var(--_plano);
+  transition: border-color var(--g-fast) var(--g-ease-standard), opacity var(--g-fast) var(--g-ease-standard);
+}
+.coluna[data-alvo] { border-color: var(--_cor); }
+.coluna[data-fechada] { opacity: 0.5; }
+.cabecalho { flex: none; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 10px 12px 6px 16px; }
+.titulo { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.contagem { flex: none; padding: 0 7px; border-radius: calc(999px * var(--g-round)); background: var(--g-surface-2); color: var(--g-muted); font-size: var(--g-fs-xs); line-height: 20px; font-variant-numeric: tabular-nums; }
+.contagem[data-cheia] { color: var(--g-warning); }
+.acoes { flex: none; margin-inline-start: auto; }
+/* position: as posições dos cartões são medidas a partir da lista. */
+.lista { position: relative; flex: 1 1 auto; min-height: 56px; margin: 0; padding: 4px 8px 0; list-style: none; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+.vazia { margin: -56px 0 0; padding: 14px 16px 18px; color: var(--g-muted); font-size: var(--g-fs-sm); text-align: center; pointer-events: none; }
+
+/* translate é só de `deslizar` e da cópia: aqui não pode haver transição nela. */
+.cartao {
+  position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-raised);
+  -webkit-touch-callout: none; transition: border-color var(--g-fast) var(--g-ease-standard), box-shadow var(--g-fast) var(--g-ease-standard), opacity var(--g-fast) var(--g-ease-standard);
+}
+/* Margem embaixo em todos, e não `li + li`: com ele, tirar um cartão refaz o estilo da coluna inteira. */
+.lista > li { margin: 0 0 var(--g-kanban-card-gap, 8px); }
+.conteudo { flex: 1 1 0; min-width: 0; padding: 10px 0 10px 12px; overflow-wrap: anywhere; }
+.alca {
+  flex: none; display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; margin: 6px 6px 0 2px; padding: 0; border: 0; border-radius: var(--g-radius-sm);
+  background: none; color: var(--g-muted); cursor: grab; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.alca:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 0; }
+.alca[aria-disabled="true"] { cursor: progress; }
+@media (hover: hover) and (pointer: fine) {
+  .cartao { cursor: grab; }
+  .cartao:hover { border-color: var(--g-control-border); }
+  .alca:hover:not([aria-disabled="true"]) { background: var(--g-surface-2); color: var(--g-text); }
+}
+.cartao[data-pego] { border-color: var(--g-accent); box-shadow: var(--g-shadow-float); }
+.cartao[data-pego] .alca { color: var(--g-accent); }
+.cartao[aria-busy] { opacity: 0.6; cursor: progress; }
+/* O lugar aberto para o cartão que está na mão. */
+.cartao[data-vaga] { border-style: dashed; background: var(--g-accent-soft); box-shadow: none; }
+.cartao[data-vaga] > * { visibility: hidden; }
+/* Pela opacidade: escondido, o botão perderia o foco enquanto a cópia voa. */
+.cartao[data-oculto] > * { opacity: 0; }
+.cartao[data-oculto] { border-color: transparent; background: none; }
+.copia { position: fixed; inset: 0 auto auto 0; z-index: var(--g-z-menu); color: var(--g-text); font: var(--g-fs-md)/var(--g-leading) var(--g-font); border-color: var(--g-accent); box-shadow: var(--g-shadow-float); pointer-events: none; }
+/* Por cima de tudo durante o arraste: dá o cursor e impede selecionar texto, sem refazer o estilo de cada cartão. */
+.cortina { position: fixed; inset: 0; z-index: 71; cursor: grabbing; user-select: none; -webkit-user-select: none; }
+/* O que só aparece quando se pede: cor, resumo, recolher, sugestão, pé e faixa. */
+.cor { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--_cor); }
+.proprio { flex: 1 1 auto; min-width: 0; }
+.dobra { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted); cursor: pointer; }
+.cabecalho .dobra { margin-inline-start: auto; }
+.acoes + .dobra, .coluna[data-recolhida] .dobra { margin-inline-start: 0; }
+.coluna[data-recolhida] { flex: 0 0 52px; }
+.coluna[data-recolhida] .cabecalho { flex-direction: column; padding: 8px 4px 16px; }
+.coluna[data-recolhida] .dobra { order: -1; }
+.coluna[data-recolhida] :is(.titulo, .contagem) { writing-mode: vertical-rl; }
+.coluna[data-recolhida] .contagem { padding: 7px 0; }
+.resumo { flex: none; padding: 0 16px 10px; font-size: var(--g-kanban-summary-size, 21px); font-weight: 600; letter-spacing: -0.03em; }
+.barra { display: block; height: 3px; margin-top: 8px; overflow: hidden; border-radius: 3px; background: var(--g-surface-2); }
+.barra i { display: block; height: 100%; border-radius: 3px; background: var(--_cor); transform-origin: 0 50%; transition: transform var(--g-spring-slow) var(--g-ease-spring); }
+.lugar { display: flex; align-items: center; box-sizing: border-box; min-height: 40px; padding: 6px 12px; border: 1px dashed color-mix(in oklab, var(--_cor) 60%, transparent); border-radius: var(--g-radius); color: var(--g-muted); font-size: var(--g-fs-sm); overflow-wrap: anywhere; }
+.sugestao { flex: 1 0 100%; box-sizing: border-box; min-width: 0; margin: 0 6px 6px; padding: 10px 10px 4px; border-radius: var(--g-radius-sm); background: var(--g-fill); font-size: var(--g-fs-sm); overflow-wrap: anywhere; cursor: default; }
+.lista .sugestao, .copia .sugestao { flex-basis: calc(100% - 12px); }
+.sugestao p { margin: 0 0 2px; }
+.decidir { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.acao { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-text); font: 600 var(--g-fs-sm)/var(--g-leading) var(--g-font); text-align: start; cursor: pointer; }
+.acao[data-leve] { color: var(--g-muted); font-weight: 500; }
+:is(.acao, .adicionar)[aria-disabled] { color: var(--g-muted); cursor: not-allowed; opacity: 0.6; }
+.adicionar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0 8px 8px; padding: 0 10px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted); font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); cursor: pointer; }
+.rodape { flex: none; padding: 4px 16px 12px; color: var(--g-muted); font-size: var(--g-fs-sm); }
+.cartao[data-espera] { height: 84px; opacity: 0.7; pointer-events: none; }
+.cartao[data-espera]::before { content: ""; width: 55%; height: 10px; margin: 16px 14px; border-radius: calc(5px * var(--g-round)); background: var(--g-surface-2); }
+:is(.dobra, .acao, .adicionar):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .dobra:hover, .adicionar:hover:not([aria-disabled]) { background: var(--g-surface-2); color: var(--g-text); } .acao:hover:not([aria-disabled]) { color: var(--g-accent); } }
+/* Sem altura própria: fica sobre o pé do quadro, à vista enquanto a página rola, e não empurra nada. */
+.faixa { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: flex-end; justify-content: center; height: 0; pointer-events: none; }
+.faixa[data-destinos] { display: none; }
+.aviso {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: calc(100% - 16px); padding: 6px 6px 6px 16px; border-radius: calc(18px * var(--g-round));
+  font-size: var(--g-fs-sm); pointer-events: auto; animation: chegar var(--g-enter) var(--g-ease);
+}
+.aviso > span { flex: 1 1 0; min-width: min(160px, 50%); overflow-wrap: anywhere; }
+@keyframes chegar { from { opacity: 0; transform: translateY(calc(8px * var(--g-shift))); } }
+/* Fora da tela, o cartão nem é diagramado. */
+.kanban[data-muitos] .cartao:not([data-pego]) { content-visibility: auto; contain-intrinsic-block-size: auto var(--g-kanban-card, 96px); }
+
+/* O quadro de negócios: colunas abertas, sobre o painel. */
+.kanban[data-appearance] { --_raio: calc(16px * var(--g-round)); --_folga: var(--g-kanban-padding, 16px); padding: var(--_folga); }
+.kanban:is([data-appearance="panel"], [data-appearance="flat"]) { background: var(--_plano); }
+.kanban[data-appearance="none"] { --_folga: 0px; }
+/* As colunas rolam até a borda do painel, e não até a folga dele. */
+[data-appearance] .colunas { align-items: stretch; gap: var(--g-kanban-gap, 14px); margin-inline: calc(-1 * var(--_folga)); padding: 0 var(--_folga); scroll-padding-inline: var(--_folga); }
+[data-appearance] .coluna { margin: 0; max-width: var(--g-kanban-column-max, none); border-color: transparent; background: none; }
+[data-appearance] .cabecalho { padding: 4px 8px 0; }
+[data-appearance] .contagem { padding: 0; background: none; font-size: var(--g-fs-sm); }
+[data-appearance] .resumo { padding: 0 8px 8px; }
+[data-appearance] .lista { margin-top: 4px; padding: 0; border-radius: var(--_raio); transition: background-color var(--g-fast) var(--g-ease-standard); }
+[data-appearance] .coluna[data-alvo] .lista, [data-appearance] .coluna[data-alvo][data-recolhida] { background: color-mix(in oklab, var(--_cor) 7%, transparent); }
+[data-appearance] .coluna[data-recolhida] { border: 1px solid var(--g-border); border-radius: var(--_raio); }
+[data-appearance] .adicionar { margin: 6px 0 0; }
+[data-appearance] .rodape { padding: 8px 8px 0; }
+[data-appearance] .lugar { border-radius: var(--_raio); }
+[data-appearance] .cartao, .copia[data-appearance] { border-radius: calc(16px * var(--g-round)); }
+/* Ao levar o cartão à vista, a faixa não o cobre. */
+[data-appearance] .cartao { scroll-margin-block: 12px 76px; }
+[data-appearance] .conteudo { padding: 12px 0 12px 13px; }
+[data-appearance] .sugestao { border-radius: calc(12px * var(--g-round)); }
+[data-appearance] .cartao[data-vaga] { border: 1px solid color-mix(in oklab, var(--_cor) 45%, transparent); background: color-mix(in oklab, var(--_cor) 10%, transparent); }
+@media (max-width: 600px) {
+  [data-appearance] .colunas { scroll-snap-type: x mandatory; scrollbar-width: none; }
+  /* Solto durante o arraste: o encaixe brigaria com a rolagem da borda. */
+  .colunas[data-mexendo] { scroll-snap-type: none; }
+  [data-appearance] .coluna { scroll-snap-align: start; }
+}
+@media (pointer: coarse), (max-width: 600px) { .faixa[data-destinos] { display: flex; } .faixa[data-destinos] .aviso > span { flex: 1 0 100%; } }
+@media (pointer: coarse) { .alca, .dobra { width: 44px; height: 44px; margin: 0; } .acao, .adicionar { min-height: 44px; min-width: 44px; } .cartao { user-select: none; -webkit-user-select: none; } }
+@media (forced-colors: active) { .cartao[data-pego], .coluna[data-alvo] { border-color: Highlight; } .cor, .barra i { forced-color-adjust: none; } }
+@media (prefers-reduced-motion: reduce) { .barra i { transition: none; } }

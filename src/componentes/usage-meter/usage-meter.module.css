@@ -1,0 +1,34 @@
+.raiz { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); font-variant-numeric: tabular-nums; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 26px; font-size: var(--g-fs-md); font-weight: 500; }
+.topo > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.situacao { flex: none; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 10px 0 16px; color: var(--g-muted-strong); }
+.grande { color: var(--g-text); font: 500 26px/1.35 var(--g-font); letter-spacing: -0.02em; }
+.barra { position: relative; height: 14px; }
+.track { position: absolute; inset: 0; overflow: hidden; border-radius: var(--g-radius-pill); background: var(--g-surface-2); }
+/* Uma cor só, mais apagada a cada categoria. Cada trecho termina 2 px antes do seguinte. */
+.segment, .legenda i { --_cor: color-mix(in oklab, var(--g-action) max(18%, 100% - var(--_i) * 42% + var(--_i) * var(--_i) * 5%), var(--g-surface-2)); background: var(--_cor); }
+.segment { position: absolute; inset-block: 0; width: max(1px, calc(var(--_w) - 2px)); transition: opacity var(--g-fast) var(--g-ease-standard), width var(--g-spring-slow) var(--g-ease), inset-inline-start var(--g-spring-slow) var(--g-ease); }
+.segment[data-ultimo] { width: var(--_w); }
+.raiz[data-realce] .segment:not([data-highlight]) { opacity: 0.4; }
+.excesso { position: absolute; inset-block: 0; inset-inline-end: 0; background: repeating-linear-gradient(-45deg, var(--g-surface) 0 2px, transparent 2px 6px); pointer-events: none; opacity: 0.7; }
+.end { position: absolute; inset-block: 0; width: 3px; background: var(--g-accent-strong); pointer-events: none; transition: inset-inline-start var(--g-spring-slow) var(--g-ease); }
+.end[data-limite] { inset-block: -5px; width: 2px; margin-inline-start: -1px; border-radius: 2px; background: var(--g-text); }
+
+.legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 45%), 1fr)); gap: 2px 8px; margin: 18px 0 0 -8px; }
+.legenda > button {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: center; align-content: start; gap: 2px 6px; box-sizing: border-box; margin: 0; padding: 7px 8px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted-strong); font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--g-fast) var(--g-ease-standard), opacity var(--g-fast) var(--g-ease-standard);
+}
+.legenda > button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.legenda > button[data-highlight] { background: var(--g-surface-2); color: var(--g-text); }
+.raiz[data-realce] .legenda > button:not([data-highlight]) { opacity: 0.6; }
+.legenda i { width: 10px; height: 10px; border-radius: 3px; }
+.legenda i[data-livre] { box-sizing: border-box; border: 1px solid var(--g-control-border); background: none; }
+.alerta { margin-inline-start: -1px; color: var(--g-danger); }
+.rotulo { min-width: 0; overflow-wrap: anywhere; }
+.valor { grid-column: 2; }
+.valor b { color: var(--g-text); font-size: var(--g-fs-md); font-weight: 500; }
+@media (pointer: coarse) { .legenda > button { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .segment, .end { transition-property: opacity; } }
+@media (forced-colors: active) { .track { border: 1px solid CanvasText; } .segment, .legenda i:not([data-livre]), .end { forced-color-adjust: none; } .legenda > button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

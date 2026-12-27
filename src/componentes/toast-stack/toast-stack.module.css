@@ -1,0 +1,38 @@
+.raiz { position: fixed; z-index: var(--g-z-toast); inset: auto 0 0; display: flex; justify-content: flex-end; box-sizing: border-box; padding: 16px 16px calc(16px + var(--g-bottom-bar, 0px) + env(safe-area-inset-bottom, 0px)); color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); pointer-events: none; }
+.raiz:focus { outline: none; }
+.raiz[data-contained] { position: absolute; padding-bottom: 16px; }
+.raiz[data-position="bottom-center"] { justify-content: center; }
+.raiz[data-position="bottom-left"] { justify-content: flex-start; }
+.raiz > ol { position: relative; box-sizing: border-box; width: min(360px, 100%); margin: 0; padding: 0; list-style: none; }
+.raiz:has(li) > ol { pointer-events: auto; }
+/* Entre um aviso e outro, com a pilha aberta, o mouse continua dentro dela. */
+.raiz > ol[data-expanded="false"]::before { content: ""; position: absolute; inset: -22px 0 0; }
+/* --_lugar: 0 é o da frente. --_acima: quanto os avisos da frente ocupam com a pilha aberta. */
+.aviso {
+  position: absolute; inset: auto 0 0; transform-origin: 50% 0; opacity: 0;
+  translate: 0 calc(var(--_lugar) * -14px); scale: calc(1 - var(--_lugar) * 0.05);
+  transition: opacity var(--g-enter) var(--g-ease), translate var(--g-spring-slow) var(--g-ease-spring), scale var(--g-spring-slow) var(--g-ease-spring);
+}
+.aviso[data-visivel] { opacity: 1; }
+.aviso[data-expanded="true"] { translate: 0 calc(var(--_acima) * -1); scale: 1; }
+.aviso[data-saindo] { opacity: 0; scale: calc(1 - 0.05 * var(--g-shift)); transition-duration: var(--g-exit); transition-timing-function: var(--g-ease-standard); pointer-events: none; }
+@starting-style { .aviso[data-front="true"] { opacity: 0; translate: 0 calc(24px * var(--g-shift)); } }
+.caixa { box-sizing: border-box; overflow: hidden; border-radius: var(--g-radius-lg); }
+/* Atrás do primeiro, os outros têm a altura dele e escondem o texto. */
+.aviso:not([data-front="true"], [data-expanded="true"]) > .caixa { height: var(--_frente); }
+.conteudo { --_x: 28px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 48px; padding: 9px 9px 9px 14px; transition: opacity var(--g-fast) var(--g-ease-standard); }
+.conteudo:not([data-solto]) { opacity: 0; }
+.icone { flex: none; }
+.icone [data-type] { --_giro: 16px; display: grid; place-items: center; width: 18px; height: 18px; color: var(--g-info); }
+.icone [data-type="success"] { color: var(--g-success); }
+.icone [data-type="warning"] { color: var(--g-warning); }
+.icone [data-type="error"] { color: var(--g-danger); }
+.icone [data-type="loading"] { color: var(--g-muted); }
+.texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.texto > p { margin: 0; font-weight: 500; }
+.texto > p + p { color: var(--g-muted-strong); font-size: var(--g-fs-xs); font-weight: 400; }
+.conteudo > button[class] { flex: none; }
+.raiz .texto + button:not(:last-child) { border-color: transparent; background: var(--g-fill); }
+.raiz:focus-visible .aviso[data-front="true"] > .caixa { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+@media (pointer: coarse) { .conteudo { --_x: 44px; padding-block: 6px; } }
+@media (prefers-reduced-motion: reduce) { .aviso { transition-property: opacity; } }

@@ -1,0 +1,14 @@
+.titulo { margin: 0; font: inherit; overflow-wrap: anywhere; }
+.parte { display: inline-block; }
+[data-variant="line"] .parte { display: block; }
+.titulo[data-phase="espera"] .parte { opacity: 0; }
+.titulo[data-phase="entra"] .parte { animation: surgir var(--g-spring-slow) var(--g-ease) calc(var(--i) * var(--passo, 50ms)) backwards; }
+[data-variant="word"], [data-variant="line"] { --sobe: 0.5em; }
+[data-variant="line"] { --passo: 90ms; }
+[data-variant="blur"] { --sobe: 0.2em; --nevoa: 8px; }
+[data-variant="tracking"] { --aperto: -0.06em; }
+.titulo[data-variant="wipe"][data-phase="entra"] .parte { animation-name: abrir; animation-duration: calc(var(--g-spring-slow) * 2); }
+@keyframes surgir { from { opacity: 0; translate: 0 calc(var(--sobe, 0px) * var(--g-shift)); filter: blur(var(--nevoa, 0px)); letter-spacing: var(--aperto, normal); } }
+/* Para fora da caixa em cima e embaixo, para não cortar acento. */
+@keyframes abrir { from { clip-path: inset(-0.2em 100% -0.2em 0); } to { clip-path: inset(-0.2em 0); } }
+@media (prefers-reduced-motion: reduce) { .titulo[data-phase] .parte { animation: none; opacity: 1; } }

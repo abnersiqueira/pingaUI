@@ -1,0 +1,39 @@
+.raiz { box-sizing: border-box; width: 100%; container-type: inline-size; overflow: hidden; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.topo { display: grid; gap: 14px; padding: 24px 20px 18px; border-bottom: 1px solid var(--g-divider); }
+.topo > h2 { margin: 0; font: 600 var(--g-fs-xl)/var(--g-leading-title) var(--g-font); letter-spacing: -0.015em; }
+.topo > div { display: grid; justify-items: start; gap: 6px; }
+.topo small { color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+.filtro { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 20px; border-bottom: 1px solid var(--g-divider); color: var(--g-muted-strong); }
+.filtro > span { font-variant-numeric: tabular-nums; }
+.linha { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--g-divider); }
+.linha > * { box-sizing: border-box; min-width: 0; padding: 12px 14px; overflow-wrap: anywhere; }
+.linha > * + * { border-inline-start: 1px solid var(--g-divider); }
+[id] > .linha { animation: entra var(--g-enter) var(--g-ease) backwards; }
+@keyframes entra { from { opacity: 0; } }
+.recurso { display: flex; align-items: center; gap: 8px; padding-inline-start: 20px !important; }
+.recurso > svg { flex: none; color: var(--g-muted-strong); }
+.planos > .recurso { align-items: flex-end; color: var(--g-muted-strong); }
+.plano { display: grid; align-content: start; gap: 10px; padding-block: 16px !important; }
+.plano > h3, .plano > p { margin: 0; }
+.plano > h3 { font: 500 var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.plano strong { font-size: var(--g-fs-xl); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; white-space: nowrap; }
+.plano p > span { color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+.plano > button { width: 100%; padding-inline: 8px; }
+.linha [data-nao] { color: var(--g-muted); }
+.linha [role="cell"] > span:last-child { display: inline-flex; align-items: center; gap: 6px; }
+.linha [role="cell"] svg { flex: none; color: var(--g-success); }
+.dono { display: none; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 48px; margin-top: -1px; padding: 0 8px 0 20px; border-top: 1px solid var(--g-divider); color: var(--g-muted); font-size: var(--g-fs-xs); }
+.seta { transition: rotate var(--g-spring) var(--g-ease-spring); }
+[aria-expanded="true"] > .seta { rotate: 180deg; }
+@container (min-width: 700px) { .topo { grid-template-columns: 1fr auto; align-items: start; } .topo > div { justify-items: end; } .linha > * { padding-inline: 20px; } }
+/* Estreito: o nome do recurso ocupa a linha, e cada valor diz de que plano é. */
+@container (max-width: 499px) {
+  .linha { grid-template-columns: 1fr 1fr; }
+  .linha > .recurso { grid-column: 1 / -1; padding-block: 12px 4px; }
+  .linha > .recurso + * { border-inline-start: 0; padding-inline-start: 20px; }
+  .planos > .recurso { display: none; }
+  .planos > :nth-child(2) { border-inline-start: 0; padding-inline-start: 20px; }
+  .linha:not(.planos) > :not(.recurso) { padding-block: 0 12px; border-inline-start: 0; }
+  .dono { display: block; }
+}

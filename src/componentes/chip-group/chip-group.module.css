@@ -1,0 +1,15 @@
+.grupo { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; font: 500 var(--g-fs-sm)/1.2 var(--g-font); }
+.ficha {
+  display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-height: 32px; margin: 0; padding: 0 12px; border: 1px solid var(--g-border); border-radius: var(--g-radius-pill);
+  background: var(--g-surface); color: var(--g-muted-strong); font: inherit; text-align: start; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ficha:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.ficha[aria-pressed="true"] { border-color: color-mix(in oklab, var(--g-accent) 40%, transparent); background: var(--g-accent-soft); }
+/* O visto abre lugar para si; ao sair, fecha. */
+.visto { display: grid; flex: none; width: 0; overflow: hidden; color: var(--g-accent); opacity: 0; transition: width var(--g-spring) var(--g-ease-spring), opacity var(--g-fast) var(--g-ease-standard); }
+.visto > svg { width: 14px; height: 14px; }
+[aria-pressed="true"] > .visto { width: 20px; margin-inline-start: -2px; opacity: 1; }
+.mais { border-style: dashed; }
+@media (hover: hover) and (pointer: fine) { .ficha[aria-pressed="true"]:hover { background: var(--g-accent-soft-hover); } .ficha:not([aria-pressed="true"]):hover { border-color: var(--g-control-border); color: var(--g-text); } }
+@media (pointer: coarse) { .ficha { min-height: 44px; padding-inline: 16px; } }
+@media (forced-colors: active) { .ficha[aria-pressed="true"] { border: 2px solid Highlight; } }

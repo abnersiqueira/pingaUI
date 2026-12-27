@@ -1,0 +1,46 @@
+.raiz { box-sizing: border-box; width: 100%; container-type: inline-size; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+.raiz :is(p, h2, h3, ul) { margin: 0; padding: 0; }
+.dentro { box-sizing: border-box; max-width: 720px; margin-inline: auto; padding: 32px 20px; }
+.topo { display: grid; gap: 10px; margin-bottom: 20px; text-align: center; text-wrap: balance; }
+.topo > h2 { font: 600 var(--g-fs-xl)/var(--g-leading-title) var(--g-font); letter-spacing: -0.015em; }
+.topo > p { color: var(--g-muted-strong); }
+.lista { border-top: 1px solid var(--g-divider); list-style: none; }
+.lista > li { border-bottom: 1px solid var(--g-divider); }
+.lista button { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 52px; margin: 0; padding: 10px 4px; border: 0; border-radius: var(--g-radius-sm); background: none; color: inherit; font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lista button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.lista button > span { flex: 1; min-width: 0; }
+.lista button > svg { flex: none; color: var(--g-muted-strong); transition: rotate var(--g-spring) var(--g-ease-spring), color var(--g-fast) var(--g-ease-standard); }
+.lista [data-aberta] button > svg { color: var(--g-accent-strong); }
+.lista [data-aberta] .sinal { rotate: 45deg; }
+.resposta { padding: 0 34px 20px; color: var(--g-muted-strong); }
+.resposta > p { max-width: 62ch; text-wrap: pretty; }
+.previa { padding: 0 34px 14px !important; color: var(--g-muted); }
+.ajuda { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 12px 12px 12px 18px; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); }
+.ajuda > p { display: grid; min-width: 0; }
+.ajuda strong { font-weight: 500; }
+.ajuda > p > span { color: var(--g-muted); }
+.ajuda > :last-child { flex: none; }
+.busca { display: grid; gap: 8px; margin-bottom: 20px; }
+.busca > p { color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+.nada { display: grid; justify-items: center; gap: 12px; padding: 32px 16px; border-block: 1px solid var(--g-divider); color: var(--g-muted-strong); text-align: center; }
+.lado > .topo { text-align: start; }
+.assuntos { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 4px; }
+.assuntos > button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; min-height: 38px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted-strong); font: 500 var(--g-fs-sm) var(--g-font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.assuntos > button[aria-pressed="true"] { color: var(--g-accent-strong); }
+.assuntos > button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+.assuntos small { color: var(--g-muted); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; }
+.troca { min-width: 0; animation: entra var(--g-enter) var(--g-ease) backwards; }
+@keyframes entra { from { opacity: 0; translate: 0 calc(6px * var(--g-shift)); } }
+.raiz[data-variant="columns"] .dentro { display: grid; gap: 20px; max-width: 1040px; }
+.raiz[data-variant="columns"] .lado > .ajuda { margin-top: 16px; }
+.mostra { display: grid; justify-items: center; gap: 12px; width: 100%; }
+@container (min-width: 780px) {
+  .raiz[data-variant="columns"] .dentro { grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
+  .assuntos { flex-direction: column; }
+  .raiz[data-variant="columns"] .ajuda { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .topo > h2 { font-size: var(--g-fs-2xl); }
+}
+@media (hover: hover) and (pointer: fine) { .lista button:hover > svg, .assuntos > button:hover { color: var(--g-text); } }
+@media (pointer: coarse) { .assuntos > button { min-height: 44px; } }
+@media (forced-colors: active) { .assuntos > button[aria-pressed="true"] { outline: 2px solid Highlight; } }
+.assuntos .marcada { background: var(--g-selected); }

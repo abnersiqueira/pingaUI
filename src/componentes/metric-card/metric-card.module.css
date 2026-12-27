@@ -1,0 +1,25 @@
+.cartao {
+  position: relative; box-sizing: border-box; container-type: inline-size; display: flex; flex-direction: column; gap: var(--g-space-4); min-width: 0; min-height: 160px; padding: var(--g-space-5); overflow: clip;
+  border: 1px solid var(--g-panel-line); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round)); background: var(--g-surface); color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font);
+}
+.cartao:focus { outline: none; }
+.cartao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.rotulo { display: flex; align-items: center; gap: var(--g-space-2); min-height: 22px; color: var(--g-muted-strong); }
+.text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.icone { flex: none; display: grid; }
+.icone svg { width: 16px; height: 16px; }
+.variacao { flex: none; display: inline-flex; align-items: center; gap: 4px; max-width: 60%; padding: 2px 8px; border: 1px solid color-mix(in oklab, var(--_tom) 22%, transparent); border-radius: var(--g-radius-pill); background: color-mix(in oklab, var(--_tom) 9%, transparent); color: var(--_tom); font: 500 var(--g-fs-xs)/16px var(--g-font); font-variant-numeric: tabular-nums; }
+.meio { display: flex; align-items: center; justify-content: space-between; gap: var(--g-space-4); margin-block: auto; }
+.numero { flex: 1 1 auto; min-width: 0; min-height: 38px; display: flex; align-items: center; font: 500 clamp(16px, 12cqi, 32px)/1.2 var(--g-font); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.numero > span:first-child:not([class*="srOnly"]) { min-width: 0; }
+.espera { width: 52%; height: 28px; border-radius: var(--g-radius-sm); background: var(--g-fill); animation: respirar 1.8s ease-in-out 150ms infinite alternate; }
+.grafico { flex: 0 1 45%; min-width: 0; }
+.contexto { margin: 0; color: var(--g-muted); font-size: var(--g-fs-xs); overflow-wrap: anywhere; }
+.falha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--g-space-2); color: var(--g-danger); overflow-wrap: anywhere; }
+.falha span { min-width: 0; }
+/* Atualizando: uma linha fina corre no alto, e o número antigo fica. */
+.cartao[data-state="refreshing"]::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--g-accent), transparent) 0 / 40% 100% no-repeat; animation: correr 1.2s linear infinite; }
+@container (max-width: 149px) { .grafico { display: none; } }
+@keyframes respirar { to { opacity: 0.45; } }
+@keyframes correr { from { background-position: -70% 0; } to { background-position: 170% 0; } }
+@media (prefers-reduced-motion: reduce) { .espera { animation: none; } .cartao[data-state="refreshing"]::before { animation: none; background: var(--g-accent); } }

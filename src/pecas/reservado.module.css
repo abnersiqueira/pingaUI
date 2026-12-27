@@ -1,0 +1,4 @@
+.reservado { display: inline-grid; justify-items: center; }
+/* Pelo CSS: escrito na página, o leitor de tela e a busca achariam o texto. */
+.reservado > span { height: 0; overflow: hidden; visibility: hidden; }
+.reservado > span::before { content: attr(data-largo); }

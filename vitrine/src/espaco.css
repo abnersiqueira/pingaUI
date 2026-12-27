@@ -1,0 +1,2 @@
+/* Fundo da vitrine; não faz parte do pacote. Liso, para não mudar a cor de nenhum exemplo. */
+body { margin: 0; min-height: 100vh; color: var(--g-text); font-family: var(--g-font); background: var(--g-bg); }

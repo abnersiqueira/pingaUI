@@ -1,0 +1,4 @@
+.painel { width: 330px; padding: 10px; }
+.pe { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--g-divider); }
+.pe > span { flex: 1; min-width: 0; color: var(--g-muted-strong); font-size: var(--g-fs-xs); text-align: end; }
+@media not (pointer: coarse) { .painel [role="rowgroup"][role] { --_casa: 40px; } }

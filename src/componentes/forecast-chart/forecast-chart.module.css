@@ -1,0 +1,16 @@
+.desenho path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.desenho .grade { stroke: color-mix(in oklab, var(--g-border) 75%, transparent); }
+.desenho .zero { stroke: var(--g-control-border); }
+.desenho .area { fill: var(--_real); fill-opacity: var(--g-forecast-chart-area, 0.1); }
+.desenho .faixa { fill: var(--_real); fill-opacity: var(--g-forecast-chart-range, 0.14); }
+.realizado { stroke: var(--_real); stroke-width: var(--g-forecast-chart-line, 2.25px); }
+.previsao { stroke: var(--_previsao); stroke-width: 2px; stroke-dasharray: 0.1 6; }
+.meta { stroke: var(--_meta); stroke-width: 1.75px; stroke-dasharray: 8 6; }
+.anterior { stroke: var(--_anterior); stroke-width: 1.25px; }
+.cursor { stroke: var(--g-control-border); }
+.ponto { r: var(--g-forecast-chart-point, 4px); fill: var(--g-text); stroke: var(--g-panel); stroke-width: 2px; }
+.hoje { fill: var(--_real); stroke: var(--g-panel); stroke-width: 1.5px; }
+.cortina { transition: transform var(--g-spring-slow) var(--g-ease-standard); }
+.saindo { animation: saindo var(--g-enter) var(--g-ease-standard) forwards; }
+@keyframes saindo { to { opacity: 0; } }
+@media (forced-colors: active) { .previsao, .anterior { stroke: CanvasText; } }

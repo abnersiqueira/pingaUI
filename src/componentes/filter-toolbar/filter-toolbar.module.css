@@ -1,0 +1,24 @@
+.raiz { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 9px 14px; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); outline: none; background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.fichas, .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.fichas { flex: 1 1 auto; }
+.acoes { margin-inline-start: auto; }
+.ficha { display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-height: 32px; padding-inline-start: 12px; border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); background: var(--g-fill); transition: opacity var(--g-enter) var(--g-ease), scale var(--g-spring) var(--g-ease-spring); }
+@starting-style { .ficha { opacity: 0; scale: 0.92; } }
+.nome { min-width: 0; overflow: hidden; color: var(--g-muted-strong); text-overflow: ellipsis; white-space: nowrap; }
+.nome > strong { color: var(--g-text); font-weight: 500; }
+.tirar { position: relative; display: grid; flex: none; place-items: center; width: 32px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-pill); background: none; color: var(--g-muted-strong); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tirar:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.vazio { color: var(--g-muted); }
+.painel { box-sizing: border-box; width: max-content; min-width: 240px; max-width: min(320px, calc(100vw - 16px)); padding: 5px; font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.nivel { animation: entra var(--g-enter) var(--g-ease) backwards; --_de: -10px; }
+.nivel[data-fundo] { --_de: 10px; }
+@keyframes entra { from { opacity: 0; translate: calc(var(--_de) * var(--g-shift)) 0; } }
+.linha { margin: 0; border: 0; }
+.linha:focus { background: var(--g-fill); }
+.linha:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.volta { margin-bottom: 4px; color: var(--g-muted-strong); font-weight: 500; }
+.volta > svg { flex: none; }
+.fim { display: inline-flex; flex: none; align-items: center; gap: 6px; max-width: 50%; margin-inline-start: auto; color: var(--g-muted); font-variant-numeric: tabular-nums; }
+.usado { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .tirar:hover { color: var(--g-text); background: var(--g-fill); } }
+@media (pointer: coarse) { .ficha { min-height: 44px; } .tirar { width: 44px; height: 42px; } }

@@ -1,0 +1,40 @@
+.raiz { box-sizing: border-box; width: 100%; container-type: inline-size; padding: 32px 24px; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+.raiz :is(h2, p, dl, dd) { margin: 0; }
+.raiz > header { display: grid; gap: 8px; margin-bottom: 32px; }
+.raiz > header > h2 { font: 600 var(--g-fs-xl)/var(--g-leading-title) var(--g-font); letter-spacing: -0.015em; }
+.raiz > header > p { color: var(--g-muted-strong); }
+.faixa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 36px 28px; }
+.item { display: flex; flex-direction: column; min-width: 0; border-radius: var(--g-radius); }
+.item:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 8px; }
+/* O rótulo vem primeiro para quem ouve; na tela, o número vem em cima. */
+.item > dt { order: 1; margin-top: 10px; font-weight: 500; }
+.numero { order: 0; display: flex; align-items: baseline; gap: 2px; font-size: var(--g-fs-3xl); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1.15; }
+.numero > :not(small) { font: inherit; letter-spacing: inherit; }
+.numero > small { color: var(--g-muted); font-size: var(--g-fs-lg); font-weight: 400; letter-spacing: 0; }
+.detalhe { order: 2; display: grid; color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+.detalhe > span { grid-area: 1 / 1; transition: opacity var(--g-enter) var(--g-ease-standard), translate var(--g-spring) var(--g-ease-spring); }
+.detalhe > span + span { opacity: 0; translate: 0 calc(6px * var(--g-shift)); }
+.item[data-contexto]:focus-visible .detalhe > span:not(:last-child) { opacity: 0; }
+.item[data-contexto]:focus-visible .detalhe > span:last-child { opacity: 1; translate: 0 0; }
+.desenho { order: 3; margin-top: auto; padding-top: 18px; color: var(--g-muted); }
+.desenho > * { display: block; width: 100%; height: 48px; }
+.serie { overflow: visible; }
+.serie, .mapa { opacity: 0; transition: opacity 600ms 200ms var(--g-ease-standard); }
+[data-vista] :is(.serie, .mapa) { opacity: 1; }
+.desenho > .mapa { width: auto; height: 60px; fill: currentColor; }
+.mapa > .aceso { fill: var(--g-accent-strong); }
+.mapa > :not(.aceso) { opacity: 0.6; }
+.desenho > .barras { display: flex; align-items: flex-end; gap: 1.5px; }
+.barras[data-tipo="distribution"] { gap: 3px !important; }
+.barras > i { flex: 1; min-width: 0; border-radius: 1px; background: currentColor; opacity: 0.45; transform: scaleY(0); transform-origin: 50% 100%; transition: transform var(--g-spring-slow) calc(200ms + var(--_i) * 300ms) var(--g-ease-spring); }
+.barras[data-tipo="distribution"] > i { border-radius: 2px 2px 0 0; }
+.barras > [data-forte] { background: var(--g-text); opacity: 0.85; }
+[data-vista] .barras > i { transform: none; }
+.raiz[data-layout="divided"] .faixa { gap: 0; border-block: 1px solid var(--g-divider); overflow: hidden; }
+.raiz[data-layout="divided"] .item { margin: 0 -1px -1px 0; padding: 24px 20px; border-inline-end: 1px solid var(--g-divider); border-bottom: 1px solid var(--g-divider); border-radius: 0; }
+.raiz[data-layout="divided"] .item:focus-visible { outline-offset: -4px; }
+.mostra { display: grid; justify-items: center; gap: 12px; width: 100%; }
+@media (hover: hover) and (pointer: fine) { .item[data-contexto]:hover .detalhe > span:not(:last-child) { opacity: 0; } .item[data-contexto]:hover .detalhe > span:last-child { opacity: 1; translate: 0 0; } }
+/* No toque não há como passar o mouse: as duas linhas aparecem. */
+@media (hover: none) { .detalhe > span { grid-area: auto; } .detalhe > span + span { opacity: 1; translate: none; } }
+@media (prefers-reduced-motion: reduce) { .serie, .mapa, .barras > i { transition: none; } }

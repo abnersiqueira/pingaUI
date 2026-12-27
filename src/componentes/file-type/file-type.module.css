@@ -1,0 +1,26 @@
+/* Uma cor por família, com a claridade do tema: 4,5:1 sobre a própria folha. */
+.folha {
+  --_l: 0.82; --_c: 0.1; --_h: 250; --_w: 40px; --_dobra: 11px;
+  --_cor: oklch(var(--_l) var(--_c) var(--_h));
+  position: relative; box-sizing: border-box; flex: none; display: inline-flex; align-items: flex-end; justify-content: center;
+  width: var(--_w); height: calc(var(--_w) * 1.2); padding-bottom: calc(var(--_w) * 0.18); vertical-align: middle;
+  border-radius: calc(var(--_w) * 0.15); color: var(--_cor); background: color-mix(in oklab, var(--_cor) 16%, var(--g-surface));
+  clip-path: polygon(0 0, calc(100% - var(--_dobra)) 0, 100% var(--_dobra), 100% 100%, 0 100%);
+  font: 700 11px/1 var(--g-font); letter-spacing: -0.01em; white-space: nowrap; user-select: none;
+}
+/* A ponta dobrada. */
+.folha::before { content: ""; position: absolute; top: 0; right: 0; width: var(--_dobra); height: var(--_dobra); border-end-start-radius: 3px; background: color-mix(in oklab, var(--_cor) 45%, var(--g-surface)); }
+:root[data-theme="light"] .folha { --_l: 0.45; --_c: 0.12; }
+.sm { --_w: 32px; --_dobra: 9px; letter-spacing: -0.04em; }
+.md { }
+.lg { --_w: 56px; --_dobra: 15px; font-size: 15px; }
+.folha[data-family="sheet"] { --_h: 155; }
+.folha[data-family="slides"] { --_h: 55; }
+.folha[data-family="image"] { --_h: 325; }
+.folha[data-family="audio"] { --_h: 290; }
+.folha[data-family="video"] { --_h: 20; }
+.folha[data-family="archive"] { --_h: 95; }
+.folha[data-family="code"] { --_h: 200; }
+.folha[data-family="other"], :root[data-theme="light"] .folha[data-family="other"] { --_c: 0.02; }
+/* Sem as cores de fundo, a folha vira um contorno. */
+@media (forced-colors: active) { .folha { clip-path: none; border: 1px solid CanvasText; } .folha::before { display: none; } }

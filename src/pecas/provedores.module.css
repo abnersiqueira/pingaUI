@@ -1,0 +1,4 @@
+.provedores { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.provedores > button { padding-inline: 8px; }
+.ou { display: flex; align-items: center; gap: 12px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--g-divider); }

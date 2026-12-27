@@ -1,0 +1,27 @@
+.linha { display: flex; align-items: flex-start; min-width: 0; color: var(--g-text); font-family: var(--g-font); }
+.alvo {
+  position: relative; display: grid; flex: none; place-items: center; box-sizing: border-box; width: 38px; height: 38px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius);
+  background: none; color: var(--g-on-action); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.alvo:focus-visible { outline: none; }
+.alvo::after { content: ""; position: absolute; inset: calc(50% - 9px); border-radius: calc(5px * var(--g-round)); pointer-events: none; }
+.alvo:focus-visible::after { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.caixa {
+  display: grid; box-sizing: border-box; width: 18px; height: 18px; place-items: center; border: 1px solid var(--g-control-border); border-radius: calc(5px * var(--g-round)); background: var(--g-surface);
+  transition: background-color var(--g-fast) var(--g-ease-standard), border-color var(--g-fast) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring);
+}
+.alvo:not([data-state="unchecked"]) > .caixa { border-color: var(--g-action); background: var(--g-action); }
+.alvo:active:not(:disabled) > .caixa { scale: .9; }
+.caixa > svg { grid-area: 1 / 1; width: 14px; height: 14px; clip-path: inset(0 100% 0 0); transition: clip-path 0s var(--g-instant); }
+/* O visto se desenha da esquerda para a direita. */
+.alvo[data-state="checked"] .visto, .alvo[data-state="indeterminate"] .traco { clip-path: inset(0); transition: clip-path var(--g-enter) var(--g-ease); }
+.alvo:disabled { cursor: not-allowed; }
+.alvo:disabled > .caixa, .alvo:disabled + .texto { opacity: .5; }
+.texto { display: grid; gap: 2px; min-width: 0; padding-top: 10px; overflow-wrap: anywhere; }
+.texto > label { font-size: var(--g-fs-sm); font-weight: 500; line-height: var(--g-leading); cursor: pointer; }
+.alvo:disabled + .texto > label { cursor: not-allowed; }
+.texto > span { color: var(--g-muted); font-size: var(--g-fs-xs); line-height: var(--g-leading); }
+@media (hover: hover) and (pointer: fine) { .alvo[data-state="unchecked"]:hover:not(:disabled) > .caixa, .linha:has(label:hover) > .alvo[data-state="unchecked"]:not(:disabled) > .caixa { border-color: var(--g-muted); background: var(--g-surface-2); } }
+@media (pointer: coarse) { .alvo { width: 44px; height: 44px; } .texto { padding-top: 13px; } }
+@media (prefers-reduced-motion: reduce) { .caixa { transition-property: background-color, border-color; } .alvo:active:not(:disabled) > .caixa { scale: 1; } .alvo .caixa > svg { transition: none; } }
+@media (forced-colors: active) { .alvo:not([data-state="unchecked"]) > .caixa { background: Highlight; color: HighlightText; forced-color-adjust: none; } }

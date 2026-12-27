@@ -1,0 +1,15 @@
+.crista { --_cor: color-mix(in oklab, var(--pinga-series-1) var(--_forca), var(--g-surface)); transition: opacity var(--g-fast) var(--g-ease-standard); }
+.crista[data-longe] { opacity: 0.4; }
+/* Esconde a de trás; por cima vem a cor, que é clara. */
+.tapa { fill: var(--g-bg); fill-opacity: 0.72; }
+.corpo { fill: var(--_cor); fill-opacity: 0.24; transition: fill-opacity var(--g-fast) var(--g-ease-standard); }
+.crista[data-ativa] .corpo { fill-opacity: 0.4; }
+.miolo { fill: var(--_cor); fill-opacity: 0.5; }
+.traco { fill: none; stroke: var(--_cor); stroke-width: 1.5; }
+.meio { stroke: var(--_cor); }
+.crista[data-ativa] .meio { stroke: var(--g-text); stroke-width: 1.5; }
+.mira { stroke: var(--g-muted-strong); stroke-dasharray: 2 3; }
+.nome { position: absolute; left: 0; display: flex; align-items: center; color: var(--g-muted-strong); line-height: 15px; pointer-events: none; transition: color var(--g-fast) var(--g-ease-standard); }
+/* Nome comprido em tela estreita quebra em duas linhas antes de ser cortado. */
+.nome > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.nome[data-ativa] { color: var(--g-accent-strong); }

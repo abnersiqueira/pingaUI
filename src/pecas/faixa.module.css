@@ -1,0 +1,43 @@
+.pista {
+  --_grosso: 6px; --_botao: 22px; --_anda: var(--g-fast);
+  position: relative; box-sizing: border-box; min-width: 0; min-height: 38px; padding: calc((38px - var(--_botao)) / 2) calc(var(--_botao) / 2); cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.pista[data-disabled] { opacity: .5; cursor: not-allowed; }
+/* O dedo manda: nada atrasado atrás dele. */
+.pista[data-pega] { --_anda: 0s; cursor: grabbing; }
+.trilho { position: relative; height: var(--_botao); }
+.barra { position: absolute; inset: calc(50% - var(--_grosso) / 2) 0; border-radius: var(--g-radius-pill); background: color-mix(in oklab, var(--g-text) 16%, var(--g-surface)); overflow: hidden; }
+.cheio {
+  position: absolute; inset-block: 0; inset-inline: calc(var(--_a) * 100%) calc((1 - var(--_b)) * 100%); background: var(--_cheio, var(--g-action));
+  transition: inset-inline-start var(--_anda) var(--g-ease-standard), inset-inline-end var(--_anda) var(--g-ease-standard);
+}
+.marca, .traco { position: absolute; top: 50%; inset-inline-start: calc(var(--_em) * 100%); width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: var(--g-control-border); pointer-events: none; }
+.marca[data-on] { background: color-mix(in oklab, var(--g-on-action) 70%, transparent); }
+.traco { width: 2px; height: 12px; margin: -6px -1px; border-radius: 1px; background: var(--g-text); }
+.botao {
+  position: absolute; z-index: 1; top: 0; inset-inline-start: calc(var(--_em) * 100%); box-sizing: border-box; width: var(--_botao); height: var(--_botao); margin-inline-start: calc(var(--_botao) / -2); border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--g-control-border) 85%, #000), 0 1px 3px rgb(0 0 0 / .3); outline: none; cursor: grab;
+  transition: inset-inline-start var(--_anda) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring);
+}
+/* O alvo passa do desenho. */
+.botao::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.botao:focus-visible { z-index: 2; outline: 2px solid var(--g-focus); outline-offset: 3px; }
+.botao[data-pega] { z-index: 2; scale: 1.06; cursor: grabbing; }
+[data-disabled] .botao { cursor: not-allowed; }
+.balao {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; padding: 3px 9px; border-radius: var(--g-radius-pill); background: var(--_balao, var(--g-action)); color: var(--_balao-texto, var(--g-on-action)); font: 500 var(--g-fs-xs)/1.4 var(--g-font); font-variant-numeric: tabular-nums; white-space: nowrap;
+  translate: -50% 0; transform-origin: 50% 100%; opacity: 0; scale: .8; pointer-events: none; transition: opacity var(--g-fast) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring);
+}
+.botao:is([data-pega], :focus-visible) > .balao { opacity: 1; scale: 1; }
+
+.elastica { --_grosso: 8px; --_botao: 24px; --_balao: var(--g-text); --_balao-texto: var(--g-bg); }
+.elastica .barra { scale: var(--_largo, 1) var(--_fino, 1); transition: scale var(--g-spring-slow) var(--g-ease-spring); }
+.elastica[data-estica="direita"] .barra { transform-origin: 0 50%; }
+.elastica[data-estica="esquerda"] .barra { transform-origin: 100% 50%; }
+.elastica .botao { translate: var(--_puxa, 0px) 0; transition: inset-inline-start var(--_anda) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring), translate var(--g-spring-slow) var(--g-ease-spring); }
+.elastica[data-pega] :is(.barra, .botao) { transition: scale 0s, translate 0s; }
+
+@media (hover: hover) and (pointer: fine) { .botao:hover:not([data-pega]) { box-shadow: 0 0 0 1px color-mix(in oklab, var(--g-control-border) 85%, #000), 0 0 0 7px color-mix(in oklab, var(--g-action) 16%, transparent); } }
+@media (pointer: coarse) { .pista { min-height: 44px; padding-block: calc((44px - var(--_botao)) / 2); } }
+@media (prefers-reduced-motion: reduce) { .pista { --_anda: 0s; } .elastica { --_largo: 1 !important; --_fino: 1 !important; --_puxa: 0px !important; } }
+@media (forced-colors: active) { .barra { border: 1px solid ButtonText; } .cheio { background: Highlight; } .botao { background: ButtonText; forced-color-adjust: none; } .marca, .traco { background: ButtonText; } }

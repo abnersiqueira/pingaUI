@@ -1,0 +1,12 @@
+.cartao { z-index: var(--g-z-menu); box-sizing: border-box; width: min(296px, calc(100vw - 20px)); padding: var(--g-space-4); border-radius: var(--g-radius-panel); outline: none; font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; transform-origin: var(--radix-popover-content-transform-origin); }
+.perfil { display: grid; gap: var(--g-space-3); }
+.perfil p { margin: 0; color: var(--g-muted); }
+.topo { display: flex; align-items: center; gap: var(--g-space-3); }
+.nomes { display: grid; gap: 2px; min-width: 0; }
+.nomes strong { font-size: var(--g-fs-md); font-weight: 500; }
+.nomes span { color: var(--g-muted); }
+.numeros { display: flex; flex-wrap: wrap; gap: var(--g-space-2) var(--g-space-5); margin: 0; padding-top: var(--g-space-3); border-top: 1px solid var(--g-border); }
+.numeros > div { display: flex; flex-direction: column-reverse; }
+.numeros dt { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.numeros dd { margin: 0; font-size: var(--g-fs-md); font-weight: 500; font-variant-numeric: tabular-nums; }
+.meta { color: var(--g-muted); font-size: var(--g-fs-xs); }

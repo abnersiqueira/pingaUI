@@ -1,0 +1,9 @@
+.linha { fill: none; stroke: var(--_cor); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fundo { fill: var(--_cor); fill-opacity: 0.1; }
+.ponto { fill: var(--_cor); }
+.ponto[data-lido] { stroke: var(--g-bg); stroke-width: 2; paint-order: stroke; }
+.serie { animation: entra var(--g-enter) var(--g-ease) backwards; }
+@keyframes entra { from { opacity: 0; } }
+.espera { position: absolute; left: 0; border-radius: var(--g-radius); background: var(--g-surface-2); animation: pulsa 1.4s ease-in-out infinite alternate; }
+@keyframes pulsa { to { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .espera { animation: none; } }

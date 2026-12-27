@@ -1,0 +1,177 @@
+.conversa {
+  display: flex; flex-direction: column; overflow: hidden; width: 100%; min-height: 0; margin: 0;
+  height: var(--g-conversation-height, 100%); max-height: var(--g-conversation-max-height, 100dvh);
+}
+/* As barras flutuam sobre a lista, que ocupa a peça inteira: --_alto e --_baixo são a altura medida delas, e 0 com chrome="docked". */
+.conversa[data-chrome="floating"] { isolation: isolate; }
+.alto { flex: none; position: relative; z-index: 2; }
+.conversa[data-chrome="floating"] > .alto { position: absolute; z-index: var(--g-z-bar); inset: 0 0 auto; border-radius: inherit; border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
+.conversa[data-chrome="floating"] > .alto::before { border-width: 0 0 1px; box-shadow: none; }
+.alto:empty::before { display: none; }
+.conversa[data-chrome="floating"] :is(.cabeca, .falha) { border-bottom: 0; }
+.cabeca { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; box-sizing: border-box; padding: 6px 12px 6px 20px; border-bottom: 1px solid var(--g-panel-line); }
+.titulo { flex: 1; min-width: 0; overflow-wrap: break-word; font-weight: 600; }
+.meio { position: relative; flex: 1; min-height: 0; display: flex; }
+/* A âncora do navegador e a nossa conta somariam o mesmo desvio duas vezes. */
+.rolo { flex: 1; min-width: 0; scroll-padding-block: calc(var(--_alto) + 8px) calc(var(--_baixo) + 8px); overflow: hidden auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+.rolo:focus-visible { outline: none; }
+.meio:has(> .rolo:focus-visible)::after { content: ""; position: absolute; inset: var(--_alto) 0 var(--_baixo); border: 2px solid var(--g-focus); border-radius: var(--g-radius-md); pointer-events: none; }
+.tudo, .lista { position: relative; }
+.topo { position: absolute; inset: calc(20px + var(--_alto)) 0 auto; }
+.antigas { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; color: var(--g-muted); font-size: var(--g-fs-sm); }
+
+.linha { position: absolute; inset-inline: 0; box-sizing: border-box; padding: 4px var(--g-conversation-pad, 20px) 0; }
+.linha[data-first] { padding-top: var(--g-conversation-gap, 10px); }
+.coluna { display: flex; gap: 10px; max-width: var(--g-conversation-width, 640px); margin-inline: auto; }
+.linha[data-side="end"] .coluna { justify-content: flex-end; }
+.coluna[data-new] { animation: chegar var(--g-spring-slow) var(--g-ease-spring); }
+@keyframes chegar { from { opacity: 0; transform: translateY(calc(8px * var(--g-shift))); } }
+.corpo { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; }
+.linha[data-side="end"] .corpo { align-items: flex-end; }
+.avatar { flex: none; width: 32px; }
+.avatar > :is(img, span) { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--g-surface-2); color: var(--g-muted-strong); font-size: var(--g-fs-xs); font-weight: 600; }
+/* Pessoa é círculo, IA é quadrado de cantos suaves: dá para saber quem fala sem a cor. */
+[data-role="assistant"] .avatar > :is(img, span) { border-radius: calc(10px * var(--g-round)); }
+.autor { max-width: 100%; margin-bottom: 4px; overflow-wrap: anywhere; color: var(--g-muted); font-size: var(--g-fs-sm); font-weight: 500; }
+
+.conteudo { box-sizing: border-box; width: 100%; min-width: 0; font-size: var(--g-conversation-text, 15px); line-height: 1.6; overflow-wrap: anywhere; }
+.conteudo[hidden] { display: none; }
+.conteudo[data-plain] { white-space: pre-wrap; }
+.conteudo[data-bubble] {
+  width: auto; max-width: var(--g-conversation-bubble, 84%); padding: 9px 15px; border: 1px solid var(--g-panel-line);
+  border-radius: calc(20px * var(--g-round)) calc(20px * var(--g-round)) calc(20px * var(--g-round)) calc(6px * var(--g-round)); background: var(--g-surface-2);
+}
+.linha[data-side="end"] .conteudo:not([data-bubble]) { width: auto; }
+.linha[data-side="end"] .conteudo[data-bubble] {
+  border-color: transparent; border-radius: calc(20px * var(--g-round)) calc(20px * var(--g-round)) calc(6px * var(--g-round)) calc(20px * var(--g-round));
+  background: color-mix(in oklab, var(--g-text) 14%, var(--g-surface)); color: var(--g-text);
+}
+.linha[data-role="system"] .coluna { justify-content: center; }
+.linha[data-role="system"] .corpo { align-items: center; text-align: center; padding-block: 6px 12px; }
+.linha[data-role="system"] .conteudo { width: auto; color: var(--g-muted); font-size: var(--g-fs-sm); }
+.linha[data-found] .conteudo { outline: 2px solid var(--g-accent); outline-offset: 4px; border-radius: calc(8px * var(--g-round)); }
+.linha[data-found] .conteudo[data-bubble] { outline-offset: 2px; border-radius: calc(20px * var(--g-round)); }
+/* No tema claro, o tom de aviso é escuro demais para ficar atrás de texto. */
+::highlight(g-conversation) { background-color: color-mix(in oklab, var(--g-warning) 45%, #fff); color: #1c1303; }
+
+/* O pé guarda a altura desde o primeiro token: a resposta termina sem empurrar nada. */
+.pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 32px; margin-inline: -7px; color: var(--g-muted); font-size: var(--g-fs-sm); }
+.linha[data-side="end"] .pe { justify-content: flex-end; }
+.situacao { display: inline-flex; align-items: center; gap: 7px; padding-inline: 7px; }
+.saida { padding: 4px 7px; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-accent); font: inherit; font-weight: 550; cursor: pointer; }
+.acoes, .versao { display: inline-flex; align-items: center; }
+.versao { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.acoes { flex-wrap: wrap; transition: opacity var(--g-fast) var(--g-ease-standard); }
+.acoes time { padding-inline: 7px; font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; }
+.acao { flex: none; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: calc(9px * var(--g-round)); background: none; color: var(--g-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.acao[aria-pressed="true"] { background: var(--g-accent-soft); color: var(--g-accent); }
+.acao[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+:is(.acao, .saida, .fim):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .pe:not([data-last]) .acoes { opacity: 0; }
+  .linha:is(:hover, :focus-within) .acoes { opacity: 1; }
+  /* Várias seguidas da mesma pessoa ficam juntas: as ações vão para o lado do balão, em vez de abrir um vão embaixo. */
+  .linha[data-joined] .corpo { flex-flow: row wrap; align-items: center; }
+  .linha[data-joined][data-side="end"] .corpo { flex-direction: row-reverse; justify-content: flex-start; }
+  .linha[data-joined] .autor { flex: 0 0 100%; }
+  .linha[data-joined][data-side="end"] .autor { text-align: end; }
+  .linha[data-joined] .pe { margin-inline: 4px; }
+  .conteudo[data-bubble] { max-width: min(var(--g-conversation-bubble, 84%), max(60%, 100% - 128px)); }
+  .acao:not([aria-disabled="true"], [aria-pressed="true"]):hover { background: var(--g-surface-2); color: var(--g-text); }
+  .saida:hover { text-decoration: underline; }
+}
+
+.dia { display: flex; align-items: center; justify-content: center; height: 40px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.fim {
+  position: absolute; bottom: calc(var(--_baixo) + 12px); left: calc(50% - var(--_rolagem) / 2); translate: -50%; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 36px; height: 36px; padding: 0 9px;
+  border-radius: var(--g-radius-pill);
+  font: 550 var(--g-fs-sm)/1.4 var(--g-font); white-space: nowrap; cursor: pointer; animation: chegar var(--g-spring) var(--g-ease-spring);
+}
+.fim:not([aria-label]) { padding: 0 14px 0 11px; }
+
+.edicao { box-sizing: border-box; width: 100%; }
+.edicao textarea, .busca input { box-sizing: border-box; width: 100%; border: 1px solid var(--g-control-border); background: var(--g-surface); color: var(--g-text); font: max(15px, var(--g-fs-field))/1.6 var(--g-font); }
+.edicao textarea { display: block; max-height: 40vh; padding: 9px 14px; border-radius: calc(16px * var(--g-round)); resize: none; }
+:is(.edicao textarea, .busca input):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 0; border-color: transparent; }
+.erro { margin: 6px 0 0; color: var(--g-danger); font-size: var(--g-fs-sm); }
+.botoes { display: flex; justify-content: flex-end; gap: 8px; margin: 8px 0 12px; }
+
+.busca { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; margin-inline-start: -8px; }
+.busca input { flex: 1; min-width: 0; height: 38px; padding: 0 14px; border-radius: var(--g-radius-pill); appearance: none; font-size: var(--g-fs-field); }
+.busca input::-webkit-search-cancel-button { display: none; }
+.contagem { padding-inline: 8px; color: var(--g-muted); font-size: var(--g-fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.vazio { flex: 1; min-height: 120px; overflow: auto; display: grid; place-items: center; padding: calc(var(--_alto) + 20px) 20px calc(var(--_baixo) + 20px); color: var(--g-muted); text-align: center; outline: none; }
+.vazio p { margin: 0; }
+.parada { display: grid; justify-items: center; gap: 12px; color: var(--g-text); }
+.falha { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--g-panel-line); color: var(--g-danger); font-size: var(--g-fs-sm); }
+.esqueleto { align-self: end; display: grid; gap: 14px; width: 100%; max-width: var(--g-conversation-width, 640px); }
+.esqueleto i { width: 78%; height: 44px; border-radius: calc(16px * var(--g-round)); background: var(--g-surface-2); }
+.esqueleto i:nth-child(odd) { justify-self: end; width: 46%; }
+.entrada { flex: none; padding: 8px 12px max(12px, env(safe-area-inset-bottom)); }
+.conversa[data-chrome="floating"] > .entrada { position: absolute; z-index: var(--g-z-bar); inset: auto var(--_rolagem) 0 0; padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.conversa[data-chrome="floating"] .moldura { box-sizing: border-box; max-width: var(--g-conversation-width, 640px); margin-inline: auto; padding: 8px; border-radius: calc(18px * var(--g-round)); pointer-events: auto; }
+/* Abaixo do vidro, nada passa: uma linha de texto cortada ali parece defeito. */
+.conversa[data-chrome="floating"]:not([data-appearance="none"]) > .entrada::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--g-panel); }
+.conversa[data-chrome="floating"][data-appearance="flat"] > .entrada::after { background: var(--g-surface); }
+/* O MessageInput já é a peça de vidro. Junto com outras coisas, a moldura segura todas e ele perde a dele. */
+.conversa[data-chrome="floating"] .moldura:has(> [data-mode]:not([data-appearance="none"]), > :only-child > [data-mode]:only-child:not([data-appearance="none"])) { padding: 0; }
+.conversa[data-chrome="floating"] .moldura:has(> [data-mode]:not([data-appearance="none"]), > :only-child > [data-mode]:only-child:not([data-appearance="none"]))::before { display: none; }
+.conversa[data-chrome="floating"] .moldura:not(:has(> [data-mode]:not([data-appearance="none"]), > :only-child > [data-mode]:only-child:not([data-appearance="none"]))) [data-appearance="glass"]::before { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.conversa[data-chrome="floating"] .moldura:not(:has(> [data-mode]:not([data-appearance="none"]), > :only-child > [data-mode]:only-child:not([data-appearance="none"]))) [data-appearance="glass"][data-mode="reply"]::before { border-color: transparent; }
+
+/* O trilho cabe na margem da coluna, ao lado da barra de rolagem. */
+.trilho { position: absolute; z-index: 1; inset: var(--_alto) var(--_rolagem) var(--_baixo) auto; width: 20px; pointer-events: none; }
+.marca { position: absolute; top: calc(var(--_y) - 12px); right: 0; }
+.marca > button { display: grid; place-items: center; width: 20px; height: 24px; padding: 0; border: 0; border-radius: calc(6px * var(--g-round)); background: none; color: inherit; cursor: pointer; pointer-events: auto; }
+.marca:hover { z-index: 1; }
+.marca > button:focus-visible, .caixa button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+/* Cada tipo tem forma própria: a cor sozinha não diz nada. */
+.sinal { --_tom: var(--g-muted); flex: none; box-sizing: border-box; display: grid; place-items: center; width: 8px; height: 8px; border: 2px solid var(--_tom); border-radius: 50%; color: var(--_tom); font: 600 11px/1 var(--g-font); font-variant-numeric: tabular-nums; }
+.sinal[data-kind="approval"] { --_tom: var(--g-warning); border-radius: 1px; background: var(--_tom); rotate: 45deg; }
+.sinal[data-kind="unread"] { --_tom: var(--g-accent); background: var(--_tom); }
+.sinal[data-kind="handoff"] { --_tom: var(--g-text); }
+.sinal[data-kind="note"] { --_tom: var(--g-warning); border-radius: 1px; }
+.sinal[data-kind="file"] { height: 0; border-width: 1.5px; border-radius: 1px; }
+.sinal[data-kind="match"] { --_tom: var(--g-accent); width: 12px; height: 4px; border-radius: 1px; background: var(--_tom); }
+.sinal:not(:empty) { width: auto; min-width: 18px; height: 18px; padding: 0 3px; border-width: 1px; border-radius: calc(6px * var(--g-round)); background: var(--g-surface); rotate: none; }
+.dica { position: absolute; z-index: 1; right: 26px; top: 50%; translate: 0 -50%; display: grid; gap: 2px; box-sizing: border-box; width: max-content; max-width: 320px; padding: 7px 11px; border-radius: calc(12px * var(--g-round)); font-size: var(--g-fs-sm); line-height: 20px; pointer-events: auto; }
+/* Nada mais na tela mostra o texto inteiro: aqui ele tem duas linhas. */
+.dica.dica b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-wrap: pretty; }
+/* A ponte até a marca: o mouse chega à dica sem ela fechar. */
+.dica::after { content: ""; position: absolute; inset: 0 -8px 0 100%; }
+.dica[data-edge="start"] { top: 0; translate: none; }
+.dica[data-edge="end"] { top: auto; bottom: 0; translate: none; }
+.dica > span, .caixa button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; justify-items: center; gap: 8px; }
+.dica > span[data-now] b { text-decoration: underline; text-underline-offset: 3px; }
+:is(.dica, .caixa) b { justify-self: start; overflow: hidden; max-width: 100%; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+:is(.dica, .caixa) :is(time, small) { color: var(--g-muted); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.momentos, .cabeca[data-touch] { display: none; }
+.caixa { position: absolute; top: calc(100% + 6px); inset-inline-end: 12px; box-sizing: border-box; width: min(320px, 100% - 24px); max-height: max(132px, min(320px, var(--_livre) - 12px)); margin: 0; padding: 5px; overflow: auto; overscroll-behavior: contain; border-radius: calc(16px * var(--g-round)); list-style: none; }
+.caixa button { width: 100%; min-height: 44px; padding: 4px 11px; border: 0; border-radius: calc(11px * var(--g-round)); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.caixa b { white-space: normal; }
+
+/* A barra de rolagem corre só entre as barras. O Firefox não deixa: nele, o cabeçalho termina antes dela. */
+@supports selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (pointer: fine) {
+    .conversa[data-chrome="floating"] .rolo { scrollbar-width: auto; scrollbar-color: auto; }
+    .conversa[data-chrome="floating"] .rolo::-webkit-scrollbar { width: 10px; }
+    .conversa[data-chrome="floating"] .rolo::-webkit-scrollbar-track { margin-block: var(--_alto) var(--_baixo); }
+    .conversa[data-chrome="floating"] .rolo::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 5px; background: var(--g-control-border) content-box; }
+  }
+}
+@supports not selector(::-webkit-scrollbar) { .conversa[data-chrome="floating"] > .alto { right: var(--_rolagem); } }
+@media (hover: none), (pointer: coarse) { .trilho { display: none; } .momentos { display: block; } .cabeca[data-touch] { display: flex; } .cabeca { min-height: 56px; } }
+@media (pointer: coarse) { .acao { width: 44px; height: 44px; } .saida, .pe { min-height: 44px; } .fim { min-width: 44px; height: 44px; } .busca input { height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .coluna[data-new], .fim { animation-name: surgir; } @keyframes surgir { from { opacity: 0; } } }
+@media (forced-colors: active) { .conteudo[data-bubble] { border-color: CanvasText !important; } .acao[aria-pressed="true"] { border: 1px solid Highlight; } }
+/* No papel, a lista inteira em fluxo, sem o que é só da tela. */
+@media print {
+  .conversa { display: block; height: auto; max-height: none; overflow: visible; }
+  .meio, .rolo { display: block; overflow: visible; }
+  .lista { height: auto !important; }
+  .linha { position: static; break-inside: avoid; }
+  .topo { position: static; }
+  .conversa[data-chrome="floating"] > .alto { position: static; }
+  .fim, .entrada, .acao, .trilho, .momentos, .conversa > .alto::before { display: none; }
+}

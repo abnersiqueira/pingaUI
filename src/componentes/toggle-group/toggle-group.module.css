@@ -1,0 +1,23 @@
+.grupo {
+  --_h: var(--pinga-tg-h, 36px); --_raio: var(--pinga-tg-radius, var(--g-radius-sm));
+  display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; width: fit-content; max-width: 100%; padding: var(--pinga-tg-pad, 3px); border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface);
+  color: var(--g-muted-strong); font: 500 var(--g-fs-sm)/1 var(--g-font); isolation: isolate;
+}
+.grupo[data-size="sm"] { --_h: var(--pinga-tg-h, 30px); }
+.item {
+  position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); height: var(--_h); margin: 0; padding: 0 10px; border: 0; border-radius: var(--_raio);
+  background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color var(--g-fast) var(--g-ease-standard);
+}
+.item[data-state="on"] { color: var(--g-accent); }
+.item:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.item:disabled { opacity: .45; cursor: not-allowed; }
+.fundo { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--g-accent-soft); }
+.grupo[data-type="multiple"] .fundo { opacity: 0; transition: opacity var(--g-fast) var(--g-ease-standard); }
+.grupo[data-type="multiple"] [data-state="on"] > .fundo { opacity: 1; }
+/* Ligados lado a lado formam uma peça só. */
+.grupo[data-type="multiple"] [data-state="on"]:has(+ [data-state="on"]) > .fundo { inset-inline-end: -2px; border-start-end-radius: 0; border-end-end-radius: 0; }
+.grupo[data-type="multiple"] [data-state="on"] + [data-state="on"] > .fundo { border-start-start-radius: 0; border-end-start-radius: 0; }
+.rosto { display: inline-flex; align-items: center; gap: 6px; }
+@media (hover: hover) and (pointer: fine) { .item[data-state="off"]:hover:not(:disabled) { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .grupo { --_h: var(--pinga-tg-h, 44px); } }
+@media (forced-colors: active) { .item[data-state="on"] { outline: 2px solid Highlight; outline-offset: -2px; } }

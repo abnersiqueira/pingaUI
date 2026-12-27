@@ -1,0 +1,4 @@
+/* Sol e lua giram para o mesmo lado e se cruzam: um sai enquanto o outro chega. Quem sai fica visível até apagar. */
+.face { rotate: calc(-90deg * var(--g-shift)); transition: opacity var(--g-fast) var(--g-ease-standard), rotate var(--g-spring-slow) var(--g-ease-spring), visibility 0s linear var(--g-fast); }
+.face:last-child { rotate: calc(90deg * var(--g-shift)); }
+.face[data-current] { rotate: 0deg; transition: opacity var(--g-enter) var(--g-ease), rotate var(--g-spring-slow) var(--g-ease-spring); }

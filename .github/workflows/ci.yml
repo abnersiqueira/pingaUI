@@ -1,0 +1,42 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-go@v7
+        with: { go-version-file: mcp/go.mod, cache-dependency-path: mcp/go.sum }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run size
+      - run: go test ./...
+        working-directory: mcp
+  site:
+    if: github.ref == 'refs/heads/main'
+    needs: verificar
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.site.outputs.page_url }}" }
+    concurrency: { group: site }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && ./scripts/preparar-vitrine.sh
+      - run: npm run build -- --base "/${GITHUB_REPOSITORY#*/}/"
+        working-directory: vitrine
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: vitrine/dist }
+      - id: site
+        uses: actions/deploy-pages@v5

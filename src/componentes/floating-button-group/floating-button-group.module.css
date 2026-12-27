@@ -1,0 +1,19 @@
+.barra { --_h: 36px; box-sizing: border-box; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; padding: 4px; border-radius: var(--g-radius); font: 500 var(--g-fs-sm)/1 var(--g-font); }
+.barra[data-size="sm"] { --_h: 28px; gap: 2px; font-size: var(--g-fs-xs); }
+.barra[data-orientation="vertical"] { flex-flow: column nowrap; }
+.parada { border: 1px solid var(--g-panel-line); background: var(--g-surface-2); color: var(--g-text); }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--_h); height: var(--_h); margin: 0; padding: 0 10px; border: 0; border-radius: var(--g-radius-sm); background: none; color: inherit;
+  font: inherit; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+[data-size="sm"] .botao { padding: 0 6px; }
+.botao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 0; }
+.botao[aria-pressed="true"] { background: color-mix(in oklab, var(--g-accent) 18%, transparent); color: var(--g-accent); }
+.botao[aria-disabled] { opacity: 0.45; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) { .botao:hover:not([aria-pressed="true"], [aria-disabled]) { background: var(--g-fill); } }
+.icone { flex: none; display: grid; }
+.divisa { flex: none; width: 1px; height: 16px; margin: 0 3px; background: var(--g-divider); }
+[data-orientation="vertical"] .divisa { width: 16px; height: 1px; margin: 3px 0; }
+.atalho { margin-inline-start: 10px; opacity: 0.65; }
+@media (pointer: coarse) { .barra.barra { --_h: 44px; } }
+@media (forced-colors: active) { .barra { border: 1px solid; } .botao[aria-pressed="true"] { outline: 2px solid Highlight; } }

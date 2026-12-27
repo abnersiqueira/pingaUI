@@ -1,0 +1,25 @@
+.lista { box-sizing: border-box; max-width: 100%; margin: 0; padding: 0; overflow: clip; border: 1px solid var(--g-panel-line); border-radius: var(--g-radius-panel); background: var(--g-surface); color: var(--g-text); list-style: none; }
+.linha { --_x: 0px; display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--g-spring-slow) var(--g-ease-spring), opacity var(--g-exit) var(--g-ease-standard); }
+.linha[data-saiu] { grid-template-rows: 0fr; opacity: 0; }
+.janela { position: relative; min-height: 0; overflow: clip; }
+.linha:not([data-saiu]) > .janela { min-height: 80px; }
+.frente { position: relative; display: flex; align-items: center; box-sizing: border-box; min-height: inherit; padding-block: 16px; padding-inline-start: 16px; background: var(--g-surface); translate: var(--_x) 0; touch-action: pan-y; transition: translate var(--g-spring) var(--g-ease-spring); }
+.linha[data-arrasta] .frente { transition: none; user-select: none; -webkit-user-select: none; cursor: grabbing; }
+.linha + .linha .frente::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; height: 1px; background: var(--g-divider); }
+.conteudo { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mais { flex: none; margin-inline-end: 8px; }
+.fundo { position: absolute; inset: 0; display: flex; }
+.fundo[data-onde="fim"] { justify-content: flex-end; }
+.linha[data-inicio] .fundo[data-onde="fim"], .linha:not([data-inicio]) .fundo[data-onde="inicio"] { visibility: hidden; }
+.fundo button {
+  --_cor: var(--g-surface-2); flex: 0 0 76px; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 5px; margin: 0; padding: 0 4px; border: 0; background: var(--_cor); color: var(--g-text); font: 500 var(--g-fs-xs)/1.2 var(--g-font); cursor: pointer;
+}
+.fundo button[data-tone="accent"] { background: var(--g-action); color: var(--g-on-action); }
+.fundo button[data-tone="danger"] { background: var(--g-danger); color: var(--g-bg); }
+/* A primeira cresce junto com o dedo; passando do ponto, ela é a que vale. */
+.fundo button[data-primeira] { flex-basis: max(76px, calc(max(var(--_x), -1 * var(--_x)) - 76px * (var(--_n) - 1))); }
+.fundo[data-onde="fim"] button[data-primeira] { flex-basis: max(76px, calc(max(var(--_x), -1 * var(--_x)) - 76px * (var(--_m) - 1))); }
+.linha[data-cheia] .icone { scale: 1.2; }
+.icone { display: grid; transition: scale var(--g-spring) var(--g-ease-spring); }
+.nome { max-width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+@media (prefers-reduced-motion: reduce) { .linha, .frente { transition-duration: 0s; } }

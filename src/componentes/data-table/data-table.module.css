@@ -1,0 +1,69 @@
+.wrapper, .message { font-family: var(--g-font); font-size: 14px; line-height: var(--g-leading); color: var(--g-text); border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface); overflow: hidden; }
+.message { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--g-muted); box-sizing: border-box; padding: 16px; text-align: center; }
+.wrapper:focus-visible, .message:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+/* --g-list-end: quanto uma barra que flutua sobre a caixa ocupa do pé dela (SelectionBar). */
+.scroller { --_tom: color-mix(in oklab, var(--g-surface-2) 60%, var(--g-surface)); overflow: auto; position: relative; scroll-padding-bottom: var(--g-list-end, 0px); }
+.head, .row { display: grid; width: 100%; min-width: var(--min-width); box-sizing: border-box; }
+/* O tom do cabeçalho não é material: fica também em repouso. Com linhas por baixo, ele tinge o vidro. */
+.head.head { position: sticky; top: 0; z-index: 1; color: var(--g-muted); font-size: 12px; font-weight: 500; height: var(--row); }
+.head[data-livre] { background: var(--_tom); }
+.body { position: relative; isolation: isolate; width: 100%; min-width: var(--min-width); margin-bottom: var(--g-list-end, 0px); }
+/* Fundo opaco: ao ordenar, as linhas se cruzam, e o texto de baixo apareceria. */
+.row {
+  position: absolute; top: 0; left: 0; height: var(--row); border-bottom: 1px solid var(--g-panel-line); background: var(--g-surface); font-variant-numeric: tabular-nums;
+  transition: background-color var(--g-fast) var(--g-ease-standard);
+}
+@media (hover: hover) and (pointer: fine) { .row:hover { background: var(--g-surface-2); } }
+.row[aria-selected="true"] { background: var(--g-selected); }
+/* A linha de baixo cobriria o anel de foco dos controles. */
+.row:focus-within { z-index: 1; }
+.row:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.cell { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 12px; overflow: hidden; white-space: nowrap; }
+.text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Quem é, primeiro. O apoio recua, e o valor continua com a cor do texto. */
+.row > .main { font-weight: 600; }
+.row > :not(.main, [data-align="end"], .actions) { color: var(--g-muted-strong); }
+.actions { overflow: visible; }
+.actions :is(button, a) { white-space: nowrap; }
+.cell[data-align="end"] { justify-content: flex-end; }
+.selecao { justify-content: center; padding: 0; overflow: visible; }
+
+/* O <input> nativo com o nosso desenho. */
+.caixa {
+  appearance: none; position: relative; flex: none; box-sizing: border-box; width: 18px; height: 18px; margin: 0;
+  border: 1.5px solid var(--g-control-border); border-radius: calc(5px * var(--g-round)); background-color: transparent; cursor: pointer;
+}
+.caixa:is(:checked, :indeterminate) { background-color: var(--g-action); border-color: var(--g-action); }
+.caixa:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.caixa::after {
+  content: ""; position: absolute; inset: 1.5px; background: var(--g-on-action); opacity: 0; scale: calc(1 - 0.4 * var(--g-shift));
+  clip-path: polygon(14% 52%, 26% 40%, 42% 56%, 74% 22%, 86% 34%, 42% 80%);
+  transition: opacity var(--g-fast) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring);
+}
+.caixa:is(:checked, :indeterminate)::after { opacity: 1; scale: 1; }
+.caixa:indeterminate::after { clip-path: inset(41% 16% round 1px); }
+/* Meio px: a célula não conta a borda de baixo da linha. */
+@media (pointer: coarse) { .caixa::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2); translate: 0 0.5px; } }
+@media (forced-colors: active) {
+  .caixa { appearance: auto; border: revert; background: revert; }
+  .caixa::after { content: none; }
+}
+
+/* A seta tem lugar reservado e um desenho só: gira ao inverter. */
+.sort { position: relative; min-width: 0; max-width: 100%; display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; border-radius: calc(4px * var(--g-round)); background: none; color: inherit; font: inherit; cursor: pointer; }
+[data-align="end"] .sort { flex-direction: row-reverse; }
+@media (pointer: coarse) {
+  .sort { min-width: 44px; }
+  .sort::before { content: ""; position: absolute; inset: calc((100% - 44px) / 2) 0; }
+}
+.sort:active { color: var(--g-text); }
+.sort svg { flex: none; opacity: 0; rotate: 0deg; transition: opacity var(--g-fast) var(--g-ease-standard), rotate var(--g-spring) var(--g-ease-spring); }
+.sort:focus-visible svg { opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) { .sort:hover { color: var(--g-text); } .sort:hover svg { opacity: 0.6; } }
+[aria-sort="ascending"] .sort svg, [aria-sort="descending"] .sort svg { opacity: 1; }
+[aria-sort="descending"] .sort svg { rotate: 180deg; }
+.sort:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.wrapper[data-state="refreshing"] .head { box-shadow: inset 0 -2px var(--g-accent); }
+/* O alto contraste do sistema apaga sombras. */
+@media (forced-colors: active) { .wrapper[data-state="refreshing"] .head { border-bottom: 2px solid Highlight; } }
+.refreshError { display: flex; align-items: center; gap: 8px; padding: 6px 12px; color: var(--g-warning); border-bottom: 1px solid var(--g-border); }

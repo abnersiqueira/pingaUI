@@ -1,0 +1,66 @@
+/* Medidas que dá para trocar: --g-trace-row, --g-trace-mark, --g-trace-gap, --g-trace-indent, --g-trace-padding e --g-trace-data-height. */
+.trace {
+  --linha: var(--g-trace-row, calc(var(--g-control-h) - 4px)); --marca: var(--g-trace-mark, 18px); --vao: var(--g-trace-gap, 10px);
+  --recuo: var(--g-trace-indent, calc(8px + var(--marca) + var(--vao)));
+}
+.trace:not([data-appearance="none"]) { padding: var(--g-trace-padding, 8px); }
+.trace:focus-visible, .lista > li:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; border-radius: var(--g-radius-sm); }
+.lista { margin: 0; padding: 0; list-style: none; }
+.lista > li { min-width: 0; }
+.lista > li[data-nova] { animation: entrar var(--g-spring) var(--g-ease-spring); }
+@keyframes entrar { from { opacity: 0; transform: translateY(calc(6px * var(--g-shift))); } }
+
+/* Sem espaço ao lado, a ação desce para a linha de baixo. */
+.topo { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.linha {
+  box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--vao); flex: 1 1 280px; width: 100%; min-width: 0; min-height: var(--linha);
+  padding: max(2px, (var(--linha) - 1em * var(--g-leading)) / 2) 8px;
+  border: 0; border-radius: var(--g-radius-sm); background: none; color: inherit; font: inherit; text-align: start;
+}
+/* Alinha o lado direito com o das linhas que têm seta. */
+.lista:has(> li > .topo > button.linha) > li > .topo > div.linha { padding-inline-end: calc(22px + var(--vao)); }
+button.linha { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color var(--g-fast) var(--g-ease-standard); }
+button.linha:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { button.linha:hover { background: var(--g-surface-2); } }
+button.linha:active { background: color-mix(in oklab, var(--g-surface-2) 90%, var(--g-text)); }
+@media (pointer: coarse) { button.linha { min-height: 44px; padding-block: 12px; } }
+
+/* Mesma altura da primeira linha do título, para a marca ficar no meio dela. */
+.icone { flex: none; display: grid; place-items: center; min-width: var(--marca); height: calc(1em * var(--g-leading)); color: var(--g-muted); }
+.icone svg { width: var(--marca); height: var(--marca); }
+.titulo { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:is([data-status="success"], [data-status="pending"], [data-status="cancelled"]) > * > .linha > .titulo, .resumo[data-status="success"] > .linha > .titulo { color: var(--g-muted); }
+.lado { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 8px; max-width: 50%; color: var(--g-muted); font-size: var(--g-fs-xs); line-height: calc(var(--g-fs-md) * var(--g-leading)); overflow-wrap: break-word; }
+.duracao { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-status="waiting"] > .linha .situacao, [data-status="waiting"] > .topo .situacao { color: var(--g-warning); }
+:is([data-status="error"], [data-status="timeout"]) > .linha .situacao, :is([data-status="error"], [data-status="timeout"]) > .topo .situacao { color: var(--g-danger); }
+.seta { flex: none; margin-block-start: calc((1em * var(--g-leading) - 14px) / 2); color: var(--g-muted); transition: rotate var(--g-spring) var(--g-ease-spring); }
+[aria-expanded="true"] > .seta { rotate: 90deg; }
+
+.acao { margin-block: max(0px, (var(--linha) - var(--g-control-h) + 8px) / 2); margin-inline-start: auto; }
+.nota { box-sizing: border-box; flex-basis: 100%; padding: 0 8px 8px var(--recuo); color: var(--g-muted); font-size: var(--g-fs-sm); }
+.nota[role="alert"] { color: var(--g-danger); }
+/* Em tela estreita, a ação fica embaixo, alinhada com o título. */
+@media (max-width: 30rem) {
+  .linha { flex-basis: 100%; }
+  .acao { order: 1; margin: 0 8px 8px var(--recuo); }
+  /* Sem contorno, quem alinha é o texto. */
+  .cancelar { margin-inline-start: calc(var(--recuo) - 13px); }
+}
+
+.dentro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 2px 8px 10px var(--recuo); }
+.detalhe { color: var(--g-muted); font-size: var(--g-fs-sm); overflow-wrap: anywhere; }
+/* Um fio sai do meio da marca do pai. */
+.dentro > .lista { margin-inline: calc(8px + var(--marca) / 2 - var(--recuo)) -8px; padding-inline-start: calc(var(--marca) / 2 + var(--vao) - 9px); border-inline-start: 1px solid var(--g-border); }
+
+.dados { box-sizing: border-box; min-width: 0; padding: 10px 12px; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: color-mix(in oklab, var(--g-bg) 50%, var(--g-surface)); font-size: var(--g-fs-sm); }
+.rotulo { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.dados dl { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 2px 14px; margin: 4px 0 0; }
+.dados dl > div { display: contents; }
+.dados dt { color: var(--g-muted); }
+.dados :is(dt, dd) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.dados pre { margin: 4px 0 0; font: var(--g-fs-xs)/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dados pre[data-texto] { font: inherit; }
+.dados pre[data-rola] { max-height: var(--g-trace-data-height, 240px); overflow: auto; overscroll-behavior: contain; }
+.dados pre:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .lista > li[data-nova] { animation: none; } }

@@ -1,0 +1,38 @@
+.caixa {
+  display: flex; align-items: center; gap: 1px; box-sizing: border-box; min-height: 76px; padding: 0 8px 0 18px; border: 1px solid var(--g-control-border); border-radius: var(--g-radius-panel); background: var(--g-surface); cursor: text;
+  transition: border-color var(--g-fast) var(--g-ease-standard);
+}
+.caixa:has(input:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.caixa.caixa:has([aria-expanded="true"]) { border-color: var(--g-focus); }
+.caixa[data-invalid] { border-color: var(--g-danger); }
+.caixa[data-disabled] { opacity: .5; cursor: not-allowed; }
+.simbolo { flex: none; color: var(--g-muted-strong); font-size: 24px; line-height: 1.3; letter-spacing: -.01em; }
+.area { flex: 1; min-width: 0; container-type: inline-size; height: 32px; display: flex; align-items: center; }
+/* Um valor comprido diminui em vez de sair da caixa. Um algarismo tem uns 0,6 da altura da letra. */
+.valor { position: relative; display: inline-grid; min-width: 1ch; font-size: clamp(14px, calc(100cqi / (var(--_n) * .6)), 24px); font-weight: 500; line-height: 1.3; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.espelho { grid-area: 1 / 1; white-space: pre; }
+.resto { color: color-mix(in oklab, var(--g-muted) 65%, transparent); }
+/* Parado, quem aparece é o texto de baixo, que rola os algarismos; ao digitar, os dois são iguais. */
+.valor > input { position: absolute; inset: 0 -4px 0 0; box-sizing: border-box; margin: 0; padding: 0; width: calc(100% + 4px); border: 0; outline: none; background: none; color: transparent; font: inherit; letter-spacing: inherit; font-variant-numeric: inherit; caret-color: var(--g-accent); }
+.valor > input::selection { background: color-mix(in oklab, var(--g-accent) 30%, transparent); }
+.valor > input:disabled { cursor: not-allowed; }
+.moeda { display: flex; flex: none; align-items: center; gap: 6px; box-sizing: border-box; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--g-radius); background: transparent; color: var(--g-text); font: 500 var(--g-fs-sm) var(--g-font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.moeda[aria-expanded="true"] { background: var(--g-fill); }
+.moeda:focus-visible, .soma:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.moeda:disabled, .soma:disabled { cursor: not-allowed; }
+.baixo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-top: 12px; }
+.somas { display: flex; flex-wrap: wrap; gap: 6px; }
+.soma { box-sizing: border-box; min-height: 30px; margin: 0; padding: 0 12px; border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); background: var(--g-surface); color: var(--g-text); font: 500 var(--g-fs-xs) var(--g-font); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.soma:disabled { opacity: .5; }
+.limites { color: var(--g-muted); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; }
+.lista { --_largura: 256px; }
+.opcao { justify-content: flex-start; gap: 12px; }
+.sinal { width: 24px; flex: none; color: var(--g-muted-strong); text-align: center; }
+.codigo { flex: none; width: 30px; font-weight: 500; }
+.nome { flex: 1; min-width: 0; color: var(--g-muted-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .caixa:hover:not([data-disabled], [data-invalid], :has([aria-expanded="true"])) { border-color: color-mix(in oklab, var(--g-muted) 70%, var(--g-control-border)); }
+  .moeda:hover:not(:disabled), .soma:hover:not(:disabled) { background: var(--g-fill); }
+}
+@media (pointer: coarse) { .soma { min-height: 44px; padding-inline: 16px; } }
+@media (forced-colors: active) { .valor > input { color: CanvasText; } .espelho { visibility: hidden; } .resto { visibility: visible; } }

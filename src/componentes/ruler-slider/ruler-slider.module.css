@@ -1,0 +1,24 @@
+.raiz { display: grid; justify-items: center; box-sizing: border-box; width: 100%; min-width: 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.rotulo { color: var(--g-muted-strong); text-align: center; overflow-wrap: anywhere; }
+.valor { margin-block: 5px 14px; font-size: 15px; font-weight: 500; line-height: 17px; font-variant-numeric: tabular-nums; }
+.valor > small { margin-inline-start: 4px; color: var(--g-muted-strong); font-size: var(--g-fs-sm); font-weight: 400; }
+.regua {
+  position: relative; box-sizing: border-box; width: 100%; height: 72px; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface); overflow: hidden;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.regua:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.regua[data-pega] { cursor: grabbing; }
+.regua[aria-disabled] { opacity: .5; cursor: not-allowed; }
+.janela { position: absolute; inset: 0; mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); }
+/* O zero da fita fica no meio da régua, e a fita anda para o valor ficar embaixo da agulha. */
+.fita { position: absolute; top: 0; left: 50%; width: calc(var(--_total) * 1px); height: 100%; translate: calc(var(--_x) * -1px) 0; transition: translate var(--g-spring-slow) var(--g-ease-spring); }
+[data-pega] .fita { transition: none; }
+.riscos { position: absolute; top: 0; left: -1px; width: calc(100% + 2px); height: 28px; }
+.riscos, .riscos::before, .riscos::after { --_cor: color-mix(in oklab, var(--g-control-border) 60%, transparent); background: repeating-linear-gradient(to right, var(--_cor) 0 1px, transparent 1px calc(var(--_vao) * 1px)) 0 0 / 100% var(--_alto, 12px) no-repeat; }
+.riscos::before, .riscos::after { content: ""; position: absolute; inset: 0; }
+.riscos::before { --_vao: var(--_meio); --_alto: 19px; --_cor: var(--g-control-border); }
+.riscos::after { --_vao: var(--_grande); --_alto: 28px; --_cor: var(--g-muted); }
+.numero { position: absolute; top: 34px; left: calc(var(--_em) * 1px); color: var(--g-muted-strong); font-size: var(--g-fs-xs); line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; translate: -50% 0; }
+.agulha { position: absolute; top: 0; left: 50%; width: 2px; height: 36px; margin-inline-start: -1px; border-radius: 0 0 1px 1px; background: var(--g-action); }
+@media (prefers-reduced-motion: reduce) { .fita { transition: none; } }
+@media (forced-colors: active) { .riscos, .riscos::before, .riscos::after { --_cor: CanvasText; forced-color-adjust: none; } .agulha { background: Highlight; } }

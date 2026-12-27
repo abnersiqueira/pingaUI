@@ -1,0 +1,13 @@
+.leitura { display: grid; margin-bottom: 22px; color: var(--g-muted-strong); }
+.leitura > p { display: flex; align-items: baseline; gap: 6px; color: var(--g-text); font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -0.02em; }
+.leitura small { font-size: var(--g-fs-sm); font-weight: 400; letter-spacing: 0; }
+.leitura > span:last-child { color: var(--g-muted); overflow-wrap: anywhere; }
+.quadro { position: relative; }
+.quadro > svg { display: block; overflow: visible; }
+.quadro [data-longe=""] { opacity: 0; }
+.barra { fill: var(--pinga-series-1); transition: opacity var(--g-fast) var(--g-ease-standard), d var(--g-spring) var(--g-ease); }
+.barra[data-longe] { opacity: 0.35; }
+.media { stroke: var(--g-text); stroke-dasharray: 3 3; }
+.nomeDaMedia { color: var(--g-text); font-weight: 500; }
+.quadro [data-ativa] { color: var(--g-text); }
+.toque { position: absolute; inset: 0; }

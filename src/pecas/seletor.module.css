@@ -1,0 +1,12 @@
+/* O que os seletores têm em comum, em cima de campo.module.css: a caixa vira botão, com a seta no fim. */
+.gatilho { display: flex; align-items: center; gap: 8px; margin: 0; padding-block: 6px; line-height: var(--g-leading); font-size: var(--g-fs-sm); text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gatilho.gatilho[aria-expanded="true"], .aberto.aberto { border-color: var(--g-focus); }
+.texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vazio { color: var(--g-muted); }
+.icone { display: inline-flex; flex: none; color: var(--g-muted); }
+.seta { flex: none; color: var(--g-muted); pointer-events: none; transition: rotate var(--g-spring) var(--g-ease-spring); }
+[aria-expanded="true"] > .seta, .aberto > .seta { rotate: 180deg; }
+.limpar { --_x: 32px; }
+.nada { margin: 0; padding: 12px; color: var(--g-muted); font-size: var(--g-fs-sm); text-align: center; }
+.visto { flex: none; }
+.nome { min-width: 0; }

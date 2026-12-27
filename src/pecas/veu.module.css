@@ -1,0 +1,8 @@
+/* O véu atrás de uma janela só escurece: quem desfoca é a janela. Os dois ficam na mesma camada, e uma janela aberta de dentro de outra cobre a primeira inteira. */
+.veu { position: fixed; inset: 0; z-index: var(--g-z-modal); background: var(--g-scrim); }
+/* Na saída, o clique já é da página. !important: o Radix grava pointer-events no style. */
+.veu[data-state="closed"], .veu[data-state="closed"] + * { pointer-events: none !important; }
+/* Para janelas que entram por CSS; nas outras, a opacidade acompanha a peça. */
+.esmaece { --espera: var(--g-fast); transition: opacity var(--g-enter) var(--g-ease); }
+.esmaece[data-state="closed"] { opacity: 0; transition-duration: var(--g-fast); }
+@starting-style { .esmaece[data-state="open"] { opacity: 0; } }

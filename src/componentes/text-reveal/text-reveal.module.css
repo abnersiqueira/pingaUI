@@ -1,0 +1,6 @@
+.texto { margin: 0; font: inherit; overflow-wrap: anywhere; }
+/* A folga em volta deixa passar acento e perna de letra; a margem negativa a devolve. */
+.fresta { display: inline-block; overflow: clip; vertical-align: top; padding: 0.12em 0.1em; margin: -0.12em -0.1em; }
+.fresta > span { display: inline-block; animation: subir var(--g-spring-slow) var(--g-ease-spring) calc(var(--espera) + var(--i) * 45ms) backwards; }
+@keyframes subir { from { translate: 0 calc(115% * var(--g-shift)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fresta > span { animation: none; } }

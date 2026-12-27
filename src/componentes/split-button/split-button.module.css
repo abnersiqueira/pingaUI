@@ -1,0 +1,7 @@
+.grupo { display: inline-flex; max-width: 100%; }
+.grupo .acao { min-width: 0; font-size: var(--g-fs-sm); font-weight: 500; border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+.grupo .mais { border-inline-start: 0; border-start-start-radius: 0; border-end-start-radius: 0; }
+.mais svg { color: inherit; }
+/* A divisa não vai de ponta a ponta: os dois continuam um botão só. */
+.mais::before { content: ""; position: absolute; inset-block: 7px; inset-inline-start: 0; width: 1px; background: currentColor; opacity: 0.35; }
+[data-variant="secondary"] .mais::before { background: var(--g-border); opacity: 1; }

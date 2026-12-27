@@ -1,0 +1,41 @@
+/* O que não muda por tela nem por estado está em `style`, no componente: a folha comum tem limite. */
+.raiz:has(.tabela) .visoes { display: none; }
+.visoes { display: flex; padding: 3px; border-radius: var(--g-radius-pill); background: var(--g-surface-2); }
+.visoes button { min-height: 30px; padding: 0 12px; border: 0; border-radius: inherit; background: none; color: var(--g-muted); font: 500 var(--g-fs-sm) var(--g-font); cursor: pointer; }
+.visoes [aria-pressed="true"] { background: color-mix(in oklab, var(--g-accent) 18%, var(--g-surface-2)); color: var(--g-text); }
+.visoes button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+
+.grade { --nome: var(--g-cohort-name, 116px); overflow: auto; }
+.grade table {
+  table-layout: fixed; border-spacing: var(--vao) var(--g-cohort-row-gap, 5px); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums;
+  width: clamp(var(--nome) + var(--n) * (var(--g-cohort-cell-min, max(var(--minimo, 40px), var(--texto))) + var(--vao)) + 2 * var(--vao), 100%, var(--nome) + var(--n) * (var(--g-cohort-cell-max, 96px) + var(--vao)));
+}
+.grade :is(td, th) { padding: 0; font-weight: 500; text-align: center; }
+.grade thead { position: sticky; top: 0; z-index: 2; color: var(--g-muted); }
+.grade tr > :first-child { position: sticky; left: 0; z-index: 1; width: var(--nome); text-align: start; overflow-wrap: break-word; line-height: 1.25; }
+.grade[data-rola~="x"] tr > :first-child, .grade[data-rola~="y"] thead * { background: var(--superficie); }
+/* O fundo do <thead> não cobre os vãos entre as linhas dele. */
+.grade[data-rola~="y"] thead tr > * { box-shadow: 0 0 0 5px var(--superficie); }
+.grade th > span:last-child:not([class]) { float: inline-end; padding-inline-end: 8px; color: var(--g-muted); font-weight: 400; }
+/* Cada turma é uma fita: só as pontas são redondas. Branco até a luminância 0,179 e preto acima dela: ao menos 4,58:1 sobre qualquer cor. */
+:where(.grade tbody) [data-j] {
+  --k: clamp(0, (0.179 - y) * 1e9, 1); --ponta: var(--g-cohort-cell-radius, calc(10px * var(--g-round)));
+  height: var(--g-cohort-cell-height, var(--minimo, 34px)); border-radius: var(--g-cohort-cell-radius, 3px); background: var(--tom);
+}
+.grade [style] { color: color(from var(--tom) xyz-d65 calc(0.95 * var(--k)) var(--k) calc(1.089 * var(--k))); }
+@supports not (color: color(from red xyz-d65 x y z)) { .grade [style] { background: color-mix(in oklab, var(--tom) 35%, var(--superficie)); color: var(--g-text); } }
+.grade tbody th + td { border-start-start-radius: var(--ponta); border-end-start-radius: var(--ponta); }
+.grade tbody [data-fim] { border-start-end-radius: var(--ponta); border-end-end-radius: var(--ponta); }
+.raiz [data-partial] { border: 1.5px dashed var(--g-muted); background: color-mix(in oklab, var(--tom, transparent) 25%, transparent); color: var(--g-text); }
+.grade thead [data-ativo] { color: var(--g-text); }
+.grade [data-ativo] > td[data-ativo], .grade [aria-current] { outline: 2px solid var(--g-text); }
+/* Sem opacity: 600 camadas a cada passo do ponteiro custam caro. */
+.grade[data-aponta] tbody tr:not([data-ativo]) > td[data-j]:not([data-ativo]) { background: color-mix(in oklab, var(--tom, transparent) 32%, var(--superficie)); color: var(--g-muted); }
+
+@container (max-width: 560px) {
+  .grade { --nome: var(--g-cohort-name, 64px); }
+  .grade th > span:last-child:not([class]) { float: none; display: block; }
+  .raiz .detalhe { min-height: calc(2em * var(--g-leading)); }
+}
+@media (pointer: coarse) { .grade { --minimo: 44px; } .visoes button { min-height: 44px; } }
+@media (forced-colors: active) { .visoes [aria-pressed="true"] { border: 2px solid; } }

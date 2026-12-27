@@ -1,0 +1,26 @@
+/* O material de tudo que flutua sobre o conteúdo: menu, janela, aviso, barra. Conteúdo nunca é de vidro.
+   .vidro: a própria peça é de vidro. .barra: o vidro fica numa camada atrás dela, porque uma barra guarda botões que abrem menus, e vidro no pai impediria o do filho e prenderia quem é fixed.
+   O raio do desfoque é fixo em cada peso: o Safari ignora var() dentro de -webkit-backdrop-filter. */
+.vidro, .barra {
+  --g-muted: var(--g-muted-strong); --g-danger: var(--g-danger-strong); --g-success: var(--g-success-strong); --g-warning: var(--g-warning-strong); --g-accent: var(--g-accent-strong); --g-surface-2: var(--g-fill); --g-border: var(--g-divider);
+  --pinga-surface-muted: var(--g-fill);
+  color: var(--g-text);
+}
+.vidro, .barra::before { border: 1px solid var(--g-glass-line); background: var(--g-raised); box-shadow: inset 0 1px 0 var(--g-glass-light), var(--g-shadow-float); }
+.barra { position: relative; z-index: 0; }
+.barra::before { content: ""; position: absolute; z-index: -1; inset: 0; box-sizing: border-box; border-radius: inherit; pointer-events: none; transition: opacity var(--g-fast) var(--g-ease-standard); }
+/* Nada por baixo: sem material. */
+.barra[data-livre]::before { opacity: 0; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidro, .barra::before { background: color-mix(in oklab, var(--g-raised) var(--g-glass-tint), transparent); -webkit-backdrop-filter: blur(20px) saturate(1.7); backdrop-filter: blur(20px) saturate(1.7); }
+  .vidro[data-weight="thin"], .barra[data-weight="thin"]::before { -webkit-backdrop-filter: blur(12px) saturate(1.7); backdrop-filter: blur(12px) saturate(1.7); }
+  .vidro[data-weight="thick"], .barra[data-weight="thick"]::before { background: color-mix(in oklab, var(--g-raised) var(--g-glass-tint-thick), transparent); -webkit-backdrop-filter: blur(32px) saturate(1.7); backdrop-filter: blur(32px) saturate(1.7); }
+  /* A barra fica o tempo todo sobre o que rola. Com 32 px, a conversa perdia até um terço dos quadros sem placa de vídeo; com 12, perto de nada. O tom continua o do vidro espesso. */
+  .barra[data-weight="thick"]::before { -webkit-backdrop-filter: blur(12px) saturate(1.7); backdrop-filter: blur(12px) saturate(1.7); }
+}
+/* Quanto mais fundo na pilha, mais sólido: vidro sobre vidro vira névoa. */
+.vidro[data-depth], [data-material="solid"] .vidro, .barra[data-depth]::before, [data-material="solid"] .barra::before { background: var(--g-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.vidro[data-depth], .barra[data-depth]::before { background: color-mix(in oklab, var(--g-raised) 94%, var(--g-text)); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .vidro.vidro, .barra.barra::before { border-color: var(--g-control-border); background: var(--g-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

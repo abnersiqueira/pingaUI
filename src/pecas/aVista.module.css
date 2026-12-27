@@ -1,0 +1,2 @@
+/* Quanto as barras da página cobrem, já em px, para o JS ler. Só vale para quem não é rolado até a vista. */
+.livre { scroll-margin-block: var(--g-sticky-top, 0px) max(var(--g-sticky-bottom, 0px), var(--g-bottom-bar, 0px)); }

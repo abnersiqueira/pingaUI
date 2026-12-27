@@ -1,0 +1,16 @@
+.raiz { display: grid; justify-items: center; gap: 10px; margin: 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); text-align: center; overflow-wrap: anywhere; }
+.medidor { position: relative; width: 100%; max-width: 176px; }
+.medidor svg { display: block; width: 100%; }
+.medidor path { fill: none; stroke: var(--_tom); stroke-width: 16; stroke-linecap: round; }
+.medidor .trilho { stroke: color-mix(in oklab, var(--_tom) 16%, transparent); transition: stroke var(--g-enter) var(--g-ease); }
+.valor { transition: stroke-dasharray var(--g-spring-slow) var(--g-ease-spring), stroke var(--g-enter) var(--g-ease); }
+.valor[data-vazio] { stroke: none; }
+.centro { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding-top: 14px; }
+.numero { font: 500 var(--g-fs-2xl)/1 var(--g-font); }
+.numero small { font-size: var(--g-fs-xs); color: var(--g-muted-strong); }
+.faixa { max-width: 100px; color: var(--_tom); font: 500 var(--g-fs-xs)/var(--g-leading) var(--g-font); }
+.raiz figcaption { display: grid; gap: 2px; }
+.raiz strong { font-weight: 500; }
+.raiz figcaption span { color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+@media (prefers-reduced-motion: reduce) { .valor { transition-duration: 0s; } }
+@media (forced-colors: active) { .medidor path { stroke: GrayText; } .medidor .valor:not([data-vazio]) { stroke: Highlight; } }

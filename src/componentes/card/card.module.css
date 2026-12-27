@@ -1,0 +1,17 @@
+.cartao { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; height: 100%; overflow: hidden; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; transition: border-color var(--g-fast) var(--g-ease-standard), background-color var(--g-fast) var(--g-ease-standard); }
+.midia { display: flex; min-height: 120px; overflow: hidden; border-bottom: 1px solid var(--g-divider); background: var(--g-surface-2); }
+.midia > :is(img, video) { width: 100%; object-fit: cover; }
+.corpo { display: flex; flex: 1; flex-direction: column; box-sizing: border-box; padding: 16px; }
+.corpo > h3 { margin: 0; font: 500 var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.corpo > p { margin: 4px 0 0; color: var(--g-muted-strong); text-wrap: pretty; }
+.abre { margin: 0; padding: 0; border: 0; outline: none; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* O cartão inteiro é o botão; as ações ficam por cima. */
+.abre::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cartao:has(.abre:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.pe { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
+.acao { position: relative; flex: none; margin-inline-start: auto; }
+.nomes { display: grid; min-width: 0; }
+.nomes > span { font-weight: 500; }
+.nomes > small { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.mais { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--g-divider); color: var(--g-muted-strong); font-size: var(--g-fs-sm); }
+@media (hover: hover) and (pointer: fine) { .cartao[data-abre]:hover { border-color: color-mix(in oklab, var(--g-muted) 45%, var(--g-border)); } }

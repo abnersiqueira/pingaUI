@@ -1,0 +1,21 @@
+.raiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.raiz[data-orientation="vertical"] { grid-template-columns: auto minmax(0, 1fr); gap: 20px; }
+.caixa { justify-self: start; align-self: start; box-sizing: border-box; max-width: 100%; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface-2); }
+.fila { display: flex; box-sizing: border-box; padding: 3px; border-radius: inherit; isolation: isolate; }
+.fila[data-orientation="vertical"] { flex-direction: column; }
+.aba {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 30px; margin: 0; padding: 0 12px; border: 0; border-radius: max(0px, calc(var(--g-radius) - 4px)); background: none; color: var(--g-muted-strong);
+  font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color var(--g-fast) var(--g-ease-standard);
+}
+.fila[data-orientation="vertical"] > .aba { justify-content: flex-start; }
+.aba[data-state="active"] { color: var(--g-chosen-ink); }
+.aba:disabled { opacity: 0.5; cursor: not-allowed; }
+.aba:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.marca { background: var(--g-chosen); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.conteudo { min-width: 0; border-radius: var(--g-radius-sm); color: var(--g-muted-strong); animation: aparece var(--g-enter) var(--g-ease); }
+.conteudo:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 4px; }
+.conteudo[data-state="inactive"] { display: none; }
+@keyframes aparece { from { opacity: 0; } }
+@media (hover: hover) and (pointer: fine) { .aba[data-state="inactive"]:not(:disabled):hover { color: var(--g-text); } }
+@media (pointer: coarse) { .aba { min-height: 44px; } }
+@media (forced-colors: active) { .aba[data-state="active"] { outline: 2px solid Highlight; outline-offset: -2px; } }

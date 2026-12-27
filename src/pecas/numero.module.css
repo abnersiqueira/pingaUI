@@ -1,0 +1,9 @@
+.caixa { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; font-variant-numeric: tabular-nums; }
+.caixa[data-moving] { overflow: clip; white-space: nowrap; }
+.caixa[data-moving] > span:first-child { opacity: 0; }
+/* Pela direita: as unidades ficam no lugar quando o número ganha ou perde casas. */
+.camada { position: absolute; inset-block: 0; right: 0; display: flex; white-space: pre; pointer-events: none; }
+.coluna { position: relative; }
+.entra { display: block; }
+.sai { position: absolute; inset: 0; }
+.resto { position: absolute; right: 100%; }

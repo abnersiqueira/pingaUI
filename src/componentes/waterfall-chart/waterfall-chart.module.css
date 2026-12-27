@@ -1,0 +1,21 @@
+/* Onde cada coisa fica, em pé ou deitado, vem do componente: aqui, só a aparência. */
+.quadro { --_b: min(var(--g-waterfall-chart-bar, 24px), 56%); --_r: var(--g-waterfall-chart-radius, calc(4px * var(--g-round))); display: grid; overflow-x: auto; scrollbar-width: thin; font-size: var(--g-fs-xs); }
+.quadro[data-deitado] { grid-auto-rows: minmax(var(--g-waterfall-chart-row, 36px), 1fr); }
+.parte { display: grid; min-width: 0; border-radius: var(--g-radius-sm); cursor: pointer; transition: opacity var(--g-fast) var(--g-ease-standard); }
+.quadro[data-lendo] > :not([data-ativa]) { opacity: 0.35; }
+.parte[data-escolhida] { outline: 1px solid var(--g-control-border); outline-offset: -1px; }
+.nome { align-self: center; display: -webkit-box; overflow: hidden; color: var(--g-muted); line-height: 1.4; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.parte[data-escolhida] > .nome { color: var(--g-text); font-weight: 600; }
+.quadro:not([data-deitado]) .nome { order: 1; align-self: start; padding: 6px 3px 4px; text-align: center; }
+.trilho { position: relative; }
+.barra { position: absolute; }
+.tinta { position: absolute; inset: 0; }
+.valor { align-self: center; color: var(--g-text); font-weight: 550; font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.barra > .valor { position: absolute; left: 50%; transform: translateX(-50%); }
+/* Sem altura, só a borda de cima aparece; sem largura, só a do lado. */
+.fio { position: absolute; border: solid color-mix(in oklab, var(--g-control-border) 60%, transparent); border-width: 1px 0 0 1px; }
+.nota { margin: 8px 0 0; color: var(--g-muted); font-size: var(--g-fs-xs); }
+/* Guarda as linhas da frase mais longa: sem isso, ler uma parte empurraria o desenho sob o ponteiro. */
+p.frase { min-height: calc(var(--_linhas, 1) * 1em * var(--g-leading)); }
+@media (pointer: coarse) { .quadro[data-deitado] { grid-auto-rows: minmax(max(44px, var(--g-waterfall-chart-row, 0px)), 1fr); } }
+@media (forced-colors: active) { .tinta { border: 1px solid CanvasText; background: CanvasText !important; } [data-sentido="down"] > .tinta { background: Canvas !important; } }

@@ -1,0 +1,5 @@
+/* Botão que abre um menu: a seta aponta para onde ele vai. */
+.gatilho.gatilho { padding-inline: 10px; font-size: var(--g-fs-sm); font-weight: 500; }
+.seta { flex: none; color: var(--g-muted); transition: rotate var(--g-spring) var(--g-ease-spring); }
+[aria-expanded="true"] .seta { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .seta { transition-duration: 0s; } }

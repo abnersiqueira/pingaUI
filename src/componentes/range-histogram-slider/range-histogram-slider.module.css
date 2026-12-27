@@ -1,0 +1,15 @@
+.raiz { display: grid; gap: 12px; box-sizing: border-box; width: 100%; min-width: 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.cabeca { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.cabeca > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.valor { flex: none; font-variant-numeric: tabular-nums; }
+.valor > i { margin-inline: 4px; color: var(--g-muted); font-style: normal; font-weight: 400; }
+/* As barras encostam no trilho, e tocar nelas também leva o botão mais perto. */
+.faixa.faixa { --_grosso: 4px; padding-top: 0; }
+.barras { display: flex; align-items: flex-end; gap: 2px; height: 76px; margin-bottom: 5px; }
+.barra {
+  --_apagada: color-mix(in oklab, var(--g-text) 11%, transparent); --_acesa: var(--_cheio, var(--g-action));
+  flex: 1 1 0; min-width: 0; height: calc(var(--_parte) * 100%); border-radius: calc(3px * var(--g-round)) calc(3px * var(--g-round)) 0 0;
+  background: linear-gradient(to right, var(--_apagada) var(--_a), var(--_acesa) var(--_a) var(--_b), var(--_apagada) var(--_b));
+}
+[dir="rtl"] .barra { background: linear-gradient(to left, var(--_apagada) var(--_a), var(--_acesa) var(--_a) var(--_b), var(--_apagada) var(--_b)); }
+@media (forced-colors: active) { .barra { --_apagada: GrayText; --_acesa: Highlight; forced-color-adjust: none; } }

@@ -1,0 +1,29 @@
+.nota { --_e: 24px; --_c: 36px; display: grid; justify-items: start; gap: 6px; min-width: 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.nota[data-size="sm"] { --_e: 18px; --_c: 28px; }
+.nota[data-size="lg"] { --_e: 32px; --_c: 44px; }
+.nota[data-disabled] { opacity: .5; }
+.rotulo { font-weight: 500; }
+.linha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+/* A primeira estrela alinha com o rótulo: a folga do alvo fica para fora. */
+.estrelas { display: flex; gap: 2px; margin-inline-start: calc((var(--_e) - var(--_c)) / 2); }
+.casa { position: relative; display: grid; box-sizing: border-box; width: var(--_c); height: var(--_c); place-items: center; border-radius: var(--g-radius-sm); }
+.casa:has(:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.casa > svg, .cheia { grid-area: 1 / 1; width: var(--_e); height: var(--_e); pointer-events: none; }
+.vazia { color: var(--g-control-border); fill: var(--g-fill); }
+.cheia { overflow: hidden; justify-self: start; margin-inline-start: calc((var(--_c) - var(--_e)) / 2); color: var(--g-accent); clip-path: inset(0 calc(100% - var(--_parte)) 0 0); transition: clip-path var(--g-fast) var(--g-ease-standard); }
+[dir="rtl"] .cheia { clip-path: inset(0 0 0 calc(100% - var(--_parte))); }
+.cheia > svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+/* Prévia de uma nota menor: o que vai sair continua à vista, apagado. */
+.casa[data-sai] > .vazia { fill: color-mix(in oklab, var(--g-accent) 30%, transparent); }
+.toque { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.toque:focus-visible { outline: none; }
+.toque:disabled { cursor: not-allowed; }
+.toque[data-meia] { z-index: 1; inset-inline-end: 50%; }
+.casa:active:not(:has(:disabled)) > .cheia, .casa:active:not(:has(:disabled)) > .vazia { scale: .9; }
+.casa > .cheia, .casa > .vazia { transition: scale var(--g-spring) var(--g-ease-spring), clip-path var(--g-fast) var(--g-ease-standard); }
+.palavra { color: var(--g-muted-strong); }
+.palavra > * { justify-items: start; }
+.palavra[data-vazia] { color: var(--g-muted); }
+.ajuda { color: var(--g-muted); font-size: var(--g-fs-xs); }
+@media (pointer: coarse) { .nota:has(.toque) { --_c: 44px; } }
+@media (forced-colors: active) { .cheia { color: Highlight; } }

@@ -1,0 +1,8 @@
+.linha { position: relative; }
+.gatilho { padding-inline-end: 12px; }
+.linha[data-limpa] .fichas { padding-inline-end: 34px; }
+.fichas { display: flex; flex: 1; align-items: center; gap: 5px; min-width: 0; overflow: hidden; }
+.ficha { flex: 0 1 auto; min-width: 0; box-sizing: border-box; padding: 2px 8px; border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); background: var(--g-raised); color: var(--g-muted-strong); font-size: var(--g-fs-xs); font-weight: 500; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mais { flex: none; font-variant-numeric: tabular-nums; }
+/* Botão dentro de botão não existe: este fica por cima, no lugar que a linha guarda. */
+.limpar { position: absolute; top: 50%; inset-inline-end: 34px; translate: 0 -50%; }

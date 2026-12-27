@@ -1,0 +1,2 @@
+.lista { min-width: max(var(--radix-select-trigger-width), 8rem); max-height: min(300px, var(--radix-select-content-available-height)); transform-origin: var(--radix-select-content-transform-origin); }
+.linha[data-state="checked"] { color: var(--g-accent); }

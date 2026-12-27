@@ -1,0 +1,48 @@
+/* No Popover, a altura cabe no espaço que sobra: 34px são o espaço interno e a borda dele. */
+.seletor { box-sizing: border-box; display: flex; flex-direction: column; width: 336px; max-width: 100%; height: 380px; max-height: min(70vh, calc(var(--radix-popover-content-available-height, 100vh) - 34px)); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); --_lado: 40px; }
+
+.busca {
+  flex: none; display: flex; align-items: center; gap: 8px; height: var(--g-control-h); padding-inline: 12px; color: var(--g-muted);
+  border: 1px solid var(--g-control-border); border-radius: var(--g-radius); background: var(--g-surface); transition: border-color var(--g-fast) var(--g-ease-standard);
+}
+.busca:focus-within { border-color: var(--g-focus); outline: 2px solid var(--g-focus); outline-offset: -1px; }
+.busca > svg { flex: none; }
+.busca input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--g-text); font: var(--g-fs-field)/var(--g-leading) var(--g-font); appearance: none; }
+.busca input::placeholder { color: var(--g-muted); opacity: 1; }
+
+.barra { position: relative; flex: none; display: flex; margin-block: 8px 4px; overflow-x: auto; scrollbar-width: none; }
+.barra button { flex: 1 0 32px; display: grid; place-items: center; height: 36px; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted); cursor: pointer; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard); }
+.barra button[aria-current] { background: var(--g-selected); color: var(--g-text); }
+.barra button:disabled { opacity: 0.5; cursor: default; }
+
+.rolagem { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 4px; }
+/* Fora da vista, o navegador não desenha o grupo; a altura dele é estimada em 8 por linha. */
+.grupo { content-visibility: auto; contain-intrinsic-block-size: auto calc(32px + var(--_linhas) * var(--_lado)); }
+.nome { display: flex; align-items: center; height: 32px; padding-inline: 8px; color: var(--g-muted); font-size: var(--g-fs-xs); font-weight: 500; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--_lado), 1fr)); }
+.emoji {
+  display: grid; place-items: center; min-width: 0; height: var(--_lado); padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  font: 24px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+:is(.emoji, .barra button):focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.emoji:active { background: var(--g-selected); }
+@media (hover: hover) and (pointer: fine) {
+  .emoji:hover { background: var(--g-surface-2); }
+  .barra button:hover:not(:disabled) { color: var(--g-text); }
+}
+.vazio { box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 12px; height: 100%; padding: 16px; color: var(--g-muted); text-align: center; }
+
+.tons { flex: none; display: flex; justify-content: flex-end; min-width: 0; margin: 0; padding: 6px 0 0; border: 0; border-top: 1px solid var(--g-border); }
+.tons label { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--g-radius-sm); font: 18px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; cursor: pointer; }
+.tons input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.tons label:has(:checked) { background: var(--g-selected); }
+.tons label:has(:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+@media (pointer: coarse) {
+  .seletor { --_lado: 44px; height: 420px; }
+  .busca { height: 44px; }
+  /* Meia categoria à vista na ponta mostra que a barra rola. */
+  .barra button { flex-basis: max(44px, calc(100% / 5.5)); height: 44px; }
+  .tons label { width: 44px; height: 44px; }
+}
+/* A cor de fundo some em alto contraste. */
+@media (forced-colors: active) { .barra button[aria-current], .tons label:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; } }

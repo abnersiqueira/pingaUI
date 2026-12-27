@@ -1,0 +1,11 @@
+.gatilho { position: relative; display: flex; flex: none; align-self: stretch; margin: -1px 0 -1px -1px; border-radius: var(--g-radius); }
+.gatilho::after { content: ""; position: absolute; inset: 10px 0 10px auto; width: 1px; background: var(--g-divider); }
+.pais { display: flex; align-items: center; gap: 7px; box-sizing: border-box; min-height: var(--g-control-h); margin: 0; padding: 0 14px 0 13px; border: 1px solid transparent; border-radius: inherit; background: none; color: var(--g-text); font: 500 var(--g-fs-sm) var(--g-font); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pais:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.pais:disabled { cursor: not-allowed; }
+.bandeira { flex: none; font-size: 17px; line-height: 1; }
+.numero { font-variant-numeric: tabular-nums; }
+.painel { width: min(340px, calc(100vw - 16px)); }
+.nome { flex: 1; min-width: 0; }
+@media (hover: hover) and (pointer: fine) { .pais:hover:not(:disabled) { background: var(--g-fill); } }
+@media (pointer: coarse) { .pais { min-height: 44px; } }

@@ -1,0 +1,63 @@
+/* A raiz atravessa a área e deixa o clique passar; a caixa é a peça de vidro no canto. */
+.raiz { --_h: var(--g-task-activity-height, 40px); --_b: 28px; --_folga: var(--g-task-activity-gap, 16px); box-sizing: border-box; display: flex; min-width: 0; outline: none; color: var(--g-text); font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+/* Sobe com o que estiver no pé da tela: SelectionBar, StickyBar ou Toolbar. */
+.raiz:not([data-placement="inline"]) {
+  --_pe: max(var(--g-bottom-bar, 0px), var(--g-sticky-bottom, 0px), var(--g-toolbar-bottom, 0px));
+  position: fixed; z-index: var(--g-z-bar); inset: auto var(--_folga) calc(var(--_folga) + env(safe-area-inset-bottom, 0px)); justify-content: flex-end; pointer-events: none;
+  translate: 0 calc(-1 * var(--_pe)); transition: translate var(--g-spring) var(--g-ease-spring);
+}
+.raiz[data-position="absolute"][data-position] { --_pe: max(var(--g-list-end, 0px), var(--g-toolbar-bottom, 0px)); position: absolute; }
+.raiz[data-placement="bottom-start"][data-placement] { justify-content: flex-start; }
+
+.caixa { min-width: 0; max-width: min(100%, var(--g-task-activity-pill, 280px)); border-radius: var(--g-task-activity-radius, var(--g-radius-panel)); pointer-events: auto; translate: 0 0; transition: translate var(--g-spring) var(--g-ease-spring); }
+.caixa[data-aberta] { width: var(--g-task-activity-width, 360px); max-width: 100%; }
+.palco { position: relative; display: flex; flex-direction: column-reverse; border-radius: inherit; transition: opacity var(--g-fast) var(--g-ease-standard); }
+/* A opacidade fica no vidro e no conteúdo, e não no pai deles, que apagaria o desfoque. */
+.caixa[data-state="closed"] { translate: 0 calc(8px * var(--g-shift)); }
+.caixa[data-state="closed"]::before, .caixa[data-state="closed"] > .palco { opacity: 0; transition: opacity var(--g-exit) var(--g-ease-standard); }
+@starting-style { .caixa:not([data-state="closed"]) { translate: 0 calc(16px * var(--g-shift)); } .caixa:not([data-state="closed"])::before, .palco { opacity: 0; } .linha { opacity: .4; } }
+
+.pilula { box-sizing: border-box; display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; max-width: 100%; height: var(--_h); padding: 0 12px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.caixa[data-aberta] .pilula { border-top-left-radius: 0; border-top-right-radius: 0; }
+[data-placement="bottom-start"] .pilula { justify-content: flex-start; }
+.pilula:focus-visible, .lista:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .pilula:hover, .acao:hover:not([aria-disabled]) { background: var(--g-fill); } }
+[data-placement="inline"] > .pilula { position: relative; max-width: var(--g-task-activity-pill, 280px); height: var(--g-task-activity-height, 36px); border-radius: var(--g-radius-pill); }
+.resumo { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.curto { display: none; font-variant-numeric: tabular-nums; }
+/* Encaixada numa tela estreita, cede o lugar ao título da barra: ficam o desenho da situação e o número. */
+@media (max-width: 480px) {
+  [data-placement="inline"] > .pilula :is(.resumo, .situacao) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .curto { display: inline; }
+}
+.situacao, .detalhe { color: var(--g-muted); }
+/* O lugar de "100%" já está guardado: a pílula não muda de largura a cada passo. */
+.conta { flex: none; min-width: 4.6ch; color: var(--g-muted); font-variant-numeric: tabular-nums; text-align: end; }
+.seta { flex: none; color: var(--g-muted); transition: rotate var(--g-spring) var(--g-ease-spring); }
+[aria-expanded="true"] > .seta { rotate: calc(180deg * var(--g-shift)); }
+.alerta { flex: none; color: var(--g-warning); }
+
+.painel { border-bottom: 1px solid var(--g-border); transition: opacity var(--g-instant) var(--g-ease-standard); }
+/* Fechando, a lista apaga parada, e a caixa encolhe por cima dela. */
+.painel[data-inativa] { position: absolute; bottom: var(--_h); right: 0; width: var(--g-task-activity-width, 360px); opacity: 0; }
+[data-placement="bottom-start"] .painel[data-inativa] { right: auto; left: 0; }
+.solta { --_alto: 100dvh; width: var(--g-task-activity-width, 360px); color: var(--g-text); font-size: var(--g-fs-sm); }
+.lista { --_l: var(--g-task-activity-row, 56px); position: relative; box-sizing: border-box; max-height: min(calc(5 * var(--_l) + 8px), 60dvh); margin: 0; padding: 4px 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; list-style: none; }
+/* Sem espaço para o texto, os botões descem inteiros. */
+.linha { --_x: var(--_b, 28px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 10px; min-height: var(--_l); padding: 4px 8px 4px 12px; transition: opacity var(--g-enter) var(--g-ease); }
+.acoes { display: flex; flex: none; align-items: center; gap: 2px; margin-inline-start: auto; }
+.texto { flex: 1 1 132px; min-width: 0; display: grid; overflow-wrap: break-word; }
+.nome { line-height: 18px; }
+.detalhe { font: 400 var(--g-fs-xs)/15px var(--g-font); font-variant-numeric: tabular-nums; }
+.detalhe b { font-weight: 500; }
+[data-status="failed"] b { color: var(--g-danger); font-weight: 600; }
+[data-status="partial"] b { color: var(--g-warning); font-weight: 600; }
+.acao { flex: none; min-height: var(--_b, 28px); padding: 0 8px; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-accent); font: 600 var(--g-fs-xs)/var(--g-leading) var(--g-font); cursor: pointer; }
+.calma { color: var(--g-muted); }
+.acao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.acao[aria-disabled] { opacity: .5; cursor: default; }
+@media (pointer: coarse) {
+  .raiz { --_h: max(44px, var(--g-task-activity-height, 48px)); }
+  .raiz, .solta { --_b: 44px; }
+  [data-placement="inline"] > .pilula { min-height: 44px; }
+}

@@ -1,0 +1,10 @@
+.caixa { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+.caixa[data-eixo="height"] { display: block; }
+.caixa[data-moving] { overflow: clip; }
+.fica { display: block; }
+.fica[data-entra] { animation: aparecer var(--g-enter) var(--g-ease) backwards; }
+/* Solto do fluxo, com a própria largura: a caixa vai da medida dele à do novo. */
+.sai { position: absolute; top: 0; inset-inline-start: 0; width: max-content; pointer-events: none; animation: apagar var(--g-exit) var(--g-ease-standard) forwards; }
+[data-eixo="height"] > .sai { width: 100%; }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes apagar { to { opacity: 0; } }

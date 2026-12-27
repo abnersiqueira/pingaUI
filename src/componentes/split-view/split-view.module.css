@@ -1,0 +1,44 @@
+.raiz { --_fundo: var(--g-split-view-bg, var(--g-surface)); --_lado: 1; container: pinga-split / inline-size; isolation: isolate; display: flex; width: 100%; height: 100%; min-height: var(--g-split-view-min-height, 320px); max-height: 100dvh; overflow: hidden; overflow: clip; }
+.raiz[data-appearance="panel"] { --_fundo: var(--g-split-view-bg, var(--g-panel)); }
+.raiz[data-appearance="none"] { --_fundo: var(--g-split-view-bg, var(--g-bg)); }
+[dir="rtl"] .raiz { --_lado: -1; }
+.lista { flex: 1 1 0; min-width: 0; overflow: auto; isolation: isolate; outline: none; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+
+/* A largura nova vale na hora, e só o desenho anda: a lista refaz as linhas uma vez, e não a cada quadro. */
+.painel { --_de: 24px; --_apagado: 0; position: relative; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; flex: none; width: min(var(--_w), 60%); translate: 0 0; }
+.raiz:not([data-mode="drawer"]) > .painel { background: var(--_fundo); }
+.painel, .lista { outline-offset: -2px; }
+.painel:focus-visible, .lista:focus-visible { outline: 2px solid var(--g-focus); }
+.painel[data-animated] { transition: translate var(--g-spring) var(--g-ease-spring), opacity var(--g-fast) var(--g-ease-standard); }
+.raiz > .painel[data-state="closed"] { position: absolute; inset-block: 0; inset-inline-end: 0; opacity: var(--_apagado); translate: calc(var(--_de) * var(--_lado) * var(--g-shift)); transition-duration: var(--g-enter), var(--g-exit); transition-timing-function: var(--g-ease-standard); }
+@starting-style { .painel[data-animated][data-state="open"] { opacity: var(--_apagado); translate: calc(var(--_de) * var(--_lado) * var(--g-shift)); } }
+
+.raiz:is([data-mode="drawer"], [data-mode="full"]) > .painel { --_de: calc(100% + 32px); --_apagado: var(--g-shift); position: absolute; inset-block: 0; inset-inline-end: 0; width: 100%; }
+.raiz[data-mode="drawer"] > .painel { width: min(var(--g-split-view-drawer, 360px), 100% - 48px); border-width: 0; border-inline-start-width: 1px; border-start-start-radius: var(--g-radius-panel); border-end-start-radius: var(--g-radius-panel); }
+.raiz[data-mode="full"] > .painel { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.raiz > .painel[data-dragging] { transition: none; }
+/* Antes de o JavaScript medir: a mesma escolha, nas larguras padrão. */
+@container pinga-split (width < 960px) { .raiz:not([data-mode]) > .painel { position: absolute; inset-block: 0; inset-inline-end: 0; width: 360px; } }
+@container pinga-split (width < 600px) { .raiz:not([data-mode]) > .painel { width: 100%; } }
+
+.cabecalho { flex: none; display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: var(--g-split-view-header, 52px); padding-inline: var(--g-split-view-padding, 16px); border-bottom: 1px solid var(--g-border); }
+.raiz[data-mode="drawer"] > * > .cabecalho { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.raiz > [data-dragging] > .cabecalho { cursor: grabbing; }
+.fechar { --_x: 32px; order: 1; margin-inline-end: -8px; }
+.raiz[data-mode="full"] > * > .cabecalho > .fechar { order: -1; margin-inline: -8px 0; }
+.titulo { flex: 1; min-width: 0; margin: 0; padding-block: 8px; font: 600 var(--g-split-view-title, 15px)/20px var(--g-font); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.acoes { flex: none; display: flex; align-items: center; gap: 4px; }
+.corpo { flex: 1; min-height: 0; padding: var(--g-split-view-padding, 16px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+.rodape, .pergunta { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px var(--g-split-view-padding, 16px); border-top: 1px solid var(--g-border); }
+.pergunta > span { flex: 1 0 100%; font-weight: 600; }
+
+/* A pega fica quase toda sobre o inspetor: do outro lado pode haver uma barra de rolagem. */
+.divisor { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: 0; width: 1px; background: var(--g-border); cursor: col-resize; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.divisor::before { content: ""; position: absolute; inset-block: 0; inset-inline: -3px -9px; }
+.divisor::after { content: ""; position: absolute; top: calc(50% - 12px); inset-inline-start: -1.5px; width: 4px; height: 24px; border-radius: min(4px, var(--g-radius-pill)); background: var(--g-control-border); transition: background-color var(--g-fast) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring); }
+.divisor:is(:focus-visible, :active)::after { background: var(--g-accent); scale: 1 calc(1 + .5 * var(--g-shift)); }
+.divisor:focus-visible { background: var(--g-focus); }
+@media (hover: hover) and (pointer: fine) { .divisor:hover::after { background: var(--g-accent); } }
+/* No toque, 44 px só em volta do pegador: de ponta a ponta, a área cobriria botões das linhas e campos. */
+@media (pointer: coarse) { .divisor::before { inset: calc(50% - 44px) -22px; } .fechar { --_x: 44px; } }
+.raiz > .painel[data-resizing] { position: absolute; inset-block: 0; inset-inline-end: 0; }

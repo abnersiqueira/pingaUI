@@ -1,0 +1,21 @@
+.raiz { display: grid; justify-items: center; gap: 18px; box-sizing: border-box; width: 100%; max-width: 320px; margin-inline: auto; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.pilha { --_h: var(--g-card-stack-height, 13rem); position: relative; isolation: isolate; box-sizing: border-box; width: 100%; height: calc(var(--_h) + 24px); border-radius: var(--g-radius-panel); outline: none; }
+.pilha:focus-visible > .vaga:not([data-sai], [inert]) > .cartao { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.pilha:focus-visible:has(> .fim) { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+/* Os de baixo aparecem por uma tira cada um; do quarto em diante, esperam escondidos. */
+.vaga { position: absolute; inset: 0 0 auto; height: var(--_h); transform: translateY(calc(var(--_fundo) * 12px)) scale(calc(1 - var(--_fundo) * 0.05)); transform-origin: 50% 100%; transition: transform var(--g-spring-slow) var(--g-ease-spring), opacity var(--g-enter) var(--g-ease-standard); }
+.vaga[data-espera] { opacity: 0; }
+.vaga[data-sai] { pointer-events: none; }
+.cartao { --_puxa: 0; position: relative; box-sizing: border-box; height: 100%; overflow: hidden; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform var(--g-spring-slow) var(--g-ease-spring), box-shadow var(--g-fast) var(--g-ease-standard); }
+.cartao[data-pego] { box-shadow: var(--g-shadow-float); cursor: grabbing; transition: box-shadow var(--g-fast) var(--g-ease-standard); }
+.face { height: 100%; transition: opacity var(--g-enter) var(--g-ease-standard); }
+.vaga[inert]:not([data-sai]) .face { opacity: 0; }
+.selo { position: absolute; top: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--g-radius-pill); background: var(--g-action); color: var(--g-on-action); font-weight: 500; font-size: var(--g-fs-xs); pointer-events: none; }
+.selo[data-lado="right"] { right: 16px; opacity: max(0, var(--_puxa)); }
+.selo[data-lado="left"] { right: 16px; background: var(--g-text); color: var(--g-bg); opacity: max(0, calc(-1 * var(--_puxa))); }
+.fim { position: absolute; inset: 0 0 24px; display: grid; place-items: center; box-sizing: border-box; padding: 20px; border: 1px dashed var(--g-control-border); border-radius: var(--g-radius-panel); color: var(--g-muted-strong); text-align: center; animation: fim var(--g-enter) var(--g-ease) backwards; }
+.fim > p { margin: 0; }
+@keyframes fim { from { opacity: 0; } }
+.acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.acoes > button { padding-inline: 12px; }
+.acoes > [aria-disabled="true"] { opacity: 0.45; cursor: default; }

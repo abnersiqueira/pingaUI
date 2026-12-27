@@ -1,0 +1,26 @@
+/* O painel que pode ser fixado tem a mesma largura e o mesmo cabeçalho antes e depois: ao fixar, só o material muda. */
+.painel.painel { --_x: 32px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--g-popover-pinned-width, 320px); max-width: min(100vw - 20px, var(--_largo, 100vw)); max-height: var(--_alto, var(--radix-popover-content-available-height)); padding: 0; overflow: hidden; }
+.corpo { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 16px 16px; }
+/* Depois do conteúdo no HTML, antes na tela. */
+.cabeca { order: -1; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-height: 40px; padding: 0 4px 0 16px; user-select: none; -webkit-user-select: none; }
+.titulo { flex: 1; min-width: 0; font: 600 var(--g-fs-sm)/1.4 var(--g-font); overflow-wrap: anywhere; }
+.cabeca .fixar { display: flex; align-items: center; gap: 6px; width: auto; padding: 0 8px; font: 500 var(--g-fs-xs)/1 var(--g-font); }
+
+/* A caixa que o Popper posiciona. !important: ele grava o lugar no style, e continua gravando. Um passo abaixo das barras presas: se o contêiner passa por baixo delas, o painel passa junto. */
+[data-material]:has(> .painel) { z-index: var(--_z, calc(var(--g-z-bar) - 1)) !important; transform: translate(var(--_x), var(--_y)) !important; }
+[data-material] > .painel { border-radius: var(--g-radius); }
+[data-material] > .painel:focus-visible { border-color: var(--g-focus); }
+[data-material] > * > .cabeca { cursor: grab; touch-action: none; }
+[data-material] > * > .cabeca:active { cursor: grabbing; }
+.alca { cursor: inherit; }
+
+@media (pointer: coarse), (max-width: 640px) {
+  .painel.painel { --_x: 44px; }
+  [data-material]:has(> .painel) { transition: transform var(--g-spring) var(--g-ease-spring); }
+  [data-material] > .painel.painel { width: min(400px, 100vw - 16px); max-width: none; max-height: min(var(--_alto), 50dvh); }
+  [data-material] > * > .corpo { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  [data-material] > * > .cabeca { cursor: auto; touch-action: auto; }
+  .cabeca .alca { display: none; }
+  /* O foco não para embaixo do painel. A medida já conta as barras. */
+  :root:has([data-material] > .painel) { scroll-padding-bottom: var(--g-pin-bottom) !important; }
+}

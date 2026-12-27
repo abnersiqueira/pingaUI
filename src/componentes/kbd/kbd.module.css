@@ -1,0 +1,12 @@
+.atalho { display: inline-flex; align-items: center; gap: 3px; font: 500 var(--g-fs-xs)/1 var(--g-font); vertical-align: middle; }
+.tecla {
+  --lado: 22px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--lado); height: var(--lado); padding: 0 6px;
+  border: 1px solid var(--g-border); border-bottom-width: 2px; border-radius: var(--g-radius-sm); background: var(--g-surface-2); color: var(--g-muted-strong); font: 500 var(--g-fs-xs)/1 var(--g-font);
+  transition: translate var(--g-instant) var(--g-ease-standard), background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard);
+}
+:root[data-theme="light"] .tecla, [data-g-scope][data-theme="light"] .tecla { background: var(--g-surface); }
+[data-size="sm"].tecla, [data-size="sm"] .tecla { --lado: 18px; padding: 0 4px; font-size: 11px; }
+[data-size="lg"].tecla, [data-size="lg"] .tecla { --lado: 28px; padding: 0 8px; font-size: var(--g-fs-md); }
+.tecla[data-pressed] { translate: 0 calc(1px * var(--g-shift)); background: var(--g-selected); color: var(--g-text); }
+@media (forced-colors: active) { .tecla[data-pressed] { background: Highlight; color: HighlightText; } }

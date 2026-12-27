@@ -1,0 +1,7 @@
+/* A superfície das peças grandes: lisa. O que separa os planos é o tom, não o contorno. */
+.painel { position: relative; box-sizing: border-box; min-width: 0; color: var(--g-text); font: var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.painel[data-appearance="panel"] {
+  border: 1px solid var(--g-panel-line); border-radius: var(--g-radius-panel);
+  background: var(--g-panel);
+}
+.painel[data-appearance="flat"] { border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); }

@@ -1,0 +1,29 @@
+.raiz { min-width: 0; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+/* Tinta clara no tema escuro. No arquivo baixado, ela é sempre escura. */
+.raiz [data-color="black"] { --_tinta: var(--g-text); }
+.raiz [data-color="blue"] { --_tinta: var(--g-accent); }
+.raiz [data-color="violet"] { --_tinta: color-mix(in oklab, var(--g-text) var(--g-strong-mix), #8045e0); }
+.folha { position: relative; box-sizing: border-box; aspect-ratio: 600 / 260; overflow: hidden; border: 1px solid var(--g-border); border-radius: calc(var(--g-radius-panel) + 2px * var(--g-round)); background: var(--g-surface); cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.folha:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 3px; }
+.tinta { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tinta > path { fill: var(--_tinta); }
+.linha { position: absolute; inset: auto 7% 28%; display: grid; grid-template-columns: 14px 1fr 14px; align-items: end; padding-bottom: 6px; border-bottom: 1px dashed var(--g-control-border); color: var(--g-muted); }
+.dica { justify-self: center; padding-bottom: 3px; transition: opacity var(--g-exit) var(--g-ease-standard); }
+.dica[data-some] { opacity: 0; }
+.nome { position: absolute; inset: calc(72% + 7px) 7% auto; overflow: hidden; color: var(--g-muted); font-size: var(--g-fs-xs); text-overflow: ellipsis; white-space: nowrap; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding-top: 10px; }
+.grupo { display: flex; align-items: center; }
+.opcoes { display: flex; gap: 2px; }
+.opcao { display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.opcao[aria-checked="true"] { background: var(--g-selected); }
+.opcao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+.cor { width: 16px; height: 16px; border-radius: 50%; background: var(--_tinta); }
+.ponto { border-radius: 50%; background: currentColor; }
+.divisa { width: 1px; height: 18px; margin-inline: 10px; background: var(--g-divider); }
+.acao { --_x: 36px; color: var(--g-text); }
+.acao:disabled { opacity: .42; cursor: not-allowed; }
+.salvar { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding-top: 10px; }
+.salvar > span { margin-inline-end: 4px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+@media (hover: hover) and (pointer: fine) { .opcao:not([aria-checked="true"]):hover { background: var(--g-fill); } }
+@media (pointer: coarse) { .opcao { width: 40px; height: 44px; border-radius: min(22px, var(--g-radius-pill)); } .acao { --_x: 44px; } }
+@media (forced-colors: active) { .cor, .tinta > path { forced-color-adjust: none; } .ponto { background: ButtonText; } .opcao[aria-checked="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

@@ -1,0 +1,8 @@
+/* Botão "x" das camadas, com lado --_x. Vai junto da classe de Toque. Transparente, para não virar remendo no vidro; --_fundo é para quando algo passa por baixo dele. */
+.fechar {
+  flex: none; display: grid; place-items: center; width: var(--_x); height: var(--_x); padding: 0; border: 0; border-radius: var(--g-radius-sm);
+  background: var(--_fundo, transparent); color: var(--g-muted); cursor: pointer;
+}
+.fechar:focus-visible { outline: 2px solid var(--g-focus); }
+@media (hover: hover) and (pointer: fine) { .fechar:hover { background: color-mix(in oklab, var(--g-text) 11%, var(--_fundo, transparent)); color: var(--g-text); } }
+.fechar:active { background: color-mix(in oklab, var(--g-text) 18%, var(--_fundo, transparent)); color: var(--g-text); }

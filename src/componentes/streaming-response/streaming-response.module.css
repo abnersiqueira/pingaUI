@@ -1,0 +1,88 @@
+.paragrafo, .titulo, .lista, .citacao, .codigo, .pre, .puro, .espera, .motivo p { margin: 0; }
+.resposta {
+  --_vao: var(--g-streaming-response-gap, 1em);
+  max-width: var(--g-streaming-response-measure, none); font-size: var(--g-streaming-response-size, 15px); line-height: var(--g-streaming-response-leading, 1.62);
+  letter-spacing: -0.006em; overflow-wrap: break-word;
+}
+.resposta:not([data-appearance="none"]) { padding: var(--g-space-5); }
+.resposta:focus { outline: none; }
+.resposta:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 4px; }
+/* Bloco comum com margem, e não grade: com centenas de blocos, a grade seria toda refeita a cada pedaço. */
+.lote > *, .citacao > * + * { margin-block-start: var(--_vao); }
+.lista > li > * + *, .lista > li + li { margin-block-start: calc(var(--_vao) * 0.4); }
+/* A margem negativa aproxima do título o que vem depois, também no lote seguinte. */
+.lote > .titulo { margin-block: calc(var(--_vao) * 1.5) calc(var(--_vao) * -0.4); }
+.lote:first-child > :first-child { margin-block-start: 0; }
+.conteudo { color: color-mix(in oklab, var(--g-text) 88%, var(--g-muted)); }
+.puro { white-space: pre-wrap; }
+
+/* Em resposta longa, o navegador pula o que está fora da tela. Só depois de medir tudo uma vez, para a altura não mudar ao rolar. */
+/* flow-root sempre: a altura guardada pelo navegador já conta a margem do primeiro bloco, e ligar data-leve não muda nada. */
+.lote { display: flow-root; contain-intrinsic-block-size: auto 60em; }
+.lote[data-leve] { content-visibility: auto; overflow-clip-margin: 8px; }
+@media print { .lote[data-leve] { content-visibility: visible; } }
+/* Bloco novo surge aos poucos, sem sair do lugar. O que já estava na tela não pisca. */
+.conteudo[data-chegando] > .lote > * { transition: opacity var(--g-streaming-response-enter, var(--g-enter)) var(--g-ease-standard); }
+@starting-style { .conteudo[data-chegando] > .lote > * { opacity: 0; } }
+/* O cursor é linha de texto com largura zero: não quebra a linha, não muda a altura e não conta como salto. */
+[data-ponta]::after { content: ""; margin-inline: 2px -4px; border-inline-start: 2px solid var(--g-accent); }
+/* Entre um bloco e outro, espera na linha de baixo sem abrir espaço para ela. */
+.conteudo[data-ponta]::after { position: absolute; height: 1.2em; margin: calc(var(--_vao) * 0.8) 0 0; }
+
+.titulo { color: var(--g-text); font-size: 1em; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
+.titulo[data-nivel="1"] { font-size: 1.4em; }
+.titulo[data-nivel="2"] { font-size: 1.2em; }
+.titulo[data-nivel="3"] { font-size: 1.07em; }
+.conteudo strong { color: var(--g-text); font-weight: 600; }
+.lista { padding-inline-start: 1.6em; }
+.lista > li::marker { color: var(--g-muted); font-variant-numeric: tabular-nums; }
+.lista > li[data-tarefa] { position: relative; list-style: none; }
+.marca { position: absolute; inset-block-start: calc((1lh - 16px) / 2); inset-inline-start: -1.6em; }
+.citacao { padding: 0.6em 1em; border-radius: var(--g-radius-sm); background: var(--g-surface-2); color: var(--g-muted); }
+.regua { height: 1px; margin-block-end: 0; border: 0; background: var(--g-border); }
+
+.link { border-radius: 2px; color: var(--g-accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 0.2em; }
+/* Em bloco próprio, o sublinhado do link não passa por baixo. */
+.dominio { display: inline-block; max-width: 100%; color: var(--g-muted); font-size: 0.87em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.link:focus-visible, .pedir:focus-visible, .imagem:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.trecho { padding: 0.12em 0.36em; border-radius: calc(6px * var(--g-round)); background: var(--g-surface-2); font: 0.88em/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.imagem { display: block; overflow: hidden; width: min(100%, var(--g-streaming-response-image-width, 480px)); aspect-ratio: var(--g-streaming-response-image-ratio, 16 / 9); margin-block: 0.5em; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface-2); }
+.imagem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pedir { min-height: 32px; padding: 0 12px; border: 1px solid var(--g-control-border); border-radius: var(--g-radius-pill); background: none; color: var(--g-text); font: inherit; font-size: 0.87em; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+
+.codigo, .tabela { overflow: hidden; border: 1px solid var(--g-panel-line); border-radius: var(--g-streaming-response-radius, var(--g-radius-lg)); }
+.cabeca { background: var(--g-surface); }
+/* A sombra na borda diz que há mais para o lado, e some quando a rolagem chega ao fim. */
+.tabela, .pre {
+  --_sombra: color-mix(in oklab, var(--g-text) 22%, transparent), transparent;
+  background: linear-gradient(to right, var(--g-surface) 30%, transparent) 0 0 / 40px 100% no-repeat local, linear-gradient(to left, var(--g-surface) 30%, transparent) 100% 0 / 40px 100% no-repeat local,
+    linear-gradient(to right, var(--_sombra)) 0 0 / 10px 100% no-repeat, linear-gradient(to left, var(--_sombra)) 100% 0 / 10px 100% no-repeat, var(--g-surface);
+}
+.cabeca { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; min-height: 40px; padding: 0 6px 0 16px; border-block-end: 1px solid var(--g-panel-line); color: var(--g-muted); font-size: var(--g-fs-xs); }
+.pre { overflow: auto; max-height: var(--g-streaming-response-code-height, none); padding: 12px 16px; font: 13px/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; tab-size: 2; white-space: pre; scrollbar-width: thin; }
+.pre code { font: inherit; }
+.pedaco { display: block; min-height: 1lh; }
+:is(.pre, .tabela):focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.pedaco::highlight(pinga-code-comment) { color: var(--g-muted); }
+.pedaco::highlight(pinga-code-string) { color: var(--g-streaming-response-string, var(--pinga-code-string)); }
+.pedaco::highlight(pinga-code-number) { color: var(--g-streaming-response-number, var(--pinga-code-number)); }
+.pedaco::highlight(pinga-code-keyword) { color: var(--pinga-code-keyword); }
+.pedaco::highlight(pinga-code-function) { color: var(--g-streaming-response-function, var(--pinga-code-function)); }
+
+.tabela { overflow-x: auto; scrollbar-width: thin; }
+.tabela table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.93em; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.tabela :is(th, td) { padding: 9px 14px; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.tabela th { color: var(--g-muted); font-size: 0.9em; font-weight: 500; overflow-wrap: break-word; }
+.tabela td { border-block-start: 1px solid var(--g-panel-line); }
+
+.espera, .aviso { display: flex; align-items: center; gap: 8px; color: var(--g-muted); font-size: 0.93em; }
+.espera { min-height: calc(1lh / 0.93); }
+.conteudo:not(:empty) ~ .aviso { margin-block-start: var(--_vao); }
+.aviso { flex-wrap: wrap; align-items: flex-start; }
+.aviso > svg { margin-block-start: calc((1lh - 16px) / 2); }
+.motivo { flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
+@media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: currentColor; } .pedir:hover { background: var(--g-surface-2); } }
+@media (pointer: coarse) { .pedir { min-height: 44px; } .cabeca { min-height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .conteudo[data-chegando] > .lote > * { transition: none; } }

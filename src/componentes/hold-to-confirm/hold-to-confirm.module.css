@@ -1,0 +1,20 @@
+.botao {
+  --_cor: var(--g-accent); --_sobre: var(--g-bg);
+  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 38px; margin: 0; padding: 0 16px; overflow: clip; border: 1px solid color-mix(in oklab, var(--_cor) 45%, transparent); border-radius: var(--g-radius);
+  background: var(--g-surface); color: var(--_cor); font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--g-enter) var(--g-ease), color var(--g-enter) var(--g-ease);
+}
+.botao[data-tone="danger"] { --_cor: var(--g-danger); }
+.botao[data-tone="neutral"] { --_cor: var(--g-text); }
+.botao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.botao:disabled { opacity: 0.45; cursor: not-allowed; }
+.botao[data-feito] { background: var(--_cor); color: var(--_sobre); cursor: default; }
+.face { display: flex; align-items: center; gap: 8px; }
+.icone { flex: none; display: grid; }
+/* Uma cópia com as cores trocadas, revelada da esquerda para a direita: o texto continua legível dos dois lados da borda. */
+.cheio { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; background: var(--_cor); color: var(--_sobre); clip-path: inset(0 100% 0 0); transition: clip-path var(--g-spring) var(--g-ease); }
+.cheio [data-copia]::before { content: attr(data-copia); }
+/* O avanço é informação, e continua com movimento reduzido. */
+.botao[data-segurando] .cheio { clip-path: inset(0); transition: clip-path var(--_tempo) linear; }
+@media (pointer: coarse) { .botao { min-height: 44px; } }
+@media (forced-colors: active) { .cheio { forced-color-adjust: none; background: Highlight; color: HighlightText; } }

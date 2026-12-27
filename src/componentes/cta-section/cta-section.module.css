@@ -1,0 +1,42 @@
+.raiz { box-sizing: border-box; width: 100%; container-type: inline-size; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+.raiz :is(h2, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.dentro { box-sizing: border-box; max-width: 1080px; margin-inline: auto; padding: 32px; }
+.raiz[data-variant="centered"] > .dentro { max-width: 720px; border: 1px solid var(--g-border); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round)); background: var(--g-surface); }
+.texto { display: grid; justify-items: start; align-content: center; gap: 10px; }
+.texto > h2 { font: 600 var(--g-fs-xl)/var(--g-leading-title) var(--g-font); letter-spacing: -0.015em; text-wrap: balance; }
+.texto > p { color: var(--g-muted-strong); text-wrap: pretty; }
+.miudo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.texto > .miudo { color: var(--g-muted); }
+.rostos { display: flex; }
+.rostos > img { width: 28px; height: 28px; margin-inline-start: -8px; border: 2px solid var(--g-surface); border-radius: 50%; object-fit: cover; }
+.rostos > :first-child { margin: 0; }
+.texto > ul { display: grid; gap: 6px; margin-top: 6px; color: var(--g-muted-strong); }
+.texto li { display: flex; align-items: flex-start; gap: 10px; }
+.texto li > svg { flex: none; margin-top: 2px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.rotulo { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.raiz[data-variant="split"] > .dentro { display: grid; gap: 32px; }
+.visual { display: grid; place-items: center; box-sizing: border-box; min-height: 280px; padding: 32px 20px; overflow: hidden; border: 1px solid var(--g-border); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round)); background: var(--g-surface-2); }
+.preparo { box-sizing: border-box; width: 100%; max-width: 340px; padding: 16px; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); }
+.preparo > p { display: flex; align-items: center; gap: 10px; }
+.preparo > p > strong { flex: 1; font-weight: 500; }
+.preparo > p > :last-child { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.preparo [data-pronto] { color: var(--g-success-strong) !important; }
+.marca { flex: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--g-accent) 50%, color-mix(in oklab, var(--g-accent) 45%, transparent) 50%); }
+.trilho { display: block; height: 2px; margin: 14px 0 6px; overflow: hidden; border-radius: var(--g-radius-pill); background: var(--g-divider); }
+.trilho > i { display: block; height: 100%; background: var(--g-action); transform-origin: 0 50%; transition: scale var(--g-spring-slow) var(--g-ease-spring); }
+.preparo li { display: flex; align-items: center; gap: 12px; min-height: 42px; color: var(--g-muted); transition: color var(--g-enter) var(--g-ease-standard); }
+.preparo li > svg { color: var(--g-success); opacity: 0; scale: 0.6; transition: opacity var(--g-fast) var(--g-ease-standard), scale var(--g-spring) var(--g-ease-spring); }
+.preparo [data-feito] { color: var(--g-text); }
+.preparo [data-feito] > svg { opacity: 1; scale: 1; }
+.faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; box-sizing: border-box; padding: 10px 10px 10px 20px; border: 1px solid var(--g-border); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round)); background: var(--g-surface); }
+.faixa > p { display: grid; flex: 1 1 220px; min-width: 0; }
+.faixa strong { font-weight: 500; }
+.faixa > p > span { color: var(--g-muted-strong); }
+.dispensar { --_x: 32px; }
+.mostra { display: grid; justify-items: center; gap: 20px; width: 100%; }
+.mostra > * { max-width: 100%; }
+@container (min-width: 820px) { .raiz[data-variant="split"] > .dentro { grid-template-columns: 1fr 1.1fr; gap: 56px; } .texto > h2 { font-size: var(--g-fs-2xl); } }
+@container (max-width: 459px) { .dentro { padding: 24px 20px; } .acoes, .acoes > * { width: 100%; } }
+@media (pointer: coarse) { .dispensar { --_x: 44px; } }
+@media (forced-colors: active) { .trilho > i { background: Highlight; } }

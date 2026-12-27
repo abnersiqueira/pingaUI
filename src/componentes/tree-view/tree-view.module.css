@@ -1,0 +1,15 @@
+.arvore { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.item { position: relative; display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; min-height: 38px; margin: 0; padding: 0 10px 0 calc(8px + var(--_nivel) * 18px); border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted-strong); font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color var(--g-fast) var(--g-ease-standard), opacity var(--g-enter) var(--g-ease), translate var(--g-spring) var(--g-ease-spring); }
+@starting-style { .item[data-filho] { opacity: 0; translate: 0 calc(-6px * var(--g-shift)); } }
+/* A linha que liga os filhos à pasta. */
+.item[data-filho]::before { content: ""; position: absolute; inset: 5px auto 5px calc(17px + (var(--_nivel) - 1) * 18px); width: 1px; background: var(--g-divider); }
+.item[aria-selected="true"] { background: var(--g-selected); color: var(--g-text); }
+.item:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.seta { display: grid; flex: none; place-items: center; width: 18px; color: var(--g-muted); }
+.seta > svg { transition: rotate var(--g-spring) var(--g-ease-spring); }
+.item[aria-expanded="true"] > .seta > svg { rotate: 90deg; }
+.icone { display: grid; flex: none; place-items: center; width: 18px; color: inherit; }
+.nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .item:not([aria-selected="true"]):hover { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .item { min-height: 44px; } }
+@media (forced-colors: active) { .item[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

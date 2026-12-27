@@ -1,0 +1,6 @@
+.camada { fill: var(--_cor); fill-opacity: 0.86; stroke: var(--g-bg); stroke-width: 2; stroke-linejoin: round; transition: fill-opacity var(--g-fast) var(--g-ease-standard); }
+.camada[data-longe] { fill-opacity: 0.3; }
+.guia { stroke: var(--g-text); stroke-opacity: 0.6; }
+/* O contorno na cor do fundo lê sobre qualquer série. */
+.nome { fill: var(--g-text); stroke: var(--g-bg); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; font: 500 var(--g-fs-sm) var(--g-font); transition: opacity var(--g-fast) var(--g-ease-standard); }
+.nome[data-longe] { opacity: 0.4; }

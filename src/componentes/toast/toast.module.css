@@ -1,0 +1,57 @@
+/* A lista ocupa a altura da tela e deixa o clique passar. Com altura automática ela encolheria na hora, cortando os avisos que ainda deslizam.
+   O espaço em volta fica dentro dela, para não cortar o anel de foco nem a sombra. Sem barra de rolagem: com o clique passando, ela não responderia. */
+.viewport {
+  position: fixed; z-index: var(--g-z-toast); right: 0; bottom: 0; box-sizing: border-box; width: min(392px, 100vw); height: 100dvh; margin: 0; padding: 16px 16px calc(16px + var(--g-bottom-bar, 0px) + var(--g-bottom-activity, 0px)); list-style: none;
+  /* --g-bottom-bar: quanto uma barra ocupa do pé da janela; --g-bottom-activity: a TaskActivity acima dela. Os avisos sobem com as duas. */
+  transition: padding-bottom var(--g-spring) var(--g-ease-spring);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: safe end; gap: 8px;
+  overflow: hidden auto; scrollbar-width: none; overflow-anchor: none; overscroll-behavior: contain; pointer-events: none;
+}
+.viewport[data-rola] { pointer-events: auto; }
+/* F8 traz o foco para a lista, que é maior que os avisos: o anel vai no mais novo. */
+.viewport:focus-visible { outline: none; }
+.viewport:focus-visible > :nth-last-child(1 of [data-state="open"]) { outline: 2px solid var(--g-focus); }
+
+/* pointer-events: um aviso anterior à janela é desligado pelo Radix, e o clique nele fecharia a janela. */
+.toast {
+  --tone: var(--g-info); --_x: 24px; --espera: var(--g-exit);
+  pointer-events: auto !important; box-sizing: border-box; display: flex; gap: 12px; align-items: flex-start; padding: 14px;
+  border-radius: var(--g-radius-lg); font-family: var(--g-font); line-height: var(--g-leading);
+  /* translate fica fora: é só das animações somadas do deslize e do arrasto. */
+  transition: opacity var(--g-enter) var(--g-ease), transform var(--g-spring-slow) var(--g-ease-spring);
+}
+@starting-style { .toast { opacity: 0; transform: translateY(calc(16px * var(--g-shift))) scale(calc(1 - 0.04 * var(--g-shift))); } }
+.toast[data-state="closed"] { position: fixed; transition-duration: var(--g-exit); transition-timing-function: var(--g-ease-standard); }
+.toast[data-state="closed"]:not([data-swipe="end"]) { opacity: 0; transform: translateY(calc(8px * var(--g-shift))) scale(calc(1 - 0.03 * var(--g-shift))); }
+.toast[data-moving] { overflow: clip; }
+.toast[data-swipe="move"] { translate: var(--radix-toast-swipe-move-x) 0; }
+/* O Radix não limpa data-swipe se o aviso reabre: por isso, só fechado.
+   Nunca `transform` e `translate` na mesma regra: o compactador de CSS do Vite funde os dois em `transform`. */
+.toast[data-swipe="end"][data-state="closed"] { --espera: var(--g-enter); translate: calc(100% + 48px) 0; }
+@media (prefers-reduced-motion: reduce) { .toast[data-swipe="end"][data-state="closed"] { translate: var(--radix-toast-swipe-end-x) 0; opacity: 0; } }
+
+.toast[data-tone="success"] { --tone: var(--g-success); }
+.toast[data-tone="warning"] { --tone: var(--g-warning); }
+.toast[data-tone="danger"] { --tone: var(--g-danger); }
+.icon { flex: none; margin-top: 1px; color: var(--tone); transition: opacity var(--g-enter) var(--g-ease), scale var(--g-spring) var(--g-ease-spring); }
+/* O indicador tem 16 px; os ícones, 18. */
+span.icon { margin: 2px 1px 0; }
+@starting-style { .icon { opacity: 0; scale: calc(1 - 0.15 * var(--g-shift)); } }
+.text { flex: 1; min-width: 0; overflow-wrap: anywhere; display: grid; gap: 4px; }
+.title { font-size: 14px; font-weight: 600; }
+.description { font-size: 13px; color: var(--g-muted); }
+.title, .description { transition: opacity var(--g-enter) var(--g-ease); }
+@starting-style { .title, .description { opacity: 0; } }
+.action { position: relative; justify-self: start; padding: 0; border: 0; border-radius: calc(4px * var(--g-round)); background: none; color: var(--g-accent); font: 600 13px/var(--g-leading) var(--g-font); text-align: start; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .action:hover { text-decoration: underline; } }
+.action:active { color: var(--g-text); }
+/* A margem anula o que o botão cresce em toque: o alvo tem 44 px, e o aviso, a mesma altura. */
+.close { margin: calc((24px - var(--_x)) / 2); }
+@media (pointer: coarse) {
+  .toast { --_x: 44px; }
+  /* Do lado do "Fechar" cresce menos, para as áreas não se encontrarem. */
+  .action::before { content: ""; position: absolute; inset-block: calc((100% - 44px) / 2); inset-inline: -8px -2px; }
+}
+.action:focus-visible, .toast:focus-visible { outline: 2px solid var(--g-focus); }
+/* fixed: absolute somaria 1 px à altura da página. */
+.srOnly { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

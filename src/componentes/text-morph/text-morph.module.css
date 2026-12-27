@@ -1,0 +1,4 @@
+.texto { margin: 0; font: inherit; }
+.caixa { position: relative; display: inline-block; white-space: nowrap; }
+.caixa > span { display: inline-block; }
+.caixa > .sai { position: absolute; top: 0; }

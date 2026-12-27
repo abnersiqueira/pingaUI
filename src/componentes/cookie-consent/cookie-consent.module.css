@@ -1,0 +1,37 @@
+/* A caixa em volta deixa o clique passar: só o vidro recebe. --g-bottom-bar: quanto uma barra ocupa do pé da janela. */
+.raiz { position: fixed; z-index: calc(var(--g-z-bar) + 1); inset: auto 0 0; display: flex; justify-content: center; box-sizing: border-box; max-height: 100%; padding: 16px; pointer-events: none; font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.raiz[data-strategy="fixed"] { padding-bottom: calc(16px + var(--g-bottom-bar, 0px) + env(safe-area-inset-bottom, 0px)); }
+.raiz[data-strategy="absolute"] { position: absolute; }
+.raiz[data-position="bottom-left"], .raiz[data-face="chip"][data-lado="left"] { justify-content: flex-start; }
+.raiz[data-position="bottom-right"], .raiz[data-face="chip"][data-lado="right"] { justify-content: flex-end; }
+.caixa { box-sizing: border-box; min-width: 0; max-width: 100%; border-radius: calc(20px * var(--g-round)); pointer-events: auto; transition: opacity var(--g-enter) var(--g-ease), translate var(--g-spring) var(--g-ease-spring); }
+@starting-style { .caixa { opacity: 0; translate: 0 calc(12px * var(--g-shift)); } }
+.raiz[data-face="chip"] .caixa { border-radius: 50%; }
+.chip { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.chip:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+
+.faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 8px 9px 8px 17px; }
+.faixa > p { flex: 1 1 190px; min-width: 0; max-width: 34rem; margin: 0; color: var(--g-muted-strong); }
+.caixa p :is(a, button) { margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--g-text); font: inherit; text-decoration: underline; text-decoration-color: var(--g-muted); text-underline-offset: 3px; cursor: pointer; }
+.caixa p :is(a, button):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.botoes > :first-child { color: var(--g-text); }
+.botoes > :not(:first-child), .painel > footer > :nth-child(-n + 2) { border-color: transparent; background: var(--g-fill); }
+
+.painel { display: flex; flex-direction: column; box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-width: 100%; max-height: min(560px, calc(100dvh - 32px)); padding: 16px; }
+.painel > header { display: flex; align-items: center; justify-content: space-between; }
+.painel h2 { margin: 0; border-radius: var(--g-radius-sm); font: 600 var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.painel h2:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.painel > header > button { --_x: 32px; margin: -4px -6px -4px 0; }
+.painel > p { margin: 8px 0 6px; color: var(--g-muted-strong); }
+.painel > ul { flex: 1; min-height: 0; margin: 0 -6px; padding: 0 6px; overflow: auto; overscroll-behavior: contain; list-style: none; }
+.painel li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-top: 1px solid var(--g-divider); }
+.painel li:first-child { border: 0; }
+.painel li > svg { flex: none; margin-top: 2px; color: var(--g-muted); }
+.painel li > div { flex: 1; min-width: 0; font-weight: 500; }
+.painel li label { cursor: pointer; }
+.painel li p { margin: 0; color: var(--g-muted-strong); font-size: var(--g-fs-xs); font-weight: 400; }
+.painel > footer { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid var(--g-divider); }
+.painel > footer > button { flex: 1 1 auto; }
+@media (max-width: 30rem) { .faixa { padding: 14px; } .faixa > p { flex-basis: 100%; } .botoes { width: 100%; } .botoes > button { flex: 1 1 auto; padding-inline: 9px; } }
+@media (pointer: coarse) { .painel > header > button { --_x: 44px; margin: -10px -12px -10px 0; } }

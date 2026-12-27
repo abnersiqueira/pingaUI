@@ -1,0 +1,20 @@
+.reacoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ficha {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 32px; margin: 0; padding: 0 11px 0 9px; border: 1px solid var(--g-panel-line); border-radius: var(--g-radius-pill); background: var(--g-surface); color: var(--g-muted-strong);
+  font: 500 var(--g-fs-sm)/1 var(--g-font); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; animation: surgir var(--g-spring) var(--g-ease-spring);
+}
+.mais { justify-content: center; width: 44px; padding: 0; color: var(--g-muted); animation: none; }
+.ficha[aria-pressed="true"] { border-color: color-mix(in oklab, var(--g-accent) 40%, transparent); background: var(--g-selected); color: var(--g-text); }
+.ficha[aria-pressed="true"] svg, .opcao[aria-pressed="true"] { color: var(--g-accent); }
+:is(.ficha, .opcao):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.painel.painel { min-width: 0; padding: 6px; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 4px; }
+.opcao { display: grid; place-items: center; width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.opcao[aria-pressed="true"] { background: var(--g-fill); }
+.nome { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 22px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+@media (hover: hover) and (pointer: fine) { .ficha:hover { border-color: var(--g-control-border); } .opcao:hover { background: var(--g-fill); } }
+@media (pointer: coarse) { .ficha { min-width: 44px; height: 44px; } }
+/* Em tela estreita, o botão que abre um painel cresceria sozinho, desalinhado dos outros. */
+@media (pointer: fine) { .mais.mais { min-height: 32px; } }
+@media (forced-colors: active) { :is(.ficha, .opcao)[aria-pressed="true"] { outline: 2px solid Highlight; } }
+@keyframes surgir { from { opacity: 0; scale: calc(1 - 0.2 * var(--g-shift)); } }

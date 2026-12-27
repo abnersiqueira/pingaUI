@@ -1,0 +1,20 @@
+.raiz { container-type: inline-size; }
+.lados { display: grid; justify-items: center; align-items: center; gap: 20px 24px; }
+.quadro { position: relative; width: min(100%, 300px); }
+.grid { display: grid; gap: 2px; }
+.raiz i { display: block; box-sizing: border-box; border-radius: 22%; background: var(--_cor, var(--g-surface-2)); transition: opacity var(--g-fast) var(--g-ease-standard); }
+.raiz i[data-forma="bola"] { border-radius: 50%; }
+.raiz i[data-forma="moldura"] { box-shadow: inset 0 0 0 1px var(--_cor), inset 0 0 0 2.5px color-mix(in oklab, var(--g-bg) 65%, var(--_cor)); }
+.raiz i[data-longe] { opacity: 0.28; }
+.grid > i[data-alvo] { outline: 1.5px solid var(--g-text); outline-offset: 1px; }
+.nomeDaDica i, .legenda i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.legenda { width: 100%; }
+.legenda button { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 38px; margin: 0; padding: 4px 10px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted-strong); font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard); }
+.legenda button > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.legenda strong { color: var(--g-text); font-weight: 500; }
+.legenda button[data-longe] { color: var(--g-muted); }
+.legenda button[data-acesa] { background: var(--g-surface-2); color: var(--g-text); }
+.legenda button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+@container (min-width: 380px) { .raiz[data-legenda] .lados { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); } }
+@media (pointer: coarse) { .legenda button { min-height: 44px; } }
+@media (forced-colors: active) { .raiz i { forced-color-adjust: none; } .legenda button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

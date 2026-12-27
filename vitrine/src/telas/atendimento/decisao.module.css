@@ -1,0 +1,97 @@
+/* Modo decisão: um plano sólido por cima da conversa. Não é vidro: ele toma o lugar do conteúdo, e o que está embaixo não ajuda a decidir. */
+.decisao { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; background: var(--g-surface); outline: none; animation: chega var(--g-enter) var(--g-ease-standard); }
+@keyframes chega { from { opacity: 0.4; } }
+.topo { flex: none; display: flex; align-items: center; gap: 8px; box-sizing: border-box; height: 52px; padding: 0 20px 0 12px; }
+.topo h2 { flex: 1; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.posicao { color: var(--g-muted); font-size: var(--g-fs-sm); font-variant-numeric: tabular-nums; }
+.passos { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.passos li { display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 1.5px solid var(--g-control-border); border-radius: 50%; color: var(--g-muted); }
+.passos svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.passos li[data-atual] { border-width: 5px; border-color: var(--g-text); }
+.passos li:not([data-atual], [data-status="waiting"]) { border-color: transparent; background: var(--g-surface-2); color: var(--g-text); }
+
+.corpo { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; container: decisao / inline-size; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+.miolo { box-sizing: border-box; max-width: 1000px; margin-inline: auto; padding: clamp(24px, 8vh, 80px) 40px 24px; }
+/* Só a opacidade: um botão que anda na hora do clique é recusado pelo próprio pedido. */
+.miolo[data-vez="0"] { animation: troca-a var(--g-enter) var(--g-ease-standard); }
+.miolo[data-vez="1"] { animation: troca-b var(--g-enter) var(--g-ease-standard); }
+.miolo[data-vez="fim"] { max-width: 640px; }
+@keyframes troca-a { from { opacity: 0.2; } }
+@keyframes troca-b { from { opacity: 0.2; } }
+.quem { margin-bottom: 6px; color: var(--g-muted); }
+.quem b { margin-inline-end: 4px; color: var(--g-text); font-weight: 600; }
+
+.decisao .pedido { --g-approval-title-size: 24px; --g-approval-gap: 20px; --g-approval-label-width: 11em; font-size: 15px; animation: none; }
+.pedido h3 { line-height: 1.25; }
+.fatos.fatos { gap: 6px 16px; font-size: var(--g-fs-sm); }
+.acoes { margin-top: 4px; }
+/* Quem está escrevendo o motivo já decidiu: pular volta quando a recusa é desfeita. */
+.pedido:has(.motivo) .pular { display: none; }
+.recusar { flex: none; }
+/* Com os botões presos embaixo, o campo não fica atrás deles. */
+.motivo { scroll-margin-block: 24px 96px; }
+.acoes.acoes button { min-height: 44px; padding-inline: 20px; white-space: nowrap; }
+.acoes.acoes .pular { padding-inline: 14px; }
+.contexto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; font-size: var(--g-fs-md); }
+.contexto h4 { margin: 0 0 4px; color: var(--g-muted); font-size: var(--g-fs-sm); font-weight: 500; }
+.contexto :is(p, blockquote) { margin: 0; text-wrap: pretty; }
+.contexto blockquote { font-size: 15px; line-height: 1.5; }
+.contexto dl { display: grid; gap: 4px; }
+.contexto dl > div { display: flex; justify-content: space-between; gap: 16px; }
+.contexto dt { flex: none; color: var(--g-muted); }
+.contexto dd { text-align: end; font-variant-numeric: tabular-nums; }
+.contexto a { justify-self: start; color: var(--g-accent); font-weight: 550; text-decoration: none; }
+.contexto a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.contexto a:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 3px; border-radius: 4px; }
+/* Lado a lado: a decisão à esquerda, o que a sustenta à direita, tudo na mesma tela. */
+@container decisao (min-width: 780px) {
+  .pedido[data-status="waiting"] { grid-template-columns: minmax(0, 1fr) 288px; grid-template-rows: auto auto auto auto 1fr; column-gap: 56px; min-height: 380px; }
+  .pedido[data-status="waiting"] > * { grid-column: 1; }
+  /* Um fato a mais não empurra os botões: de um pedido para o outro, eles ficam no mesmo lugar. */
+  .pedido > .fatos { min-height: 72px; align-content: start; }
+  .pedido[data-status="waiting"] > .lado { grid-column: 2; grid-row: 1 / span 6; }
+}
+
+.rodape { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; box-sizing: border-box; min-height: 56px; padding: 8px 20px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--g-panel-line); }
+.ultima { display: flex; min-width: 0; align-items: center; gap: 8px; font-size: var(--g-fs-sm); animation: chega var(--g-enter) var(--g-ease-standard); }
+.ultima > svg { flex: none; color: var(--g-muted); }
+.ultima p { min-width: 0; overflow: hidden; color: var(--g-muted); text-overflow: ellipsis; white-space: nowrap; }
+.ultima b { color: var(--g-text); font-weight: 600; }
+.ultima button, .lista button { flex: none; }
+[data-status="failed"] > svg { color: var(--g-danger); }
+.teclas { flex: none; display: flex; gap: 14px; margin-inline-start: auto; color: var(--g-muted); font-size: var(--g-fs-xs); white-space: nowrap; }
+.teclas span { display: inline-flex; align-items: center; gap: 5px; }
+
+.miolo h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+.miolo h3 + .quem { margin: 6px 0 20px; }
+.lista { display: grid; gap: 2px; margin: 0 0 24px; padding: 0; list-style: none; }
+.lista li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-block: 6px; }
+.lista li > svg { flex: none; color: var(--g-muted); }
+.lista li > div { flex: 1; min-width: 0; }
+.lista b { font-weight: 600; }
+.lista p { color: var(--g-muted); font-size: var(--g-fs-sm); }
+.segundos { min-width: 3ch; color: var(--g-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.soLeitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Sem lugar ao lado, o contexto vem depois do que muda, e os botões ficam presos embaixo, ao alcance do polegar. */
+@container decisao (max-width: 779.9px) {
+  .miolo { padding: 20px 20px 0; }
+  .miolo[data-vez="fim"] { padding-bottom: 24px; }
+  /* O risco e o que não tem volta aparecem antes do contexto, sem precisar rolar. */
+  .pedido > .lado { order: 1; }
+  .contexto { padding-top: 20px; border-top: 1px solid var(--g-panel-line); }
+  .pedido > .acoes { order: 2; position: sticky; bottom: 0; z-index: 1; margin: 0 -20px; padding: 12px 20px; background: var(--g-surface); }
+}
+@container decisao (max-width: 520px) {
+  .decisao .pedido, .miolo h3 { --g-approval-title-size: 21px; }
+  .acoes.acoes { flex-wrap: nowrap; }
+  .acoes.acoes button { flex: 0 1 auto; padding-inline: 16px; }
+  .acoes.acoes .aprovar { flex: 1; }
+}
+/* No celular, a última decisão fica no alto: os botões não saem do lugar do polegar de um pedido para o outro. */
+@media (max-width: 700px) { .rodape { order: 1; min-height: 0; padding-block: 6px; border-top: 0; border-bottom: 1px solid var(--g-panel-line); } .corpo { order: 2; } .ultima button { min-height: 44px; } .acoes { padding-bottom: max(12px, env(safe-area-inset-bottom)); } }
+/* Sem teclado à mão, a legenda não serve para nada. */
+@media (hover: none), (pointer: coarse), (max-width: 700px) { .teclas { display: none; } .rodape:has(> span:first-child) { display: none; } .ultima { flex: 1; } .ultima p { flex: 1; } }
+/* Sem largura para os dois, o que acabou de ser decidido vale mais que a legenda, que já foi lida no primeiro. */
+@media (max-width: 1199px) { .teclas { gap: 10px; } .rodape:has(> .ultima) .teclas { display: none; } }
+@media (prefers-reduced-motion: reduce) { .decisao, .miolo[data-vez], .ultima { animation: none; } }

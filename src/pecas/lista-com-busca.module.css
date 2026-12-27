@@ -1,0 +1,22 @@
+/* A lista em que um campo se transforma: a linha de cima fica no lugar do campo fechado, e as opções vêm embaixo. */
+.painel { display: flex; flex-direction: column; overflow: hidden; --_alto: 100dvh; font-size: var(--g-fs-sm); }
+.topo { display: flex; box-sizing: border-box; height: calc(var(--g-control-h) - 1px); flex: none; align-items: center; gap: 8px; border-bottom: 1px solid var(--g-border); padding-inline: 11px; }
+.topo:has(.busca) { padding-right: 0; }
+.lupa { flex: none; color: var(--g-muted); }
+.seta { flex: none; transform: rotate(180deg); }
+.busca { min-width: 0; height: 100%; flex: 1; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--g-fs-field); outline: none; }
+.busca::placeholder { color: var(--g-muted); }
+.botao { display: grid; width: 40px; height: 100%; flex: none; place-items: center; padding: 0; border: 0; background: none; color: var(--g-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.botao + .botao { margin-left: -8px; }
+
+.rolagem { max-height: var(--_lista, 296px); min-height: 0; padding: 5px; }
+.grupo + .grupo { margin-top: 4px; }
+.nome { padding: 8px 7px 4px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+/* O começo da opção cai embaixo do valor do campo. */
+.opcao { gap: 8px; padding: 0 7px 0 6px; font-weight: 500; }
+.detalhe { flex: none; color: var(--g-muted); font-size: var(--g-fs-xs); font-weight: 400; }
+.marca { flex: none; opacity: 0; }
+.opcao[aria-selected="true"] .marca { opacity: 1; }
+.vazio { margin: 0; padding: 12px 7px 14px; color: var(--g-muted); }
+
+@media (pointer: coarse), (max-width: 640px) { .topo { height: 43px; } .botao { width: 44px; } }

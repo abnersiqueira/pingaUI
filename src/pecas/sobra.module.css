@@ -1,0 +1,6 @@
+.sobra { --_i: 0px; --_f: 0px; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 var(--_i), #000 calc(100% - var(--_f)), transparent); }
+.sobra::-webkit-scrollbar { display: none; }
+.sobra:not([data-sobra]) { mask-image: none; }
+.sobra[data-sobra~="inicio"] { --_i: 24px; }
+.sobra[data-sobra~="fim"] { --_f: 24px; }
+[dir="rtl"] .sobra { mask-image: linear-gradient(to left, transparent, #000 var(--_i), #000 calc(100% - var(--_f)), transparent); }

@@ -1,0 +1,20 @@
+.raiz { box-sizing: border-box; width: 100%; min-width: 0; container-type: inline-size; color: var(--g-text); font-family: var(--g-font); }
+.trilho { position: relative; display: flex; gap: 16px; box-sizing: border-box; padding: 4px calc(50% - var(--_slide) / 2); overflow: auto hidden; outline: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
+.trilho::-webkit-scrollbar { display: none; }
+/* Na mão, o trilho segue o mouse; o encaixe volta ao soltar. */
+.trilho[data-pego] { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.trilho[data-pego] > * { pointer-events: none; }
+.slide { flex: none; box-sizing: border-box; width: var(--_slide); min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; opacity: 0.4; scale: 0.92; transition: opacity var(--g-spring-slow) var(--g-ease-standard), scale var(--g-spring-slow) var(--g-ease-spring); }
+.slide[data-atual] { opacity: 1; scale: 1; }
+.barra { display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: var(--_slide); margin: 12px auto 0; }
+.setas { display: flex; gap: 8px; margin-inline-start: auto; }
+.setas > [aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.pontos { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
+.ponto { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 16px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; cursor: pointer; transition: width var(--g-spring) var(--g-ease-spring); -webkit-tap-highlight-color: transparent; }
+.ponto::before { content: ""; width: 6px; height: 6px; border-radius: var(--g-radius-pill); background: var(--g-muted); transition: width var(--g-spring) var(--g-ease-spring), background-color var(--g-fast) var(--g-ease-standard); }
+.ponto[aria-selected="true"] { width: 32px; }
+.ponto[aria-selected="true"]::before { width: 22px; background: var(--g-action); }
+.ponto:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+@media (hover: hover) and (pointer: fine) { .ponto[aria-selected="false"]:hover::before { background: var(--g-text); } }
+@media (pointer: coarse) { .ponto { width: 24px; height: 44px; } .ponto[aria-selected="true"] { width: 36px; } }
+@media (forced-colors: active) { .ponto::before { background: ButtonText; } .ponto[aria-selected="true"]::before { background: Highlight; } }

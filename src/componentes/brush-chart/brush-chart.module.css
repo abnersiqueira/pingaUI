@@ -1,0 +1,23 @@
+.linha { fill: none; stroke: var(--pinga-series-1); stroke-width: 2; stroke-linejoin: round; }
+.fundo { fill: var(--pinga-series-1); fill-opacity: 0.1; }
+.ponto { fill: var(--pinga-series-1); stroke: var(--g-bg); stroke-width: 2; paint-order: stroke; }
+.nota line { stroke: var(--g-control-border); }
+.nota circle, .pontoDaNota { fill: var(--pinga-series-2); stroke: var(--g-bg); stroke-width: 2; paint-order: stroke; }
+.pontoDaNota { stroke-width: 1; }
+.nomeDaNota { padding-inline: 12px; color: var(--g-text); }
+.nomeDaNota[data-vira] { translate: -100% -50%; }
+.mapa { position: relative; margin-top: 8px; border-radius: var(--g-radius); background: var(--g-surface-2); touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.mapa > svg { display: block; border-radius: inherit; pointer-events: none; }
+.mapa .linha { stroke-width: 1.5; }
+.apagada { fill: none; stroke: var(--g-muted); stroke-opacity: 0.5; stroke-width: 1.5; }
+.janela { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 1px solid var(--pinga-series-1); border-radius: inherit; background: color-mix(in oklab, var(--pinga-series-1) 8%, transparent); outline: none; cursor: grab; }
+.mapa[data-arrasta], .mapa[data-arrasta] * { cursor: grabbing; }
+.janela:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+/* 24px de alvo em volta de uma alça de 9px. */
+.ponta { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; width: 24px; margin-left: -12px; outline: none; cursor: ew-resize; touch-action: none; }
+.ponta::before { content: ""; box-sizing: border-box; width: 9px; height: 24px; border: 1px solid var(--g-control-border); border-radius: min(4px, var(--g-radius-pill)); background: var(--g-surface); transition: border-color var(--g-fast) var(--g-ease-standard); }
+.ponta::after { content: ""; position: absolute; inset: calc(50% - 12px) calc(50% - 4.5px); border-radius: min(4px, var(--g-radius-pill)); }
+.ponta:focus-visible::after { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .ponta:hover::before { border-color: var(--pinga-series-1); } }
+@media (pointer: coarse) { .ponta { width: 44px; margin-left: -22px; } }
+@media (forced-colors: active) { .janela { border: 2px solid Highlight; } }

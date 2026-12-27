@@ -1,0 +1,31 @@
+.badge {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 22px; padding: 2px 8px; vertical-align: middle; border: 1px solid transparent; border-radius: calc(var(--g-radius) * 0.5);
+  background: color-mix(in oklab, var(--_tom) 16%, transparent); color: var(--_texto); font: 500 var(--g-fs-xs)/16px var(--g-font); font-variant-numeric: tabular-nums;
+  transition: background-color var(--g-enter) var(--g-ease), color var(--g-enter) var(--g-ease), border-color var(--g-enter) var(--g-ease);
+}
+.badge[data-size="sm"] { min-height: 18px; padding: 0 6px; font-size: 11px; }
+.badge[data-size="lg"] { min-height: 28px; padding: 4px 10px; font-size: var(--g-fs-sm); }
+.badge[data-pill] { border-radius: var(--g-radius-pill); }
+.badge[data-outline] { border-color: color-mix(in oklab, var(--_tom) 45%, transparent); background: transparent; }
+.badge[data-color] { --_texto: color-mix(in oklab, var(--g-text) 30%, var(--_tom)); }
+.badge[data-color="teal"] { --_tom: var(--pinga-tone-teal); }
+.badge[data-color="sky"] { --_tom: var(--pinga-tone-sky); }
+.badge[data-color="orchid"] { --_tom: var(--pinga-tone-orchid); }
+.badge[data-color="violet"] { --_tom: var(--pinga-tone-violet); }
+.badge[data-color="rose"] { --_tom: var(--pinga-tone-rose); }
+.badge[data-color="amber"] { --_tom: var(--pinga-tone-amber); }
+.corpo { min-width: 0; }
+.linha { display: flex; align-items: center; gap: 4px; }
+.texto { min-width: 0; overflow-wrap: anywhere; }
+.dot { color: var(--_tom); }
+.icone { flex: none; display: grid; }
+.icone svg { width: 1.1em; height: 1.1em; }
+.remover { position: relative; flex: none; display: grid; place-items: center; width: 16px; height: 16px; margin: 0 -4px 0 0; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
+/* O alvo passa do desenho: 24 px com mouse, 44 com o dedo. */
+.remover::after { content: ""; position: absolute; inset: -4px; }
+.remover:focus-visible { outline: 2px solid var(--g-focus); }
+@media (hover: hover) and (pointer: fine) { .remover:hover { background: color-mix(in oklab, currentColor 16%, transparent); } }
+@media (pointer: coarse) { .remover::after { inset: -14px; } }
+[role="row"] .badge { white-space: nowrap; }
+[role="row"] .texto { overflow: hidden; text-overflow: ellipsis; }
+@media (forced-colors: active) { .badge { border-color: CanvasText; } }

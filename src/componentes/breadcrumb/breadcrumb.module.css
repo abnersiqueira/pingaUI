@@ -1,0 +1,12 @@
+.trilha { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; padding: 0; list-style: none; font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.trilha li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.trilha svg { flex: none; color: var(--g-control-border); }
+.passo {
+  min-width: 0; margin: 0; padding: 4px 2px; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted-strong); font: inherit; text-decoration: none; overflow-wrap: anywhere;
+  transition: color var(--g-fast) var(--g-ease-standard);
+}
+.passo[aria-current] { color: var(--g-text); font-weight: 500; }
+:is(a, button).passo { cursor: pointer; }
+.passo:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { :is(a, button).passo:hover { color: var(--g-text); text-decoration: underline; text-underline-offset: 3px; } }
+@media (pointer: coarse) { :is(a, button).passo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } }

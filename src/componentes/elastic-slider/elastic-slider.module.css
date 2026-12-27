@@ -1,0 +1,7 @@
+.raiz { display: grid; gap: 8px; box-sizing: border-box; width: 100%; min-width: 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.cabeca { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.cabeca > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.valor { flex: none; font-variant-numeric: tabular-nums; }
+.corpo { display: flex; align-items: center; gap: 6px; }
+.corpo > .faixa { flex: 1; }
+.ponta { display: grid; flex: none; color: var(--g-muted); }

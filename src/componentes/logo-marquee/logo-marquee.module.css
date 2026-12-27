@@ -1,0 +1,24 @@
+.bloco { box-sizing: border-box; overflow: clip; border: 1px solid var(--g-panel-line); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round)); background: var(--g-surface); color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.topo { position: relative; padding: 28px 60px var(--g-space-6) 20px; border-bottom: 1px solid var(--g-panel-line); }
+.topo h2 { margin: 0; font: 500 20px/1.1 var(--g-font); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.topo p { max-width: 295px; margin: 11px 0 0; color: var(--g-muted-strong); }
+.pausa { position: absolute; top: 20px; right: 14px; }
+.janela { padding: var(--g-space-6) 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* As duas listas são iguais: andando a largura de uma, o recomeço não aparece. */
+.esteira { display: flex; width: max-content; min-width: 200%; animation: correr var(--_tempo) linear infinite; }
+.esteira ul { flex: 1 0 auto; display: flex; align-items: center; justify-content: space-around; gap: 40px; margin: 0; padding: 0 20px; list-style: none; }
+.esteira li { display: flex; align-items: center; gap: 10px; }
+.esteira img { display: block; object-fit: contain; }
+.simbolo { width: 22px; height: 22px; background: currentColor; mask: var(--_icone) center / contain no-repeat; }
+.nome { font-size: 15px; font-weight: 500; white-space: nowrap; }
+.janela[data-parado] .esteira { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .janela:hover .esteira { animation-play-state: paused; } }
+@keyframes correr { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pausa { display: none; }
+  .janela { mask-image: none; }
+  .esteira { width: auto; min-width: 0; animation: none; }
+  .esteira ul { flex: 1 1 auto; flex-wrap: wrap; gap: 16px 40px; }
+  .esteira ul + ul { display: none; }
+}
+@media (forced-colors: active) { .simbolo { forced-color-adjust: none; background: CanvasText; } }

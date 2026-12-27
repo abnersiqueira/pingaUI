@@ -1,0 +1,3 @@
+.olho { --_x: 32px; position: relative; margin-inline-end: 3px; }
+.olho:disabled { cursor: not-allowed; }
+@media (pointer: coarse) { .olho { --_x: 40px; } }

@@ -1,0 +1,83 @@
+/* A raiz é a área em que a barra pode crescer; a caixa é a barra. */
+.toolbar {
+  --_b: var(--g-toolbar-button, 36px); --_r: var(--g-toolbar-button-radius, var(--g-radius-sm));
+  position: relative; box-sizing: border-box; display: flex; align-items: flex-start; width: 100%; min-width: 0; color: var(--g-text); font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font);
+}
+.toolbar[data-vertical] { height: 100%; }
+/* Mede quanto cabe, sem ocupar lugar. Não muda com o que a barra mostra, e por isso não há laço. */
+.regua { position: absolute; inset: 0 0 auto; pointer-events: none; }
+[data-vertical] > .regua { inset: 0 auto 0 0; }
+/* A área não pega o clique: só a barra. */
+.flutua.flutua { position: absolute; z-index: var(--g-z-bar); inset: var(--g-toolbar-offset, 12px); width: auto; height: auto; pointer-events: none; }
+.toolbar[data-x="center"] { justify-content: center; }
+.toolbar[data-x="end"] { justify-content: flex-end; }
+.toolbar[data-y="center"] { align-items: center; }
+.toolbar[data-y="end"] { align-items: flex-end; }
+
+.caixa { position: relative; z-index: 0; min-width: 0; max-width: 100%; border-radius: var(--g-toolbar-radius, var(--g-radius)); pointer-events: auto; }
+/* Parada, a superfície também fica atrás, para crescer do mesmo jeito que o vidro. */
+.caixa[data-appearance]::before { content: ""; position: absolute; z-index: -1; inset: 0; box-sizing: border-box; border-radius: inherit; pointer-events: none; }
+.caixa[data-appearance="panel"]::before { border: 1px solid var(--g-panel-line); background: var(--g-panel); }
+.caixa[data-appearance="flat"]::before { border: 1px solid var(--g-border); background: var(--g-surface); }
+.palco { position: relative; }
+
+.face, .grupo { display: flex; align-items: center; gap: var(--g-toolbar-gap, 2px); }
+.grupo { flex: none; }
+/* A folga da barra é de 4 px: o anel de foco cabe nela, sem cobrir o vizinho. */
+.face { --pinga-focus-outline-offset: 0px; box-sizing: border-box; flex-wrap: wrap; padding: var(--g-toolbar-padding, 4px); transition: opacity var(--g-instant) var(--g-ease-standard), visibility 0s; }
+@starting-style { .painel:not([data-inativa]) { opacity: 0; } }
+/* A que sai apaga parada, presa ao mesmo ponto que a caixa. */
+.face[data-inativa] {
+  position: absolute; top: 0; left: 0; width: max-content; flex-wrap: nowrap; translate: var(--_x, 0) var(--_y, 0);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--g-instant) var(--g-ease-standard), visibility 0s var(--g-instant);
+}
+[data-x="center"] .face[data-inativa] { left: 50%; --_x: -50%; }
+[data-x="end"] .face[data-inativa] { right: 0; left: auto; }
+[data-y="center"] .face[data-inativa] { top: 50%; --_y: -50%; }
+[data-y="end"] .face[data-inativa] { top: auto; bottom: 0; }
+[data-vertical] .painel { max-width: var(--g-toolbar-panel, 264px); }
+[data-vertical] .face:not(.painel), [data-vertical] .face:not(.painel) .grupo { flex-flow: column nowrap; }
+/* Fora da barra, mas medido. fixed: não aumenta a página. */
+.face > [data-fora] { position: fixed; top: 0; left: 0; }
+
+.botao {
+  box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: var(--_b); height: var(--_b); padding: 0 8px; border: 0; border-radius: var(--_r);
+  background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.botao svg { flex: none; width: 18px; height: 18px; }
+.botao:focus-visible, .face :is(input, textarea):not([class]):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 0; }
+.botao:is(:active, [aria-expanded="true"]) { background: var(--g-fill); }
+.botao[aria-pressed="true"] { background: var(--g-accent-soft); color: var(--g-accent); }
+.botao[aria-disabled="true"] { background: none; opacity: .45; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .botao:hover:not([aria-pressed="true"], [aria-disabled="true"]) { background: var(--g-fill); } }
+@media (forced-colors: active) { .botao[aria-pressed="true"] { border: 2px solid Highlight; } }
+.atalho { margin-inline-start: 8px; opacity: .75; }
+.ligado { color: var(--g-accent); }
+
+.separador { display: grid; flex: none; width: 9px; place-items: center; }
+.separador::before { content: ""; width: 1px; height: 20px; background: var(--g-border); }
+[data-vertical] .face:not(.painel) > .separador { width: auto; height: 9px; }
+[data-vertical] .face:not(.painel) > .separador::before { width: 20px; height: 1px; }
+
+/* Campo sem classe ganha o desenho da barra. */
+.face :is(input, textarea):not([class], [type="checkbox"], [type="radio"], [type="range"], [type="color"]) {
+  box-sizing: border-box; flex: 0 1 auto; width: 240px; min-width: 0; height: var(--_b); padding: 0 10px; border: 0; border-radius: var(--_r); background: var(--g-fill); color: inherit; font: 400 var(--g-fs-field)/20px var(--g-font);
+}
+.face :is(input, textarea):not([class])::placeholder { color: color-mix(in oklab, var(--g-text) 60%, var(--g-muted)); opacity: 1; }
+@media (max-width: 30rem) {
+  /* Com um campo, a barra toma a largura toda; sem os separadores, a ferramenta cabe em uma linha. */
+  .caixa:has(.painel:not([data-inativa]) :is(input, textarea)) { flex: 1 1 100%; }
+  .face.face :is(input, textarea):not([class]) { flex: 1 1 96px; width: 96px; }
+  .painel > .separador { display: none; }
+}
+
+/* As peças de fora perdem a própria caixa: dentro da barra, seria caixa dentro de caixa. */
+.face.face :has(> [data-toggle-item]) { --pinga-tg-h: var(--_b); --pinga-tg-pad: 0px; --pinga-tg-radius: var(--_r); padding: 0; border: 0; background: none; }
+.face.face [data-toggle-item] { padding: 0 8px; }
+.face.face [data-toggle-item] svg { width: 18px; height: 18px; }
+.face.face [aria-haspopup]:not(.botao) { height: var(--_b); min-height: var(--_b); border-color: transparent; border-radius: var(--_r); background: none; }
+.face.face [aria-haspopup]:not(.botao):is(:hover, [aria-expanded="true"]) { background: var(--g-fill); }
+[data-vertical] .face:not(.painel) :has(> [data-toggle-item]) { flex-direction: column; }
+[data-vertical] .face:not(.painel) [data-toggle-item] > span:first-child { right: 0 !important; left: 0 !important; border-radius: inherit !important; }
+
+@media (pointer: coarse) { .toolbar { --_b: max(44px, var(--g-toolbar-button, 44px)); } }

@@ -1,0 +1,16 @@
+.caixa.caixa { display: flex; flex-wrap: wrap; gap: 5px; height: auto; padding: 5px; line-height: var(--g-leading); cursor: text; }
+.caixa:focus-within { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.etiqueta {
+  display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-height: 28px; padding-inline-start: 10px; border: 1px solid var(--g-border); border-radius: var(--g-radius-pill); background: var(--g-surface-2); color: var(--g-text); font-size: var(--g-fs-xs); font-weight: 500;
+  transition: background-color var(--g-fast) var(--g-ease-standard), border-color var(--g-fast) var(--g-ease-standard), opacity var(--g-enter) var(--g-ease), scale var(--g-spring) var(--g-ease-spring);
+}
+@starting-style { .etiqueta { opacity: 0; scale: calc(1 - .1 * var(--g-shift)); } }
+.etiqueta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etiqueta > button { position: relative; display: grid; flex: none; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: var(--g-radius-pill); background: none; color: var(--g-muted-strong); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.etiqueta > button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.etiqueta[data-armada] { border-color: var(--g-focus); background: var(--g-accent-soft); }
+.etiqueta[data-duplicate] { border-color: var(--g-warning); background: color-mix(in oklab, var(--g-warning) var(--g-soft-mix), var(--g-surface)); }
+.digita { flex: 1 1 80px; box-sizing: border-box; min-width: 80px; height: 28px; margin: 0; padding: 0 7px; border: 0; outline: none; background: none; color: inherit; font: var(--g-fs-field)/1.4 var(--g-font); }
+.digita::placeholder { color: var(--g-muted); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .etiqueta > button:hover { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .etiqueta { min-height: 34px; } .etiqueta > button { width: 34px; height: 34px; } .etiqueta > button::before { content: ""; position: absolute; inset: -5px; } .digita { height: 34px; } }

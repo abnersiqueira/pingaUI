@@ -1,0 +1,23 @@
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin-bottom: 12px; font-weight: 500; }
+.topo ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.topo li { display: flex; align-items: center; }
+.topo li + li::before { content: "/"; margin-inline: 6px; color: var(--g-muted); font-weight: 400; }
+.topo button { min-height: 32px; margin: 0 0 0 -8px; padding: 0 8px; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted-strong); font: inherit; cursor: pointer; }
+.topo li + li button { margin-inline-start: 0; }
+.topo button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+.bloco {
+  position: absolute; box-sizing: border-box; overflow: hidden; border-radius: min(var(--g-radius-sm), 8px); background: color-mix(in oklab, var(--_cor) var(--_forca), var(--g-surface)); pointer-events: none;
+  animation: entra var(--g-enter) var(--g-ease) backwards; transition: left var(--g-spring) var(--g-ease), top var(--g-spring) var(--g-ease), width var(--g-spring) var(--g-ease), height var(--g-spring) var(--g-ease), background-color var(--g-fast) var(--g-ease-standard);
+}
+@keyframes entra { from { opacity: 0; } }
+.bloco[data-grupo] { --_forca: 9% !important; border-radius: var(--g-radius); }
+.bloco[data-aceso] { background: color-mix(in oklab, var(--_cor) calc(var(--_forca) + 16%), var(--g-surface)); }
+.bloco p { display: grid; padding: 5px 7px; line-height: 17px; }
+.bloco p > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bloco span { color: var(--g-text); font-weight: 500; }
+.bloco small { color: color-mix(in oklab, var(--g-text) 72%, transparent); font-size: inherit; }
+.bloco[data-grupo] p { display: flex; justify-content: space-between; gap: 8px; padding: 3px 7px; }
+.bloco[data-grupo] span { min-width: 0; font-weight: 400; }
+@media (hover: hover) and (pointer: fine) { .topo button:hover { color: var(--g-text); text-decoration: underline; text-underline-offset: 3px; } }
+@media (pointer: coarse) { .topo button { min-height: 44px; } }
+@media (forced-colors: active) { .bloco { border: 1px solid CanvasText; } .bloco[data-aceso] { outline: 2px solid Highlight; outline-offset: -2px; } }

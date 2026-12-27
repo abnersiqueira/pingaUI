@@ -1,0 +1,6 @@
+/* A linha é borda, e não fundo, para continuar à vista em alto contraste. */
+.separator { display: flex; align-items: center; font: var(--g-fs-sm)/var(--g-leading) var(--g-font); color: var(--g-muted); }
+.separator::before, .separator:has(.texto)::after { content: ""; flex: 1 1 0; min-width: 16px; border-top: 1px solid var(--g-border); }
+.separator[data-orientation="vertical"] { align-self: stretch; flex: none; min-height: 16px; }
+.separator[data-orientation="vertical"]::before { align-self: stretch; flex: none; min-width: 0; border-top: 0; border-inline-start: 1px solid var(--g-border); }
+.texto { min-width: 0; padding: 0 12px; text-align: center; overflow-wrap: anywhere; }

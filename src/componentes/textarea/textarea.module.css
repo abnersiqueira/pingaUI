@@ -1,0 +1,1 @@
+.texto { display: block; min-height: calc(var(--g-control-h) + 8px); padding-block: 10px; line-height: var(--g-leading); resize: vertical; }

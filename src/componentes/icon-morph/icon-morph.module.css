@@ -1,0 +1,21 @@
+.icone { flex: none; overflow: visible; }
+.icone :is(g, path, circle) { transform-box: view-box; transform-origin: center; }
+.alto, .meio, .baixo, .gira { transition: translate var(--g-spring) var(--g-ease-spring), rotate var(--g-spring) var(--g-ease-spring), opacity var(--g-fast) var(--g-ease-standard); }
+[data-on] .alto { translate: 0 6px; rotate: 45deg; transform-origin: 12px 6px; }
+[data-on] .baixo { translate: 0 -6px; rotate: -45deg; transform-origin: 12px 18px; }
+.alto { transform-origin: 12px 6px; }
+.baixo { transform-origin: 12px 18px; }
+[data-on] .meio { opacity: 0; }
+.de, .para { transition: scale var(--g-spring) var(--g-ease-spring), rotate var(--g-spring) var(--g-ease-spring), opacity var(--g-fast) var(--g-ease-standard); }
+.icone:not([data-on]) .para { opacity: 0; scale: calc(1 - 0.5 * var(--g-shift)); rotate: calc(-45deg * var(--g-shift)); }
+.icone[data-on] .de { opacity: 0; scale: calc(1 - 0.5 * var(--g-shift)); rotate: calc(45deg * var(--g-shift)); }
+.icone .sino { transform-origin: 12px 4px; }
+[data-on] .sino { animation: balancar 0.7s var(--g-ease); }
+.ponto { fill: var(--g-danger); stroke: none; scale: 0; transition: scale var(--g-spring) var(--g-ease-spring); }
+[data-on] .ponto { scale: 1; }
+.coracao { transition: fill var(--g-enter) var(--g-ease), color var(--g-enter) var(--g-ease); }
+.coracao[data-on] { fill: currentColor; color: var(--g-accent); }
+[data-on].coracao path { animation: pulsar var(--g-spring-slow) var(--g-ease-spring); }
+@keyframes balancar { 20% { rotate: 14deg; } 45% { rotate: -10deg; } 70% { rotate: 6deg; } }
+@keyframes pulsar { from { scale: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .alto, .meio, .baixo, .gira, .ponto { transition-duration: 0s; } [data-on] .sino, [data-on].coracao path { animation: none; } }

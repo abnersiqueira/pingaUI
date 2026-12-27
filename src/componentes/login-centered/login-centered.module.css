@@ -1,0 +1,24 @@
+.raiz { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; min-height: 640px; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-bg); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+.raiz[data-tela] { min-height: 100dvh; border: 0; border-radius: 0; }
+.raiz :is(h2, p) { margin: 0; }
+.topo, .pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; box-sizing: border-box; min-height: 64px; padding: 10px 20px; }
+.topo > strong { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--g-fs-md); }
+.topo > strong > svg { color: var(--g-accent-strong); }
+.topo > p { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; color: var(--g-muted-strong); }
+.topo > p > button { color: var(--g-text); font-weight: 500; }
+.meio { display: grid; flex: 1; place-items: center; padding: 24px 16px; }
+.cartao { display: grid; gap: 16px; box-sizing: border-box; width: 100%; max-width: 420px; padding: 24px; border: 1px solid var(--g-border); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round)); background: var(--g-surface); animation: entra var(--g-enter) var(--g-ease) backwards; }
+@keyframes entra { from { opacity: 0; translate: 0 calc(8px * var(--g-shift)); } }
+.cartao > h2 { outline: none; font: 600 var(--g-fs-xl)/var(--g-leading-title) var(--g-font); letter-spacing: -0.015em; }
+.cartao > h2 + p { margin-top: -6px; color: var(--g-muted-strong); }
+.cartao strong { color: var(--g-text); font-weight: 500; }
+.cartao > form, .jeitos { display: grid; gap: 12px; }
+.cartao > form { gap: 16px; }
+.selo { color: var(--g-success); }
+.link { display: inline; margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--g-accent-strong); font: inherit; font-weight: 500; cursor: pointer; }
+.link:focus-visible, .pe a:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.pe { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.pe > nav { display: flex; gap: 20px; margin-inline-start: auto; }
+.pe a { border-radius: 3px; color: var(--g-muted-strong); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .pe a:hover { color: var(--g-text); } .link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+@media (pointer: coarse) { .pe a { display: inline-flex; align-items: center; min-height: 44px; } }

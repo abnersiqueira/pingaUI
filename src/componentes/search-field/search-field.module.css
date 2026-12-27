@@ -1,0 +1,6 @@
+.lupa { flex: none; margin-inline-start: 12px; color: var(--g-muted); pointer-events: none; }
+.busca.busca { padding-inline: 8px; appearance: none; }
+.busca::-webkit-search-cancel-button { display: none; }
+/* Guarda o lugar do botão: aparecer não empurra o texto. */
+.limpar { --_x: 32px; margin-inline-end: 4px; }
+.limpar[hidden] { display: grid; visibility: hidden; opacity: 0; }

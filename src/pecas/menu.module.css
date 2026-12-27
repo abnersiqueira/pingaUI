@@ -1,0 +1,26 @@
+/* Todo menu da biblioteca: mesma caixa, mesma linha, mesmo ícone. O material vem de vidro.module.css e o movimento, de camada.module.css. */
+.menu {
+  position: relative; z-index: var(--g-z-menu); box-sizing: border-box; min-width: min(12rem, calc(100vw - 24px)); max-width: min(24rem, calc(100vw - 24px)); padding: 5px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: var(--radix-dropdown-menu-content-available-height); transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  border-radius: var(--g-radius-panel); outline: none; font: var(--g-fs-sm)/var(--g-leading) var(--g-font); letter-spacing: -.005em; text-align: start;
+}
+.item {
+  position: relative; display: flex; box-sizing: border-box; width: 100%; min-height: var(--g-menu-item-h); align-items: center; gap: 8px; padding: 4px 10px; border-radius: calc(var(--g-radius-panel) - 6px * var(--g-round));
+  background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; outline: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.item[data-highlighted], .highlight { background: var(--g-fill); }
+.item[data-tone="danger"] { color: var(--g-danger); }
+.item[data-tone="danger"][data-highlighted], .highlight[data-tone="danger"] { background: color-mix(in oklab, var(--g-danger) 14%, transparent); }
+.item:is([data-disabled], :disabled) { opacity: .45; cursor: default; }
+/* A cor do realce some em alto contraste. */
+@media (forced-colors: active) { .item:is([data-highlighted], :focus) { outline: 2px solid Highlight; outline-offset: -2px; } }
+/* Se uma linha tem ícone, todas guardam o lugar dele. */
+.icon { display: grid; width: 16px; height: 16px; flex: none; place-items: center; color: var(--g-muted); }
+.icon :is(svg, img) { width: 16px; height: 16px; }
+/* Sobre o realce, o apagado perde os 4,5:1. */
+.item:is([data-highlighted], [data-tone="danger"], :focus) .icon { color: inherit; }
+.label { min-width: 0; flex: 1; }
+.end { display: inline-flex; flex: none; margin-inline-start: auto; color: var(--g-accent); }
+.separator { height: 1px; margin: 5px 10px; background: var(--g-border); }
+/* Um realce só, que desliza com o ponteiro e pula com o teclado. */
+.highlight { position: absolute; top: 0; right: 5px; left: 5px; border-radius: calc(var(--g-radius-panel) - 6px * var(--g-round)); opacity: 0; pointer-events: none; }

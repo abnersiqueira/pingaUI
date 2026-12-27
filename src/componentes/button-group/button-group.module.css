@@ -1,0 +1,26 @@
+.grupo {
+  --_h: 36px; --_linha: var(--g-divider);
+  box-sizing: border-box; display: inline-flex; max-width: 100%; overflow: clip; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface); color: var(--g-text); font: 500 var(--g-fs-sm)/1 var(--g-font);
+}
+.grupo[data-size="sm"] { --_h: 30px; font-size: var(--g-fs-xs); }
+.grupo[data-variant="solid"] { --_linha: color-mix(in oklab, var(--g-on-action) 30%, transparent); border-color: transparent; background: var(--g-action); color: var(--g-on-action); }
+.grupo[data-orientation="vertical"] { flex-direction: column; }
+.botao {
+  position: relative; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--_h); height: var(--_h); margin: 0; padding: 0 14px; border: 0; background: none; color: inherit;
+  font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color var(--g-fast) var(--g-ease-standard);
+}
+[data-size="sm"] .botao { padding: 0 10px; }
+/* O anel por dentro: a caixa corta o que passa dela. */
+.botao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -3px; border-radius: var(--g-radius); }
+[data-variant="solid"] .botao:focus-visible { outline-color: currentColor; }
+.botao:disabled { opacity: 0.45; cursor: not-allowed; }
+.botao + .botao::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 30%; width: 1px; background: var(--_linha); }
+[data-orientation="vertical"] .botao { justify-content: flex-start; }
+[data-orientation="vertical"] .botao + .botao::before { inset: 0 12px auto; width: auto; height: 1px; }
+.icone { flex: none; display: grid; }
+.grupo[data-curto] .texto[data-icone] { display: none; }
+.mais { padding: 0 9px !important; }
+.mais[data-state="open"], .botao:active:not(:disabled) { background: var(--g-fill); }
+[data-variant="solid"] .mais svg { color: inherit; }
+@media (hover: hover) and (pointer: fine) { .botao:hover:not(:disabled) { background: var(--g-fill); } [data-variant="solid"] .botao:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); } }
+@media (pointer: coarse) { .grupo.grupo { --_h: 44px; } }

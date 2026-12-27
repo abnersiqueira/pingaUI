@@ -1,0 +1,9 @@
+/* Situação pela forma, e não só pela cor. A cor é a do texto. */
+.sinal { flex: none; display: block; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background-color: currentColor; }
+.sinal[data-forma="vazada"] { background-color: transparent; border: 2px solid; }
+.sinal[data-forma="meia"] { background: linear-gradient(90deg, currentColor 50%, transparent 0) border-box; border: 1.5px solid; }
+.sinal[data-forma="losango"] { border-radius: 1px; scale: 0.8; rotate: 45deg; }
+.sinal[data-forma="visto"] { border-radius: 0; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 4.4 3.1 6.2 6.8 2'/%3E%3C/svg%3E") center / contain; }
+.sinal[data-forma="barra"] { mask: linear-gradient(#000 0 0) center / 60% 20% no-repeat exclude, linear-gradient(#000 0 0); }
+.sinal[data-forma="lua"] { mask: radial-gradient(circle at 82% 22%, transparent 48%, #000 51%); }
+@media (forced-colors: active) { .sinal { forced-color-adjust: none; color: CanvasText; } }

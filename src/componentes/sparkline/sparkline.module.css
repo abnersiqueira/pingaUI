@@ -1,0 +1,16 @@
+.raiz { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); font-variant-numeric: tabular-nums; }
+.raiz[data-tone="accent"] .area { --_tom: var(--pinga-series-1); }
+.raiz figcaption { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.raiz figcaption > span { flex: 1; min-width: 0; overflow: hidden; color: var(--g-muted-strong); text-overflow: ellipsis; white-space: nowrap; }
+.raiz strong { font-weight: 500; }
+.raiz small { color: var(--_texto); font-size: var(--g-fs-xs); }
+.raiz small[data-lendo] { color: var(--g-muted-strong); }
+.area { border-radius: var(--g-radius-sm); outline: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.area:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 4px; }
+.area > svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.linha, .resto { fill: none; stroke: var(--_tom); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.resto { stroke: var(--g-muted); opacity: 0.7; }
+.fundo { fill: var(--_tom); fill-opacity: 0.12; }
+.guia { stroke: var(--g-control-border); }
+.ponto { fill: var(--_tom); }
+@media (forced-colors: active) { .area > svg { forced-color-adjust: none; } }

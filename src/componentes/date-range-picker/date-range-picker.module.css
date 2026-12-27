@@ -1,0 +1,35 @@
+.gatilho.gatilho { width: auto; max-width: 100%; }
+.gatilho > svg:last-child { margin-inline-start: 2px; }
+.painel { width: max-content; max-width: calc(100vw - 16px); }
+.painel[data-meses="1"] { width: 356px; }
+.lados { display: flex; }
+.painel[data-meses="1"] .lados { flex-direction: column; }
+.prontos { flex: none; display: grid; align-content: start; gap: 2px; box-sizing: border-box; width: 152px; padding: 8px; border-inline-end: 1px solid var(--g-divider); }
+.painel[data-meses="1"] .prontos { display: flex; width: auto; overflow-x: auto; border-inline-end: 0; border-bottom: 1px solid var(--g-divider); scrollbar-width: none; }
+.prontos button { flex: none; min-height: 34px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted-strong); font: 400 var(--g-fs-sm)/1 var(--g-font); text-align: start; white-space: nowrap; cursor: pointer; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard); }
+.prontos button[aria-pressed="true"] { background: var(--g-fill); color: var(--g-text); font-weight: 500; }
+.prontos button:disabled { opacity: 0.45; cursor: default; }
+.prontos button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.meses { position: relative; flex: 1; display: flex; gap: 20px; min-width: 0; padding: 10px 12px; }
+.volta.volta, .segue.segue { position: absolute; z-index: 1; top: 8px; }
+.volta.volta { inset-inline-start: 12px; }
+.segue.segue { inset-inline-end: 12px; }
+.meses > [aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.mes { flex: 1; min-width: 0; }
+.painel[data-meses="2"] .mes { width: 252px; }
+.mes > p { display: grid; place-items: center; height: 30px; margin: 0; font-size: var(--g-fs-sm); font-weight: 500; }
+.mes [role="grid"] { --_casa: 38px; }
+.mes [role="row"] { row-gap: 2px; }
+/* A faixa do período: contínua na semana, redonda nas pontas dela e nas do período. */
+.mes [data-faixa]::before { content: ""; position: absolute; inset: 2px 0; background: var(--g-fill); }
+.mes [data-comeca]::before { inset-inline-start: calc(50% - 17px); }
+.mes [data-acaba]::before { inset-inline-end: calc(50% - 17px); }
+.mes :is([data-comeca], [data-faixa]:first-child)::before { border-start-start-radius: var(--g-radius-pill); border-end-start-radius: var(--g-radius-pill); }
+.mes :is([data-acaba], [data-faixa]:last-child)::before { border-start-end-radius: var(--g-radius-pill); border-end-end-radius: var(--g-radius-pill); }
+.pe { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--g-divider); }
+.mes :is([data-comeca]:last-child, [data-acaba]:first-child)::before { display: none; }
+.pe b { display: block; color: var(--g-text); font-weight: 500; }
+.pe > span { flex: 1; min-width: 0; color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+@media (hover: hover) and (pointer: fine) { .prontos button:not(:disabled, [aria-pressed="true"]):hover { color: var(--g-text); background: color-mix(in oklab, var(--g-fill) 55%, transparent); } }
+@media (pointer: coarse) { .prontos button { min-height: 44px; } }
+@media (forced-colors: active) { .mes [data-faixa]::before { border-block: 1px solid Highlight; } .prontos button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

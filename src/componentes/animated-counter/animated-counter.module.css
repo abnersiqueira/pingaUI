@@ -1,0 +1,3 @@
+.raiz { display: inline-grid; justify-items: start; gap: 2px; max-width: 100%; color: var(--g-text); font: 500 var(--g-fs-2xl)/var(--g-leading-title) var(--g-font); }
+.nome { color: var(--g-muted); font: 400 var(--g-fs-xs)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { .raiz[data-ritmo] { --g-spring-slow: var(--_duracao); } }

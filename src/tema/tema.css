@@ -1,0 +1,193 @@
+/* pingaUI: variáveis do tema. Nenhum reset global, para não mexer no CSS do sistema. */
+/* [data-g-scope] é o PingaTheme: cor e forma só de um trecho da página. O que depende de outra variável precisa ser refeito nele. */
+:root, [data-g-scope][data-theme="dark"] {
+  color-scheme: dark;
+  /* Fundos, bordas e textos quase sem cor (croma até 0,008): só o que tem função recebe cor. */
+  --g-bg: #0d0e11;
+  --g-surface: #161719;
+  --g-surface-2: #232427;
+  --g-border: #333437;
+  /* Contorno de campos: 3:1 sobre o fundo e as superfícies (WCAG 1.4.11). */
+  --g-control-border: #76797e;
+  --g-action: #2067da;
+  --g-on-action: #ffffff;
+  --g-accent: #8ab7f4;
+  --g-text: #f1f2f3;
+  --g-muted: #a2a5aa;
+  --g-success: #69d49a;
+  --g-warning: #f5b75b;
+  --g-danger: #f68482;
+  /* Fixo: com o destaque coral, um aviso comum pareceria erro. */
+  --g-info: #83bbea;
+  --g-scrim: rgb(0 0 0 / 0.6);
+  --g-shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.65), 0 2px 8px -2px rgb(0 0 0 / 0.35);
+
+  /* Intensidade das cores derivadas. Só o tema mexe nelas. */
+  --g-step: #000000;
+  --g-soft-mix: 14%;
+  --g-soft-hover-mix: 20%;
+  --g-selected-mix: 13%;
+  --g-raised-mix: 94%;
+  --g-chosen-mix: 11%;
+  --g-chosen-ink-mix: 50%;
+  /* Vidro: quanto da superfície fica na frente do que está embaixo. Abaixo disto, o texto apagado perde os 4,5:1 sobre fundo branco. */
+  --g-glass-tint: 80%;
+  --g-glass-tint-thick: 86%;
+  --g-strong-mix: 42%;
+  --g-glass-light: rgb(255 255 255 / 0.09);
+  --g-glass-line: rgb(255 255 255 / 0.12);
+}
+:root {
+  /* Preenchido, para a ação sem volta. Igual nos dois temas: branco em cima passa de 4,5:1 e a caixa passa de 3:1. */
+  --g-danger-solid: #c62839;
+  --g-on-danger: #ffffff;
+  /* Com destaque vermelho, 0%: o botão de perigo perde o preenchimento e ganha contorno, para não se confundir com a ação principal. */
+  --g-danger-fill: 100%;
+
+  --g-font: Inter, ui-sans-serif, system-ui, sans-serif;
+  --g-fs-xs: 12px;
+  --g-fs-sm: 13px;
+  --g-fs-md: 14px;
+  --g-fs-lg: 16px;
+  --g-fs-xl: 18px;
+  --g-fs-2xl: 24px;
+  --g-fs-3xl: 32px;
+  --g-fs-field: 14px;
+  --g-leading: 1.45;
+  --g-leading-title: 1.2;
+
+  --g-space-1: 4px;
+  --g-space-2: 8px;
+  --g-space-3: 12px;
+  --g-space-4: 16px;
+  --g-space-5: 20px;
+  --g-space-6: 24px;
+  --g-space-8: 32px;
+  --g-space-12: 48px;
+
+  --g-control-h: 40px;
+  --g-menu-item-h: 32px;
+
+  --g-instant: 80ms;
+  --g-exit: 120ms;
+  --g-fast: 140ms;
+  --g-enter: 180ms;
+  --g-spring: 240ms;
+  --g-spring-slow: 360ms;
+  --g-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --g-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --g-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --g-press: 0.97;
+  /* Multiplica todo deslocamento e escala: 0 deixa a peça parada. */
+  --g-shift: 1;
+
+  /* Ordem do que flutua: barra presa, janela, menu, aviso, dica. */
+  --g-z-bar: 20;
+  --g-z-modal: 50;
+  --g-z-menu: 60;
+  --g-z-toast: 70;
+  --g-z-tip: 80;
+
+  /* Multiplica todos os cantos: 0 é reto, 1 é o padrão. */
+  --g-round: 1;
+}
+:root, [data-g-scope] {
+  --g-action-hover: color-mix(in oklab, var(--g-action) 90%, var(--g-step));
+  --g-action-press: color-mix(in oklab, var(--g-action) 82%, var(--g-step));
+  --g-accent-soft: color-mix(in oklab, var(--g-accent) var(--g-soft-mix), var(--g-surface));
+  --g-accent-soft-hover: color-mix(in oklab, var(--g-accent) var(--g-soft-hover-mix), var(--g-surface));
+  /* Neutra: a cor de destaque fica no que acompanha a seleção, como a marca, o ícone ou a borda. */
+  --g-selected: color-mix(in oklab, var(--g-text) var(--g-selected-mix), var(--g-surface));
+  --g-focus: var(--g-accent);
+  /* Superfície das peças grandes. */
+  --g-panel: var(--g-surface);
+  --g-panel-line: color-mix(in oklab, var(--g-border) 55%, transparent);
+  /* O que flutua: um passo mais claro que o conteúdo. */
+  --g-raised: color-mix(in oklab, var(--g-surface) var(--g-raised-mix), #ffffff);
+  /* A opção escolhida de um grupo, sobre a faixa de --g-surface-2. */
+  --g-chosen: color-mix(in oklab, var(--g-text) var(--g-chosen-mix), var(--g-raised));
+  --g-chosen-ink: color-mix(in oklab, var(--g-text) var(--g-chosen-ink-mix), var(--g-accent));
+  /* Sobre vidro, as cores de apoio puxam para a do texto e os preenchimentos deixam o fundo passar. */
+  --g-muted-strong: color-mix(in oklab, var(--g-text) 50%, var(--g-muted));
+  --g-danger-strong: color-mix(in oklab, var(--g-text) var(--g-strong-mix), var(--g-danger));
+  --g-success-strong: color-mix(in oklab, var(--g-text) 30%, var(--g-success));
+  --g-warning-strong: color-mix(in oklab, var(--g-text) 30%, var(--g-warning));
+  --g-accent-strong: color-mix(in oklab, var(--g-text) 50%, var(--g-accent));
+  --g-fill: color-mix(in oklab, var(--g-text) 10%, transparent);
+  --g-divider: color-mix(in oklab, var(--g-text) 13%, transparent);
+  --g-radius-panel: calc(var(--g-radius) + 8px * var(--g-round));
+  --g-radius: calc(12px * var(--g-round));
+  --g-radius-sm: max(0px, calc(var(--g-radius) - 4px));
+  --g-radius-lg: calc(var(--g-radius) + 6px * var(--g-round));
+  --g-radius-pill: calc(999px * var(--g-round));
+}
+/* Mola sem quique, em 25 pontos. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --g-ease-spring: linear(0, 0.0485, 0.1555, 0.2822, 0.4078, 0.5218, 0.6203, 0.7024, 0.7693, 0.8228, 0.865, 0.8979, 0.9233, 0.9428, 0.9577, 0.9689, 0.9774, 0.9838, 0.9885, 0.9921, 0.9947, 0.9967, 0.9981, 0.9992, 1); }
+}
+
+:root[data-theme="light"], [data-g-scope][data-theme="light"] {
+  color-scheme: light;
+  --g-bg: #f3f4f6;
+  --g-surface: #ffffff;
+  --g-surface-2: #edeef0;
+  --g-border: #dbdce0;
+  --g-control-border: #818388;
+  --g-accent: #1554b8;
+  --g-text: #17181b;
+  --g-muted: #5a5c61;
+  --g-success: #076941;
+  --g-warning: #875315;
+  --g-danger: #b7262e;
+  --g-info: #1a609e;
+  --g-scrim: rgb(0 0 0 / 0.4);
+  --g-shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.22), 0 2px 8px -2px rgb(0 0 0 / 0.08);
+  --g-soft-mix: 8%;
+  --g-soft-hover-mix: 12%;
+  --g-selected-mix: 9%;
+  --g-raised-mix: 100%;
+  --g-chosen-mix: 0%;
+  --g-chosen-ink-mix: 0%;
+  --g-glass-tint: 80%;
+  --g-glass-tint-thick: 86%;
+  --g-strong-mix: 22%;
+  --g-fill: color-mix(in oklab, var(--g-control-border) 18%, transparent);
+  --g-glass-light: rgb(255 255 255 / 0.95);
+  --g-glass-line: rgb(0 0 0 / 0.1);
+}
+
+/* Destaques: depois do tema claro, porque têm o mesmo peso. O azul só existe no trecho, para ele poder voltar ao padrão: no :root, passaria por cima da cor que o sistema definiu. */
+[data-g-scope][data-accent] { --g-danger-fill: 100%; --g-on-action: #ffffff; --g-step: #000000; }
+[data-g-scope][data-accent="blue"] { --g-action: #2067da; --g-accent: #8ab7f4; }
+:is(:root, [data-g-scope])[data-accent="neutral"], :root[data-accent="neutral"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: #e6e7e9; --g-on-action: #17181b; --g-accent: #cfd1d5; }
+:is(:root, [data-g-scope])[data-accent="violet"], :root[data-accent="violet"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: #7a48f0; --g-accent: #b49dff; }
+:is(:root, [data-g-scope])[data-accent="green"], :root[data-accent="green"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: #0f8254; --g-accent: #5fe0a0; }
+:is(:root, [data-g-scope])[data-accent="amber"], :root[data-accent="amber"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: #f5b83d; --g-on-action: #1c1303; --g-step: #ffffff; --g-accent: #ffcf70; }
+:is(:root, [data-g-scope])[data-accent="orange"], :root[data-accent="orange"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: #c44f08; --g-accent: #ffa45c; }
+:is(:root, [data-g-scope])[data-accent="coral"], :root[data-accent="coral"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-danger-fill: 0%; --g-action: #d43f34; --g-accent: #ff9486; }
+:is(:root, [data-g-scope])[data-accent="rose"], :root[data-accent="rose"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: #d02c80; --g-accent: #ff8fc7; }
+:is(:root, [data-g-scope])[data-accent="custom"], :root[data-accent="custom"] [data-g-scope][data-theme="dark"]:not([data-accent]) { --g-action: var(--_g-marca); --g-on-action: var(--_g-marca-texto); --g-step: var(--_g-marca-passo); --g-accent: var(--_g-marca-escuro); }
+[data-g-scope][data-theme="light"][data-accent="blue"], :root[data-theme="light"] [data-g-scope][data-accent="blue"]:not([data-theme]) { --g-accent: #1554b8; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="neutral"], :root[data-accent="neutral"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="neutral"]:not([data-theme]) { --g-action: #2b2d31; --g-on-action: #ffffff; --g-step: #ffffff; --g-accent: #43464b; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="violet"], :root[data-accent="violet"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="violet"]:not([data-theme]) { --g-accent: #6530d8; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="green"], :root[data-accent="green"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="green"]:not([data-theme]) { --g-accent: #0b7047; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="amber"], :root[data-accent="amber"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="amber"]:not([data-theme]) { --g-action: #b87a00; --g-accent: #855400; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="orange"], :root[data-accent="orange"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="orange"]:not([data-theme]) { --g-accent: #a84200; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="coral"], :root[data-accent="coral"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="coral"]:not([data-theme]) { --g-accent: #b3302a; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="rose"], :root[data-accent="rose"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="rose"]:not([data-theme]) { --g-accent: #b01f6a; }
+:is(:root, [data-g-scope])[data-theme="light"][data-accent="custom"], :root[data-accent="custom"] [data-g-scope][data-theme="light"]:not([data-accent]), :root[data-theme="light"] [data-g-scope][data-accent="custom"]:not([data-theme]) { --g-accent: var(--_g-marca-claro); }
+
+/* Forma. */
+:is(:root, [data-g-scope])[data-shape="square"] { --g-round: 0; }
+:is(:root, [data-g-scope])[data-shape="soft"] { --g-round: 1; }
+:is(:root, [data-g-scope])[data-shape="round"] { --g-round: 1.7; }
+
+[data-density="compact"] { --g-control-h: 32px; }
+/* Abaixo de 16 px, o iOS aproxima a tela ao focar um campo. */
+@media (pointer: coarse) { :root { --g-fs-field: 16px; --g-menu-item-h: 44px; } }
+@media (prefers-reduced-motion: reduce) { :root { --g-press: 1; --g-shift: 0; --g-spring: 0ms; --g-spring-slow: 0ms; } }
+
+/* applyTheme: as cores trocam juntas. A escala fica, para o botão tocado voltar na mola. */
+:root[data-g-switching] *:not([data-g-keep-motion], [data-g-keep-motion] *),
+:root[data-g-switching] *:not([data-g-keep-motion], [data-g-keep-motion] *)::before,
+:root[data-g-switching] *:not([data-g-keep-motion], [data-g-keep-motion] *)::after { transition-property: scale !important; }

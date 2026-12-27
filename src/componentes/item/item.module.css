@@ -1,0 +1,33 @@
+.item {
+  position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; padding: 10px 12px;
+  border-radius: var(--g-radius); color: var(--g-text); font: var(--g-fs-md)/var(--g-leading) var(--g-font);
+  transition: background-color var(--g-fast) var(--g-ease-standard);
+}
+.sm { padding: 6px 8px; gap: 6px 8px; font-size: var(--g-fs-sm); }
+.media { flex: none; display: grid; place-items: center; }
+/* Sem lugar para o texto, as ações descem para a linha de baixo. */
+.texto { flex: 1 1 8rem; min-width: 0; }
+.titulo { font-weight: 500; overflow-wrap: anywhere; }
+.descricao { color: var(--g-muted); font-size: var(--g-fs-sm); overflow-wrap: anywhere; }
+.sm .descricao { font-size: var(--g-fs-xs); }
+.meta { flex: none; color: var(--g-muted); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; }
+.acoes { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+
+.alvo { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; text-decoration: none; overflow-wrap: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.alvo::after { content: ""; position: absolute; inset: 0; border-radius: var(--g-radius); }
+.alvo:focus-visible { outline: none; }
+.alvo:focus-visible::after { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.item[data-disabled] :is(.media, .texto, .meta) { opacity: 0.5; }
+.alvo:disabled { cursor: not-allowed; }
+
+@media (hover: hover) and (pointer: fine) { .item:has(.alvo:hover:not(:disabled)) { background: var(--g-surface-2); } }
+.item:has(.alvo:active:not(:disabled)) { background: color-mix(in oklab, var(--g-surface-2) 90%, var(--g-text)); }
+.item[data-selected] { background: var(--g-selected); }
+/* A cor de fundo some em alto contraste. */
+@media (forced-colors: active) { .item[data-selected] { outline: 2px solid Highlight; outline-offset: -2px; } }
+@media (pointer: coarse) { .item { min-height: 44px; } }
+
+.grupo { margin: 0; padding: 0; list-style: none; }
+.grupo > li { min-width: 0; }
+.grupo[data-divided] > li + li { border-top: 1px solid var(--g-border); }
+.grupo[data-divided] .item, .grupo[data-divided] .alvo::after { border-radius: 0; }

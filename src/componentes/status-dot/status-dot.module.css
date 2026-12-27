@@ -1,0 +1,8 @@
+.raiz { --_lado: 10px; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; color: var(--g-muted-strong); font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+.raiz[data-size="sm"] { --_lado: 8px; gap: 6px; font-size: var(--g-fs-xs); }
+.raiz[data-size="lg"] { --_lado: 12px; font-size: var(--g-fs-md); }
+.ponto { position: relative; flex: none; display: block; color: var(--_tom); transition: color var(--g-enter) var(--g-ease); }
+.forma { width: var(--_lado); height: var(--_lado); }
+.ponto[data-pulse]::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: pulsar 2.4s var(--g-ease) infinite; }
+@keyframes pulsar { from { opacity: 0.45; } 70%, to { scale: 2.2; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ponto[data-pulse]::before { animation: none; opacity: 0; } }

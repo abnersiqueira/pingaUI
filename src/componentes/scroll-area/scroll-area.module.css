@@ -1,0 +1,38 @@
+.raiz { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; min-height: 0; width: 100%; border-radius: var(--g-radius-sm); }
+/* As quatro bordas somem por variável, e a máscara é a mesma em qualquer direção. */
+.tela {
+  --_t: 0px; --_b: 0px; --_l: 0px; --_r: 0px;
+  flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; overscroll-behavior: contain; scrollbar-width: none; outline: none;
+  mask: linear-gradient(transparent, #000 var(--_t), #000 calc(100% - var(--_b)), transparent) intersect, linear-gradient(to right, transparent, #000 var(--_l), #000 calc(100% - var(--_r)), transparent);
+}
+.tela::-webkit-scrollbar { display: none; }
+[data-orientation="vertical"] > .tela { overflow-y: auto; }
+[data-orientation="horizontal"] > .tela { overflow-x: auto; }
+[data-orientation="both"] > .tela { overflow: auto; }
+.tela:not([data-sobra]), .tela[data-sobra=""] { mask: none; }
+.tela[data-sobra~="top"] { --_t: var(--_fade); }
+.tela[data-sobra~="bottom"] { --_b: var(--_fade); }
+.tela[data-sobra~="left"] { --_l: var(--_fade); }
+.tela[data-sobra~="right"] { --_r: var(--_fade); }
+/* A máscara também cortaria o anel: ele fica em volta. */
+.raiz:has(> .tela:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+/* A área de pegar é maior que o desenho. */
+.barra { position: absolute; z-index: 1; opacity: 0; touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity var(--g-exit) var(--g-ease-standard); }
+.barra[data-axis="y"] { inset: 4px 0 4px auto; width: 14px; }
+.barra[data-axis="x"] { inset: auto 4px 0; height: 14px; }
+.barra:dir(rtl)[data-axis="y"] { inset-inline: auto 0; }
+[data-orientation="both"] > .barra[data-axis="y"] { bottom: 14px; }
+[data-orientation="both"] > .barra[data-axis="x"] { right: 14px; }
+.barra > span { position: absolute; border-radius: var(--g-radius-pill); background: var(--g-muted); opacity: 0.75; transition: width var(--g-fast) var(--g-ease-standard), height var(--g-fast) var(--g-ease-standard), opacity var(--g-fast) var(--g-ease-standard); }
+[data-axis="y"] > span { inset: 0 3px auto auto; width: 5px; height: var(--_dedo); translate: 0 var(--_onde); }
+[data-axis="x"] > span { inset: auto auto 3px 0; width: var(--_dedo); height: 5px; translate: var(--_onde) 0; }
+[data-axis="x"]:dir(rtl) > span { inset-inline: 0 auto; }
+.raiz:is([data-scrollbars="always"], [data-ativa]) > .barra, .barra[data-pega] { opacity: 1; transition-duration: var(--g-fast); }
+.barra.barra[data-hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .raiz:hover > .barra { opacity: 1; transition-duration: var(--g-fast); }
+  .barra:is(:hover, [data-pega]) > span { opacity: 1; }
+  .barra[data-axis="y"]:is(:hover, [data-pega]) > span { width: 8px; }
+  .barra[data-axis="x"]:is(:hover, [data-pega]) > span { height: 8px; }
+}
+@media (forced-colors: active) { .barra > span { background: CanvasText; } }

@@ -1,0 +1,5 @@
+/* A cor é a do texto em volta. */
+.spinner { position: relative; display: inline-flex; flex: none; vertical-align: middle; }
+.sm { --_giro: 14px; }
+.md { --_giro: 18px; }
+.lg { --_giro: 28px; }

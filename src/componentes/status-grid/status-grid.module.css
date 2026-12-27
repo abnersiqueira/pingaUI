@@ -1,0 +1,20 @@
+.raiz { --_fundo: var(--g-panel); }
+.raiz[data-appearance="none"] { --_fundo: var(--g-bg); }
+.situacoes { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0 -8px 10px; }
+.situacao { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); text-align: start; cursor: pointer; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard); }
+.situacao b { color: var(--g-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.situacao[aria-pressed="true"] { background: var(--g-selected); color: var(--g-text); }
+.situacao:focus-visible, .abrir:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .situacao:hover:not([aria-pressed="true"]) { background: var(--g-fill); color: var(--g-text); } .abrir:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.situacao .celula { flex: none; width: 11px; border-radius: calc(3px * var(--g-round)); }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--g-status-grid-cell, 14px), 1fr)); gap: var(--g-status-grid-gap, 3px); }
+.grade[data-clicavel] .celula:not([data-vaga]) { cursor: pointer; }
+.celula { box-sizing: border-box; aspect-ratio: 1; border-radius: var(--g-status-grid-radius, calc(3px * var(--g-round))); background: var(--_c); forced-color-adjust: none; transition: background-color var(--g-enter) var(--g-ease-standard); }
+/* Borda, e não sombra: o alto contraste do sistema apaga sombras. */
+.celula[data-marca="outline"] { border: 3px solid var(--_c); background: none; }
+.celula[data-vaga] { background: color-mix(in oklab, var(--g-control-border) 9%, var(--_fundo)); }
+.celula[data-lida] { outline: 2px solid var(--g-text); outline-offset: 1px; }
+.abrir { padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-text); font: inherit; font-weight: 500; text-align: start; cursor: pointer; }
+/* 24 px de centro a centro, o mínimo da WCAG para alvo pequeno. O caminho de 44 px é a tabela. */
+@media (pointer: coarse) { .grade { grid-template-columns: repeat(auto-fill, minmax(var(--g-status-grid-cell, 21px), 1fr)); } .situacao, .abrir { min-height: 44px; } }

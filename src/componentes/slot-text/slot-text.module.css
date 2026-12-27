@@ -1,0 +1,7 @@
+.texto { display: inline-block; font-variant-numeric: tabular-nums; line-height: 1.16; white-space: nowrap; }
+.janelas { display: inline-flex; }
+/* A folga de cima e de baixo deixa passar acento e perna de letra. */
+.janelas > span { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: 0.1em; }
+.janelas > span[data-gira] > span:first-child { visibility: hidden; }
+.rolo { position: absolute; inset: 0 auto auto 0; min-width: 100%; display: grid; justify-items: center; }
+.janelas > span[data-gira] { mask-image: linear-gradient(transparent, #000 18% 82%, transparent); }

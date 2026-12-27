@@ -1,0 +1,12 @@
+/* Um pixel no lugar natural da barra presa. Enquanto ele aparece, não há nada por baixo dela. O pixel de folga absorve o arredondamento do zoom. */
+.sentinela { position: relative; top: 1px; flex: none; height: 1px; margin-bottom: calc(-1px - var(--_vao, 0px)); pointer-events: none; }
+.sentinela[data-side="bottom"] { top: -1px; margin: calc(-1px - var(--_vao, 0px)) 0 0; }
+/* Peso zero: o scroll-padding de quem usa vence. */
+:where([data-g-sticky]) { scroll-padding-block: calc(var(--g-sticky-top, 0px) + 8px) calc(var(--g-sticky-bottom, 0px) + 8px); }
+:where([data-g-bar="top"] *) { scroll-margin-top: -50vh; }
+:where([data-g-bar="bottom"] *) { scroll-margin-bottom: -50vh; }
+/* A barra de uma caixa interna não passa por cima da barra da página. */
+:where([data-g-sticky]:not(html)) { isolation: isolate; }
+/* Cabeçalho de tabela: só a cor muda quando as linhas passam por baixo. */
+.tingido { --g-raised: var(--_tom); }
+.tingido.tingido::before { border: 0; box-shadow: none; }

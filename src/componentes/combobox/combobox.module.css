@@ -1,0 +1,9 @@
+.caixa { gap: 0; }
+.lupa { flex: none; margin-inline-start: 12px; color: var(--g-muted); }
+.caixa > .digita { padding-inline: 8px; font-size: max(var(--g-fs-sm), var(--_minimo, 0px)); text-overflow: ellipsis; }
+.caixa > .seta { margin-inline: 4px 12px; }
+.caixa[data-disabled] > .digita, .caixa[data-disabled] { cursor: not-allowed; }
+.opcao { gap: 8px; }
+.nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* Abaixo de 16 px, o iPhone dá zoom ao focar um campo. */
+@media (pointer: coarse) { .caixa { --_minimo: var(--g-fs-field); } }

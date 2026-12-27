@@ -1,0 +1,5 @@
+.dica {
+  z-index: var(--g-z-tip); box-sizing: border-box; max-width: min(260px, calc(100vw - 16px)); padding: 7px 12px; border-radius: var(--g-radius); background: var(--g-text); color: var(--g-bg);
+  font: 400 var(--g-fs-xs)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; user-select: none; transform-origin: var(--radix-tooltip-content-transform-origin); box-shadow: var(--g-shadow-float);
+}
+@media (forced-colors: active) { .dica { border: 1px solid; } }

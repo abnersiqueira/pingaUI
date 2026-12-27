@@ -1,0 +1,28 @@
+.veu { --espera: var(--g-enter); }
+.folha {
+  --_x: 32px; --espera: var(--g-enter);
+  position: fixed; z-index: var(--g-z-modal); inset: auto 0 0; display: flex; flex-direction: column; box-sizing: border-box; width: min(576px, 100%); height: calc(var(--_parada) * 100dvh); max-height: calc(100dvh - 12px); margin-inline: auto; overflow: hidden;
+  border-bottom: 0; border-radius: calc(24px * var(--g-round)) calc(24px * var(--g-round)) 0 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font);
+  translate: 0 0; transition: translate var(--g-spring-slow) var(--g-ease-spring), height var(--g-spring-slow) var(--g-ease-spring), opacity var(--g-enter) var(--g-ease);
+}
+.folha:focus { outline: none; }
+.folha[data-state="closed"] { translate: 0 100%; transition: translate var(--g-enter) var(--g-ease-standard); }
+@starting-style { .folha[data-state="open"] { translate: 0 100%; } }
+.folha[data-puxada] { transition: none; }
+.topo { position: relative; flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 34px 20px 10px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.topo > div { min-width: 0; overflow-wrap: anywhere; }
+.topo > button:last-child { margin: -4px -7px -4px 0; }
+.alca { position: absolute; top: 0; left: 50%; width: 96px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; translate: -50% 0; cursor: inherit; }
+.alca::before { content: ""; position: absolute; top: 17px; left: 50%; width: 36px; height: 5px; border-radius: min(5px, var(--g-radius-pill)); background: var(--g-muted); translate: -50% 0; transition: background-color var(--g-fast) var(--g-ease-standard); }
+.alca:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -3px; }
+.titulo { margin: 0; font: 600 15px/var(--g-leading) var(--g-font); }
+.ajuda { margin: 2px 0 0; color: var(--g-muted-strong); }
+.corpo { flex: 1; min-height: 0; padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); overflow: auto; overscroll-behavior: contain; }
+@media (hover: hover) and (pointer: fine) { button.alca:hover::before { background: var(--g-text); } }
+@media (pointer: coarse) { .folha { --_x: 44px; } .alca { height: 44px; } .topo > button:last-child { margin: -10px -12px -10px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .folha { transition: opacity var(--g-enter) var(--g-ease); }
+  .folha[data-state="closed"] { translate: 0 0; opacity: 0; transition: opacity var(--g-exit) var(--g-ease-standard); }
+  @starting-style { .folha[data-state="open"] { translate: 0 0; opacity: 0; } }
+}
+@media (forced-colors: active) { .alca::before { background: CanvasText; } }

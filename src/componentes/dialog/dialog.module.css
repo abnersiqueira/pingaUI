@@ -1,0 +1,28 @@
+.content {
+  --_x: 32px; --espera: var(--g-fast);
+  position: fixed; z-index: var(--g-z-modal); inset: 0; margin: auto; height: fit-content; box-sizing: border-box;
+  display: flex; flex-direction: column; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 0 24px 24px; border-radius: var(--g-radius-panel); font-family: var(--g-font); line-height: var(--g-leading);
+  scale: 1; transition: opacity var(--g-fast) var(--g-ease), scale var(--g-spring) var(--g-ease-spring);
+}
+.content[data-state="closed"] { opacity: 0; scale: calc(1 - 0.02 * var(--g-shift)); transition-duration: var(--g-fast); transition-timing-function: var(--g-ease-standard); }
+/* transform-origin é o ponto de onde a janela foi chamada, e vem do JS. */
+@starting-style { .content[data-state="open"] { opacity: 0; scale: calc(1 - 0.04 * var(--g-shift)); } }
+.body { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow-wrap: break-word; }
+.title { margin: 0; padding-right: var(--_x); font-size: var(--g-fs-xl); font-weight: 600; letter-spacing: -0.015em; line-height: var(--g-leading-title); }
+.description { margin: 0; font-size: 14px; color: var(--g-muted); }
+/* Preso no topo ao rolar. O centro fica sempre a 32 px do topo e do lado; as margens anulam a altura do botão, para o meio do título ficar a 32 px também. */
+.close {
+  position: sticky; top: calc(32px - var(--_x) / 2); z-index: 1; order: -1; align-self: flex-end;
+  margin: calc(32px - var(--_x) / 2) calc(8px - var(--_x) / 2) calc(-11px - var(--_x) / 2) 0;
+}
+.content[data-scrolled] .close { --_fundo: var(--g-raised); }
+@media (pointer: coarse) { .content { --_x: 44px; } }
+
+.furo { display: none; }
+/* Em alto contraste não há sombra: fica o véu comum. */
+@media not (forced-colors: active) {
+  [data-lit]:has(> .furo) { background: none; }
+  [data-lit] > .furo { position: absolute; display: block; box-shadow: 0 0 0 200vmax var(--g-scrim); cursor: default; }
+  [data-lit][data-state="closed"] > .furo { background: var(--g-scrim); transition: background-color var(--g-fast) var(--g-ease); }
+}

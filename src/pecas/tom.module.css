@@ -1,0 +1,7 @@
+/* A cor de cada situação: --_tom é a cheia, --_texto lê bem sobre o próprio fundo claro. */
+.tom { --_tom: var(--g-muted-strong); --_texto: color-mix(in oklab, var(--g-text) 30%, var(--_tom)); }
+.tom[data-tone="info"] { --_tom: var(--g-info); --_texto: color-mix(in oklab, var(--g-text) 50%, var(--_tom)); }
+.tom[data-tone="accent"] { --_tom: var(--g-accent); --_texto: var(--g-accent-strong); }
+.tom[data-tone="success"] { --_tom: var(--g-success); --_texto: var(--g-success-strong); }
+.tom[data-tone="warning"] { --_tom: var(--g-warning); --_texto: var(--g-warning-strong); }
+.tom[data-tone="danger"] { --_tom: var(--g-danger); --_texto: var(--g-danger-strong); }

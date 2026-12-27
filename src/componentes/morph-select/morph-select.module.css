@@ -1,0 +1,8 @@
+.raiz { display: grid; justify-items: start; min-width: 0; }
+.raiz[data-align="end"] { justify-items: end; }
+.rotulo { color: var(--g-muted-strong); }
+.gatilho { width: auto; max-width: 100%; font-weight: 500; }
+.painel.painel { width: var(--_painel); min-width: var(--radix-popover-trigger-width); }
+.fechado { gap: 8px; padding-inline: 11px; font-weight: 500; cursor: pointer; }
+.conteudo { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
+.conteudo > :last-child { min-width: 0; }

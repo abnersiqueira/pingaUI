@@ -1,0 +1,73 @@
+/* O trilho corre com a página e deixa o clique passar; a barra é a peça de vidro dentro dele. */
+.trilho {
+  --_folga: var(--g-selection-bar-gap, 16px); position: sticky; bottom: 0; z-index: var(--g-z-bar); box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; width: 100%; padding: 8px 8px 0;
+  color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); pointer-events: none;
+}
+.trilho[data-position="fixed"] { position: fixed; inset: auto 0 0; }
+/* Sobre uma lista que rola por dentro: não ocupa altura, e a lista abre o espaço por --g-list-end. */
+.trilho[data-sobre] { height: 0; padding-top: 0; }
+.trilho[data-vazia] { position: absolute; height: 0; padding: 0; }
+.barra {
+  --_raio: var(--g-selection-bar-radius, calc(18px * var(--g-round))); --_y: 24px; --espera: var(--g-fast);
+  flex: 0 1 auto; box-sizing: border-box; min-width: 0; max-width: 100%; min-height: var(--g-selection-bar-height, 48px); margin-bottom: var(--_folga); padding: 6px; border-radius: var(--_raio); outline: none; pointer-events: auto;
+  translate: 0 0; transition: translate var(--g-spring) var(--g-ease-spring);
+}
+.barra:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+/* Nasce da borda de baixo. A opacidade fica no vidro e no conteúdo, e não no pai deles, que apagaria o desfoque. */
+.barra[data-state="closed"] { translate: 0 calc(var(--_y) * .6 * var(--g-shift)); transition: translate var(--g-exit) var(--g-ease-standard); }
+.barra[data-state="closed"]::before, .barra[data-state="closed"] > .face { opacity: 0; transition: opacity var(--g-exit) var(--g-ease-standard); }
+@starting-style { .barra:not([data-state="closed"]) { translate: 0 calc(var(--_y) * var(--g-shift)); } .barra:not([data-state="closed"])::before { opacity: 0; } .face { opacity: .4; } }
+.linha { display: flex; align-items: center; gap: 2px; }
+.face[data-face] { gap: 6px; }
+/* Na troca, o conteúdo novo já nasce legível: a barra nunca fica vazia. */
+.face { min-width: 0; transition: opacity var(--g-fast) var(--g-ease); }
+.barra[data-moving] > .face { overflow: clip; overflow-clip-margin: 4px; white-space: nowrap; }
+.barra[data-moving] > .face > * { flex-shrink: 0; }
+
+.trilho .botao { --h: 36px; flex: none; gap: 6px; padding: 0 12px; font-size: var(--g-fs-sm); }
+.trilho .botao:not([class*="primary"], [class*="danger-solid"]) { color: var(--g-text); }
+.trilho .botao[data-tone="danger"] { color: var(--g-danger); }
+.trilho .botao:is([data-leve], [data-forte]) { color: var(--g-accent); }
+.trilho .botao[aria-disabled="true"]:not([aria-busy]) { opacity: .5; cursor: default; }
+.trilho .x { padding: 0; }
+.trilho .x:not(:hover) { color: var(--g-muted); }
+.botao svg { flex: none; width: 16px; height: 16px; }
+.botao[data-mais] > svg { width: 14px; height: 14px; color: var(--g-muted); }
+.conta { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 8px; border: 0; border-radius: var(--g-radius); background: none; color: inherit; font: inherit; font-weight: 600; text-align: start; }
+button.conta { cursor: pointer; }
+button.conta:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { button.conta:hover { background: var(--g-fill); } }
+.conta > svg { flex: none; color: var(--g-muted); transition: rotate var(--g-spring) var(--g-ease-spring); }
+.conta > svg[data-aberto] { rotate: calc(180deg * var(--g-shift)); }
+.casas { display: grid; grid-template-columns: minmax(0, max-content); min-width: 0; text-align: start; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.casas > * { grid-area: 1 / 1; overflow: hidden; text-overflow: ellipsis; }
+.casas > [aria-hidden] { visibility: hidden; }
+.risco { flex: none; align-self: center; width: 9px; height: 20px; }
+.risco::before { content: ""; display: block; width: 1px; height: 100%; margin: auto; background: var(--g-divider); }
+.marca { margin-inline: 8px 4px; }
+.giro { color: inherit; }
+.texto { flex: 1 1 auto; min-width: 0; padding: 6px 12px 6px 4px; font-weight: 600; overflow-wrap: break-word; text-wrap: pretty; }
+.face > .texto:first-child { padding-inline-start: 12px; }
+.motivo { display: block; color: var(--g-muted); font-size: var(--g-fs-xs); }
+
+.medidas { position: absolute; inset: auto auto 0 0; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.medidas > .linha { width: max-content; }
+/* As margens de dentro da barra. */
+.borda { width: 10px; }
+
+.painel { --_alto: 320px; margin-block: 6px; width: var(--g-selection-bar-panel, 280px); padding: 6px; font-size: var(--g-fs-sm); }
+.lista { margin: 0; padding: 0; list-style: none; }
+.lista li { --_x: 28px; display: flex; align-items: center; gap: 8px; min-height: 32px; padding-inline: 10px 2px; }
+.lista li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lista small { margin-inline-start: 6px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.faltam { margin: 0; padding: 6px 10px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+
+/* Nas linhas de quem usa: quem a ação alcança ganha contorno, e quem fica de fora recua. */
+:global([data-preview="in"]) { outline: 2px solid var(--g-accent); outline-offset: -2px; }
+:global([data-preview="out"]) { opacity: .45; }
+@media (max-width: 600px) {
+  .trilho { --_folga: calc(var(--g-selection-bar-gap, 12px) + env(safe-area-inset-bottom, 0px)); }
+  .face[data-face] { flex-wrap: wrap; justify-content: flex-end; }
+  .face[data-face] > .texto { flex-basis: 60%; }
+}
+@media (pointer: coarse) { .conta { min-height: 44px; } .lista li { --_x: 44px; min-height: 44px; padding-inline-end: 0; } }

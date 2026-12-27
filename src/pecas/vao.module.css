@@ -1,0 +1,12 @@
+.vao {
+  display: grid; grid-template: 0fr / minmax(0, 1fr); opacity: 0;
+  transition: grid-template-rows var(--g-spring-slow) var(--g-ease-spring), opacity var(--g-exit) var(--g-ease-standard);
+}
+.vao[data-open] { grid-template-rows: 1fr; opacity: 1; transition-duration: var(--g-spring-slow), var(--g-enter); }
+.vao > div { min-height: 0; }
+/* Recorta só durante o movimento, para não cortar o anel de foco. */
+.vao[data-moving] > div { overflow: hidden; }
+/* Sem data-moving, a página que já abre com a mensagem também animaria. */
+@starting-style { .vao[data-open][data-moving] { grid-template-rows: 0fr; opacity: 0; } }
+/* A altura fecha depois que o texto apagou. */
+@media (prefers-reduced-motion: reduce) { .vao:not([data-open]) { transition-delay: var(--g-exit), 0s; } }

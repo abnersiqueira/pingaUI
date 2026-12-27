@@ -1,0 +1,38 @@
+.raiz { position: relative; box-sizing: border-box; width: 100%; overflow: hidden; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.rola { overflow: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.grade { position: relative; }
+.linha { position: relative; display: grid; grid-template-columns: var(--_colunas); align-items: stretch; box-sizing: border-box; min-height: 44px; transition: background-color var(--g-fast) var(--g-ease-standard); }
+.linha[data-nova] { animation: nova var(--g-enter) var(--g-ease) backwards; }
+@keyframes nova { from { opacity: 0; } }
+.linha:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; border-radius: var(--g-radius-sm); }
+.linha[data-marcada] { background: var(--g-selected); }
+.topo { position: sticky; z-index: 1; top: 0; min-height: 40px; border-bottom: 1px solid var(--g-divider); background: var(--g-surface); color: var(--g-muted-strong); font-size: var(--g-fs-xs); font-weight: 500; }
+.celula { position: relative; display: flex; align-items: center; gap: 4px; box-sizing: border-box; min-width: 0; padding: 8px 12px; }
+.celula[data-fim] { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+.celula:first-child, .caixa + .celula { padding-inline-start: 8px; }
+/* Uma linha por nível liga as filhas à mãe. */
+.celula[data-arvore] { padding-inline-start: calc(8px + var(--_nivel) * 20px); }
+.celula[data-arvore]::before { content: ""; position: absolute; inset: 0 auto 0 20px; width: calc(var(--_nivel) * 20px); background: repeating-linear-gradient(to right, var(--g-divider) 0 1px, transparent 1px 20px); }
+.caixa { display: grid; place-items: center; padding-inline-start: 1px; }
+.nome { min-width: 0; overflow-wrap: anywhere; }
+.nome[data-solto] { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 28px; }
+.celula:not([data-arvore]) > .nome[data-solto] { margin-inline-start: 4px; }
+.seta { position: relative; display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted-strong); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.seta::before { content: ""; position: absolute; inset: -10px -6px; }
+.seta:focus-visible { outline: 2px solid var(--g-focus); }
+.linha[aria-expanded] .seta > svg { transition: rotate var(--g-spring) var(--g-ease-spring); }
+.linha[aria-expanded="true"] .seta > svg { rotate: 90deg; }
+.ordenar { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 28px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ordenar::before { content: ""; position: absolute; inset: -4px -6px; }
+[data-fim] > .ordenar { flex-direction: row-reverse; }
+.ordenar > svg { flex: none; opacity: 0; transition: opacity var(--g-fast) var(--g-ease-standard), rotate var(--g-spring) var(--g-ease-spring); }
+.ordenar[data-ordem] { color: var(--g-text); }
+.ordenar[data-ordem] > svg { opacity: 1; }
+.ordenar[data-ordem="descending"] > svg { rotate: 180deg; }
+.ordenar:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.aviso { grid-column: auto / -1; color: var(--g-muted); }
+.aviso [data-falhou] { color: var(--g-danger); }
+.vazio { display: grid; place-items: center; min-height: 96px; padding: 16px; color: var(--g-muted); text-align: center; }
+@media (hover: hover) and (pointer: fine) { .linha[data-linha]:not([data-marcada], :has(> .aviso)):hover { background: var(--g-fill); } .seta:hover, .ordenar:hover { color: var(--g-text); } .ordenar:not([data-ordem]):hover > svg { opacity: 0.6; } }
+@media (pointer: coarse) { .linha { min-height: 48px; } }
+@media (forced-colors: active) { .linha[data-marcada] { outline: 2px solid Highlight; outline-offset: -2px; } }

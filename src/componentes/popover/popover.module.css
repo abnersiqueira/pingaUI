@@ -1,0 +1,6 @@
+.gatilho:active { scale: 1; }
+.painel {
+  z-index: var(--g-z-menu); box-sizing: border-box; min-width: 12rem; max-width: min(22rem, calc(100vw - 20px)); padding: var(--g-space-4); border-radius: var(--g-radius-panel); outline: none;
+  font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; transform-origin: var(--radix-popover-content-transform-origin);
+}
+@media (pointer: coarse), (max-width: 640px) { .gatilho, .painel button { min-width: 44px; min-height: 44px; } }

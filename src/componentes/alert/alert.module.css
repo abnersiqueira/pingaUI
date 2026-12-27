@@ -1,0 +1,10 @@
+.aviso {
+  box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--g-space-3); padding: var(--g-space-4); border: 1px solid var(--g-panel-line); border-radius: var(--g-radius);
+  background: var(--g-surface); color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font);
+}
+.icone { flex: none; color: var(--_tom); }
+.textos { flex: 1; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.textos strong { font-weight: 500; }
+.corpo { color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+.fechar { --_x: 28px; margin: -5px -6px -5px 0; }
+@media (pointer: coarse) { .fechar { --_x: 44px; margin: -13px -12px -13px 0; } }

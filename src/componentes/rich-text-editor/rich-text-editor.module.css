@@ -1,0 +1,43 @@
+.raiz { min-width: 0; color: var(--g-text); font: var(--g-fs-sm)/1.6 var(--g-font); }
+.folha { position: relative; min-height: 120px; outline: none; white-space: break-spaces; overflow-wrap: anywhere; caret-color: var(--g-accent); }
+.folha > :first-child { margin-top: 0; }
+.folha > :last-child { margin-bottom: 0; }
+.folha ::selection { background: color-mix(in oklab, var(--g-accent) 26%, transparent); }
+.folha[data-vazio] > p:only-child::before { content: attr(data-vazio); }
+.folha p[data-dica]::before { content: attr(data-dica); }
+.folha p::before { float: left; height: 0; color: var(--g-muted); pointer-events: none; }
+.folha p { margin: 0 0 4px; }
+.folha :is(h1, h2, h3) { margin: 18px 0 4px; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+.folha h1 { font-size: 1.4em; }
+.folha h2 { font-size: 1.12em; }
+.folha h3 { font-size: 1em; font-weight: 600; }
+.folha :is(ul, ol) { margin: 4px 0; padding-inline-start: 22px; }
+.folha li { padding-inline-start: 2px; }
+.folha li::marker { color: var(--g-muted); font-variant-numeric: tabular-nums; }
+.folha blockquote { margin: 8px 0; padding: 8px 14px; border-radius: var(--g-radius); background: var(--g-surface-2); color: var(--g-muted-strong); }
+.folha pre { margin: 8px 0; padding: 10px 14px; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface); font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: break-spaces; }
+.folha code { padding: 1px 5px; border-radius: calc(5px * var(--g-round)); background: var(--g-fill); font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+.folha hr { height: 1px; margin: 14px 0; border: 0; background: var(--g-divider); }
+.folha strong { font-weight: 600; }
+.folha a { color: var(--g-accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 3px; }
+
+.barra { --_alto: 60px; overflow: hidden; border-radius: calc(var(--g-radius) + 2px * var(--g-round)); }
+.dentro { display: flex; align-items: center; gap: 2px; padding: 4px; }
+.botao { display: grid; flex: none; place-items: center; box-sizing: border-box; width: 32px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted-strong); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.botao[aria-pressed="true"] { background: var(--g-fill); color: var(--g-accent); }
+.botao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.divisa { flex: none; width: 1px; height: 16px; margin-inline: 4px; background: var(--g-divider); }
+.link { display: flex; align-items: center; gap: 2px; margin: 0; }
+.link > input { box-sizing: border-box; width: min(240px, calc(100vw - 130px)); height: 30px; margin: 0; padding: 0 10px; border: 0; border-radius: var(--g-radius-sm); outline: none; background: none; color: inherit; font: var(--g-fs-field) var(--g-font); }
+.link > input:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.link > input::placeholder { color: var(--g-muted); }
+.menu { --_alto: 340px; --_largura: 230px; }
+.opcao { justify-content: flex-start; gap: 10px; min-height: 34px; padding-inline: 10px; font-weight: 500; }
+.opcao > svg { flex: none; }
+.nome { flex: 1; min-width: 0; }
+.sinal { flex: none; color: var(--g-muted); font: var(--g-fs-xs) ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* Com menos de 16 px, o Safari do iPhone aproxima a página ao focar. */
+@media (pointer: coarse), (max-width: 640px) { .raiz { font-size: 16px; } }
+@media (hover: hover) and (pointer: fine) { .botao:not([aria-pressed="true"]):hover { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .barra { overflow-x: auto; } .botao { width: 44px; height: 44px; } .link > input { height: 44px; width: min(220px, calc(100vw - 180px)); } }
+@media (forced-colors: active) { .folha { outline: 1px solid ButtonBorder; } .botao[aria-pressed="true"] { background: Highlight; color: HighlightText; } }

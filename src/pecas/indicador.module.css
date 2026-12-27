@@ -1,0 +1,11 @@
+/* Fora de uso, o giro pausa onde está: tirar a animação o faria voltar ao início num salto. */
+.spinner {
+  box-sizing: border-box; width: var(--_giro, 16px); height: var(--_giro, 16px); flex: none; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: girar 0.7s linear infinite paused;
+}
+.spinner[data-spinning] { animation-play-state: running; }
+@keyframes girar { to { rotate: 360deg; } }
+/* No alto contraste do sistema, a borda transparente ganha cor, e o giro some. */
+@media (forced-colors: active) { .spinner { border-right-color: ButtonFace; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }

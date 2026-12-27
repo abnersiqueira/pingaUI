@@ -1,0 +1,17 @@
+.cartao {
+  box-sizing: border-box; width: var(--largura, 100%); max-width: 100%; border: 1px solid var(--g-panel-line); border-radius: calc(var(--g-radius-panel) + 4px * var(--g-round));
+  background: var(--g-surface); color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); transition: width var(--g-spring-slow) var(--g-ease-spring);
+}
+.topo {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--g-space-4); box-sizing: border-box; width: 100%; margin: 0; padding: var(--g-space-4) 18px;
+  border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.topo:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -3px; }
+.nomes { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.nomes strong { font-weight: 600; }
+.nomes span { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.topo svg { flex: none; color: var(--g-muted); transition: rotate var(--g-spring) var(--g-ease-spring); }
+.cartao[data-open] .topo svg { rotate: -180deg; }
+@media (hover: hover) and (pointer: fine) { .topo:hover svg { color: var(--g-text); } }
+.corpo { padding: 0 18px 18px; color: var(--g-muted-strong); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .cartao, .topo svg { transition-duration: 0s; } }

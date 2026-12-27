@@ -1,0 +1,38 @@
+.raiz { box-sizing: border-box; width: 100%; container-type: inline-size; overflow: hidden; border-top: 1px solid var(--g-divider); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); overflow-wrap: anywhere; }
+.raiz :is(ul, p, h2) { margin: 0; padding: 0; list-style: none; }
+.raiz h2 { font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.dentro { box-sizing: border-box; max-width: 1120px; margin-inline: auto; padding: 40px 20px 20px; }
+.topo { display: grid; gap: 32px; }
+.casa { display: grid; justify-items: start; align-content: start; gap: 6px; }
+.casa > p { color: var(--g-muted-strong); }
+.link { position: relative; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 32px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted-strong); font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: color var(--g-fast) var(--g-ease-standard); -webkit-tap-highlight-color: transparent; }
+.link > svg { flex: none; color: var(--g-muted); transition: translate var(--g-spring) var(--g-ease-spring); }
+.link:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 3px; }
+.marca { gap: 8px; color: var(--g-text); font-weight: 600; }
+.inscricao { display: grid; gap: 8px; width: 100%; max-width: 400px; margin-top: 18px; }
+.inscricao > p { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.inscricao > p[data-tom="erro"] { color: var(--g-danger); }
+.inscricao > p[data-tom="feito"] { color: var(--g-success-strong); }
+.campo { display: flex; gap: 4px; box-sizing: border-box; min-height: var(--g-control-h); padding: 3px; border: 1px solid var(--g-control-border); border-radius: calc(var(--g-radius) + 2px * var(--g-round)); background: var(--g-surface); }
+.campo:focus-within:has(input:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+.campo[data-erro] { border-color: var(--g-danger); }
+.campo > input { flex: 1; min-width: 0; margin: 0; padding: 0 12px; border: 0; outline: none; background: none; color: inherit; font: var(--g-fs-field) var(--g-font); }
+.campo > input::placeholder { color: var(--g-muted); opacity: 1; }
+.campo > button { flex: none; min-width: 104px; height: auto; border-radius: var(--g-radius); }
+.colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 28px 24px; }
+.colunas ul { display: grid; justify-items: start; margin-top: 6px; }
+.pe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--g-divider); color: var(--g-muted-strong); }
+.pe > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-inline-start: auto; }
+.pe ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.raiz[data-variant="minimal"] .dentro { padding-top: 20px; }
+.raiz[data-variant="minimal"] .topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+.raiz[data-variant="minimal"] .colunas ul { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
+.raiz[data-variant="minimal"] .colunas { display: block; }
+.raiz[data-variant="minimal"] .pe { margin-top: 14px; }
+.grande { margin: 24px 0 -0.24em; color: var(--g-fill-strong, color-mix(in oklab, var(--g-text) 14%, transparent)); font: 700 min(24cqw, 240px)/1 var(--g-font); letter-spacing: -0.045em; text-align: center; white-space: nowrap; user-select: none; }
+.mostra { display: grid; justify-items: center; gap: 20px; box-sizing: border-box; width: 100%; font: var(--g-fs-sm) var(--g-font); color: var(--g-muted); }
+.mostra > p { min-height: 1.5em; margin: 0; }
+@container (min-width: 860px) { .topo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; } }
+@container (max-width: 859px) { .pe > div { width: 100%; margin: 0; } }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--g-text); } .link:hover > svg { translate: 1.5px -1.5px; } }
+@media (pointer: coarse) { .link { min-height: 44px; } .campo { min-height: 50px; } }

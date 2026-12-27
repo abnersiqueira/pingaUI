@@ -1,0 +1,31 @@
+/* O anel fica no trilho, e não no alvo, que é mais alto. */
+.chave {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; min-width: 42px; min-height: 38px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-pill);
+  background: none; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.chave:focus-visible { outline: none; }
+.chave::after { content: ""; position: absolute; top: calc(50% - 12px); inset-inline-start: 0; width: 42px; height: 24px; border-radius: inherit; pointer-events: none; }
+.chave:focus-visible::after { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.trilho {
+  position: relative; flex: none; box-sizing: border-box; width: 42px; height: 24px; padding: 2px; border: 1px solid var(--g-control-border); border-radius: var(--g-radius-pill); background: color-mix(in oklab, var(--g-text) 16%, var(--g-surface));
+  transition: background-color var(--g-enter) var(--g-ease), border-color var(--g-enter) var(--g-ease);
+}
+.botao {
+  display: block; box-sizing: border-box; width: 18px; height: 18px; border-radius: var(--g-radius-pill); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25);
+  transition: translate var(--g-spring) var(--g-ease-spring), width var(--g-spring) var(--g-ease-spring);
+}
+[data-state="checked"] > .trilho { border-color: var(--g-action); background: var(--g-action); }
+[data-state="checked"] > .trilho > .botao { translate: 18px; }
+[dir="rtl"] [data-state="checked"] > .trilho > .botao { translate: -18px; }
+/* Apertado, o botão se estica para o lado aonde vai. */
+.chave:active:not(:disabled) .botao { width: 21px; }
+.chave[data-state="checked"]:active:not(:disabled) .botao { translate: 15px; }
+[dir="rtl"] .chave[data-state="checked"]:active:not(:disabled) .botao { translate: -15px; }
+.chave:disabled { opacity: .5; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  .chave[data-state="unchecked"]:hover:not(:disabled) > .trilho { background: color-mix(in oklab, var(--g-text) 22%, var(--g-surface)); }
+  .chave[data-state="checked"]:hover:not(:disabled) > .trilho { background: var(--g-action-hover); }
+}
+@media (pointer: coarse) { .chave { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .botao { transition: none; } }
+@media (forced-colors: active) { .botao { background: ButtonText; } [data-state="checked"] > .trilho { background: Highlight; forced-color-adjust: none; } }

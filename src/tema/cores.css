@@ -1,0 +1,38 @@
+/* Cores que não são da interface: séries de gráfico, categorias e código. São públicas, e mudam em qualquer elemento. */
+:root, [data-g-scope] {
+  /* De onde saem as séries: a cor da ação ou, se ela não tem cor, um azul. */
+  --_g-serie: var(--_g-marca-serie, var(--g-action));
+  --pinga-series-1: var(--_g-serie);
+  /* Aliases curtos do tema, para o CSS de quem usa. */
+  --pinga-background: var(--g-bg);
+  --pinga-surface-muted: var(--g-surface-2);
+  --pinga-border-strong: var(--g-control-border);
+  --pinga-accent: var(--g-action);
+  --pinga-accent-soft: var(--g-selected);
+  --pinga-code-keyword: var(--g-accent);
+}
+:root, [data-g-scope][data-theme="dark"] {
+  --pinga-series-2: #dd55b0; --pinga-series-3: #d37518; --pinga-series-4: #00cda4;
+  --pinga-tone-teal: #45d0bd; --pinga-tone-sky: #75c3f2; --pinga-tone-violet: #ada2f7; --pinga-tone-orchid: #da94e6; --pinga-tone-rose: #f47d98; --pinga-tone-amber: #efbf6b;
+  --pinga-code-string: #74cf8f; --pinga-code-number: #eeb35a; --pinga-code-type: #67c6f3; --pinga-code-function: #fb9f94; --pinga-code-property: #dcb862;
+}
+:root[data-theme="light"], [data-g-scope][data-theme="light"] {
+  --pinga-series-2: #750288; --pinga-series-3: #d34d00; --pinga-series-4: #008d63;
+  --pinga-tone-teal: #03756a; --pinga-tone-sky: #166c9c; --pinga-tone-violet: #6650bb; --pinga-tone-orchid: #913fa0; --pinga-tone-rose: #b92f57; --pinga-tone-amber: #97600a;
+  --pinga-code-string: #0a6b33; --pinga-code-number: #994a05; --pinga-code-type: #0a6090; --pinga-code-function: #8a302c; --pinga-code-property: #6e4d05;
+}
+:is(:root, [data-g-scope])[data-accent="neutral"] { --_g-serie: #3d8fe0; }
+/* As outras três giram a primeira na roda de cores. Os ângulos e as claridades saíram de uma busca: em qualquer destaque, as quatro
+   passam de 3:1 sobre a superfície e se separam entre si, também para quem não distingue vermelho de verde. */
+@supports (color: oklch(from red l c h)) {
+  :root, [data-g-scope][data-theme="dark"] {
+    --pinga-series-2: oklch(from var(--_g-serie) 0.657 0.196 calc(h + 83));
+    --pinga-series-3: oklch(from var(--_g-serie) 0.655 0.15 calc(h + 158));
+    --pinga-series-4: oklch(from var(--_g-serie) 0.734 0.186 calc(h + 276));
+  }
+  :root[data-theme="light"], [data-g-scope][data-theme="light"] {
+    --pinga-series-2: oklch(from var(--_g-serie) 0.409 0.194 calc(h + 60));
+    --pinga-series-3: oklch(from var(--_g-serie) 0.592 0.2 calc(h + 153));
+    --pinga-series-4: oklch(from var(--_g-serie) 0.546 0.167 calc(h + 271));
+  }
+}

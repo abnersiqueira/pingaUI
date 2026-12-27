@@ -1,0 +1,23 @@
+/* A leitura troca de tamanho a cada etapa: o espaço reservado não deixa o funil sair de baixo do ponteiro. */
+.detalhe { display: -webkit-box; height: calc(2em * var(--g-leading)); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.funil { display: grid; grid: auto minmax(120px, 1fr) / repeat(var(--_n), minmax(0, 1fr)); row-gap: var(--g-funnel-chart-gap, 12px); }
+.funil svg { grid-column: 1 / -1; width: 100%; height: 100%; min-height: 0; }
+.funil[data-orientation="vertical"] { grid: auto-flow 1fr / minmax(0, var(--g-funnel-chart-names, 1.1fr)) minmax(0, 1fr); gap: 0 12px; }
+.funil[data-orientation="vertical"] svg { grid-area: 1 / 2 / span var(--_n); }
+.funil[data-select] { cursor: pointer; }
+.etapa { display: grid; align-content: end; padding-inline-end: 8px; color: var(--g-muted); font-size: var(--g-funnel-chart-text, var(--g-fs-xs)); line-height: 1.4; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.etapa > * { min-height: 1.4em; }
+[data-orientation="vertical"] > .etapa { display: flex; flex-wrap: wrap; grid-column: 1; align-content: start; align-items: baseline; gap: 0 8px; padding-bottom: 8px; }
+[data-orientation="vertical"] > .etapa > .nome { flex: 0 0 100%; }
+[data-orientation="vertical"] > .etapa > :empty { display: none; }
+.nome { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.etapa strong { color: var(--g-text); font-size: var(--g-funnel-chart-value, var(--g-fs-sm)); font-weight: 600; }
+.etapa em { color: var(--g-warning); font-style: normal; }
+.etapa[data-selected] .nome { color: var(--g-text); text-decoration: underline 2px var(--g-accent); text-underline-offset: 3px; }
+.funil g { transition: opacity var(--g-fast) var(--g-ease-standard); }
+.funil g[data-off] { opacity: var(--g-funnel-chart-dim, 0.38); }
+.antes { fill: none; stroke: var(--g-text); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.legenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); font-variant-numeric: tabular-nums; }
+.escolher { min-height: 24px; color: var(--g-accent); text-align: start; cursor: pointer; }
+@media (pointer: coarse) { .escolher { min-height: 44px; } }
+@container (max-width: 440px) { .detalhe { height: calc(3em * var(--g-leading)); -webkit-line-clamp: 3; } }

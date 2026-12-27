@@ -1,0 +1,13 @@
+.raiz { display: flex; justify-content: center; color: var(--g-text); font: 400 var(--g-fs-xs)/var(--g-leading) var(--g-font); font-variant-numeric: tabular-nums; }
+.raiz[data-espera] { visibility: hidden; }
+.partes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; }
+.parte { position: relative; display: grid; justify-items: center; min-width: 48px; }
+.numero, .fim { display: block; font: 500 40px/1 var(--g-font); letter-spacing: -0.02em; }
+.nome { margin-top: 2px; color: var(--g-muted-strong); }
+[data-variant="large"] .parte + .parte::before { content: ":"; position: absolute; inset-inline-start: -11px; translate: -50% 0; color: var(--g-muted); font: 400 32px/1 var(--g-font); }
+.raiz[data-variant="compact"] { display: inline-flex; font-size: var(--g-fs-sm); }
+[data-variant="compact"] .partes { gap: 6px; }
+[data-variant="compact"] .parte { display: flex; min-width: 0; }
+[data-variant="compact"] :is(.numero, .fim) { font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font); letter-spacing: 0; }
+[data-variant="compact"] .nome { margin: 0; }
+@media (max-width: 24rem) { [data-variant="large"] .parte { min-width: 40px; } [data-variant="large"] :is(.numero, .fim) { font-size: 32px; } .partes { column-gap: 16px; } [data-variant="large"] .parte + .parte::before { inset-inline-start: -8px; } }

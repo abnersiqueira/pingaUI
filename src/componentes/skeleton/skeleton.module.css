@@ -1,0 +1,14 @@
+.raiz { min-width: 0; }
+.raiz:focus { outline: none; }
+.raiz:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; border-radius: var(--g-radius-sm); }
+/* O espaço existe desde já; o desenho espera 150 ms, para uma resposta rápida não piscar. */
+.forma { display: flex; gap: var(--g-space-4); animation: surgir var(--g-enter) var(--g-ease) 150ms backwards; }
+.avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; }
+.linhas { flex: 1; min-width: 0; display: grid; align-content: start; gap: var(--g-space-3); padding-top: 4px; }
+.line { box-sizing: border-box; height: 12px; border-radius: var(--g-radius-pill); }
+.line:first-child { height: 16px; }
+.avatar, .line { display: block; background: color-mix(in oklab, var(--g-text) 16%, var(--g-surface-2)); animation: respirar 1.8s ease-in-out calc(var(--i, 0) * 120ms) infinite alternate; }
+@keyframes surgir { from { opacity: 0; } }
+@keyframes respirar { to { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .avatar, .line { animation: none; } }
+@media (forced-colors: active) { .avatar, .line { border: 1px solid CanvasText; } }

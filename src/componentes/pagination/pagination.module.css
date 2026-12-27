@@ -1,0 +1,11 @@
+.raiz { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.botao {
+  display: grid; place-items: center; min-width: 32px; height: 32px; margin: 0; padding: 0 6px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-muted-strong);
+  font: 400 var(--g-fs-xs)/1 var(--g-font); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.botao[aria-current] { background: var(--g-selected); color: var(--g-accent); }
+.botao[aria-disabled] { opacity: 0.45; cursor: not-allowed; }
+.botao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .botao:hover:not([aria-current], [aria-disabled]) { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .raiz { gap: 0; } .botao { min-width: 44px; height: 44px; } }
+@media (forced-colors: active) { .botao[aria-current] { outline: 1px solid; } }

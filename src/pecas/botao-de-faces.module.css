@@ -1,0 +1,4 @@
+.action[data-state="error"] { border-color: var(--g-danger); }
+/* Durante a troca de largura o texto não quebra, e a linha em que o botão está não soma espaço a ele. */
+.action[data-moving] { flex: none; white-space: nowrap; }
+.action[data-moving] [data-text] { flex: none; }

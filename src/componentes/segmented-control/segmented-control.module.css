@@ -1,0 +1,37 @@
+.raiz {
+  display: inline-block; box-sizing: border-box; max-width: 100%; border: 1px solid var(--g-border); border-radius: var(--g-radius); background: var(--g-surface-2); vertical-align: top;
+  font: 500 var(--g-fs-sm)/var(--g-leading) var(--g-font);
+}
+.raiz[data-full-width] { display: block; width: 100%; }
+.fila { display: flex; box-sizing: border-box; padding: 3px; border-radius: inherit; isolation: isolate; }
+.opcao {
+  position: relative; display: flex; flex: 1 0 auto; align-items: center; justify-content: center; box-sizing: border-box; min-height: 30px; margin: 0; padding: 0 12px; border: 0; border-radius: max(0px, calc(var(--g-radius) - 4px));
+  background: none; color: var(--g-muted); font: inherit; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; transition: color var(--g-fast) var(--g-ease-standard);
+}
+.raiz[data-full-width] .opcao { flex-basis: 0; min-width: max-content; }
+.opcao[aria-pressed="true"] { color: var(--g-chosen-ink); }
+.opcao:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.marca { background: var(--g-chosen); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.rosto { display: inline-flex; align-items: center; gap: 8px; }
+@media (hover: hover) and (pointer: fine) { .opcao[aria-pressed="false"]:hover { color: var(--g-text); } }
+@media (pointer: coarse) { .opcao { min-height: 44px; } }
+@media (forced-colors: active) { .opcao[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+
+/* Etiqueta (lente.tsx): só no toque. O nome da opção sob o dedo, maior e fora do alcance dele. Continua o fundo do controle, sem borda entre os dois. */
+@media (prefers-reduced-motion: no-preference) { .fila:not([data-sobra]) { touch-action: pan-y pinch-zoom; } }
+.raiz[data-tag] { position: relative; z-index: 1; }
+.lens {
+  position: absolute; bottom: 100%; left: 0; display: grid; place-items: center; box-sizing: border-box; height: 44px; min-width: 72px; max-width: calc(100% - 24px); padding-inline: 16px; overflow: hidden;
+  border: 1px solid var(--g-border); border-bottom: 0; border-radius: var(--g-radius) var(--g-radius) 0 0; background: var(--g-surface-2);
+  color: var(--g-accent); font: 600 20px/1 var(--g-font); white-space: nowrap; pointer-events: none;
+  transition: opacity var(--g-instant) var(--g-ease-standard);
+}
+.lens[data-side="bottom"] { top: 100%; bottom: auto; border-block: 0; border-bottom: 1px solid var(--g-border); border-radius: 0 0 var(--g-radius) var(--g-radius); }
+.lens > * { grid-area: 1 / 1; }
+.lens > [hidden] { display: block; visibility: hidden; }
+@starting-style { .lens { opacity: 0; } }
+.lens[data-state="closed"] { opacity: 0; transition-duration: var(--g-exit); }
+/* Enquanto o dedo decide, só a opção embaixo dele parece escolhida. */
+.raiz[data-tag="open"] .opcao:not([data-under]) { color: var(--g-muted); }
+.raiz[data-tag="open"] .opcao[data-under] { background: var(--g-chosen); color: var(--g-chosen-ink); }
+.raiz[data-tag="open"] .marca { visibility: hidden; }

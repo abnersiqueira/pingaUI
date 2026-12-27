@@ -1,0 +1,26 @@
+.questionario { min-width: 0; color: var(--g-text); font: var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.fim { outline: none; overflow-wrap: anywhere; }
+/* Recorta só enquanto a altura muda, para não cortar o anel de foco. */
+.corpo[data-moving] { overflow: hidden; }
+
+.pergunta { transition: opacity var(--g-enter) var(--g-ease-standard), translate var(--g-spring-slow) var(--g-ease-spring); }
+@starting-style {
+  .pergunta { opacity: 0; translate: calc(12px * var(--g-shift)) 0; }
+  .pergunta[data-back] { translate: calc(-12px * var(--g-shift)) 0; }
+}
+.progresso { margin: 0 0 4px; color: var(--g-muted); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; }
+.titulo { margin: 0; font-size: var(--g-fs-lg); font-weight: 600; line-height: var(--g-leading); overflow-wrap: anywhere; }
+/* Recebe o foco só para o leitor de tela começar dali. */
+.titulo:focus { outline: none; }
+.descricao { margin-block-start: 4px; color: var(--g-muted); font-size: var(--g-fs-sm); overflow-wrap: anywhere; }
+.unica, .varias, .livre { margin-block-start: 14px; }
+.varias { display: grid; gap: 4px; min-width: 0; padding: 0; border: 0; margin-inline: 0; }
+
+/* O título já está à vista, acima. */
+.unica.unica legend, .livre.livre > div > label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.erro { color: var(--g-danger); font-size: var(--g-fs-sm); overflow-wrap: anywhere; }
+.erro:not(:empty) { margin-block-start: 10px; }
+.acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-block-start: 16px; }
+.acoes > [type="button"] { margin-inline-end: auto; }
+@media (prefers-reduced-motion: reduce) { .pergunta { transition-property: opacity; } }

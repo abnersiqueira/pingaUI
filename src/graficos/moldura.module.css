@@ -1,0 +1,32 @@
+/* Quem mede a si mesmo tem largura própria zero: sem o 100%, sumiria dentro de um flex. */
+.moldura { container-type: inline-size; width: 100%; padding: 20px 20px 16px; }
+.moldura[data-appearance="none"] { padding: 0; }
+.cabecalho { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
+.textos { flex: 1 1 200px; min-width: 0; }
+.titulo { margin: 0; color: color-mix(in oklab, var(--g-text) 45%, var(--g-muted)); font-size: var(--g-fs-sm); font-weight: 500; line-height: var(--g-leading); overflow-wrap: break-word; }
+.valor { display: block; margin-top: 2px; font-size: var(--g-chart-value-size, 27px); font-weight: 600; letter-spacing: -0.03em; }
+.detalhe { min-height: calc(1em * var(--g-leading)); margin: 2px 0 0; color: var(--g-muted); font-size: var(--g-fs-sm); line-height: var(--g-leading); }
+.acoes { flex: none; display: flex; align-items: center; gap: 6px; margin: -6px -8px 0 auto; }
+.troca { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--g-radius-pill); background: none; color: var(--g-muted); cursor: pointer; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard); }
+.troca:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .troca:hover:not(:disabled) { background: var(--g-surface-2); color: var(--g-text); } }
+.area { position: relative; min-width: 0; margin-top: 12px; border-radius: var(--g-radius-sm); touch-action: pan-y; }
+.area > svg { display: block; overflow: visible; }
+.area text { fill: var(--g-muted); font: var(--g-fs-xs) var(--g-font); font-variant-numeric: tabular-nums; }
+.area text[data-forte] { fill: var(--g-text); font-weight: 550; }
+.troca:focus-visible, .repetir:focus-visible, .rolagem:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+.area:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 6px; }
+.vazio { display: grid; place-content: center; justify-items: center; gap: 12px; margin-top: 12px; color: var(--g-muted); font-size: var(--g-fs-sm); text-align: center; }
+.vazio p { margin: 0; }
+.espera { width: 120px; height: 4px; border-radius: calc(4px * var(--g-round)); background: linear-gradient(var(--g-accent) 0 0) 0 / 36% 100% no-repeat, var(--g-surface-2); }
+.repetir { min-height: 36px; padding: 0 16px; border: 1px solid var(--g-control-border); border-radius: var(--g-radius); background: none; color: var(--g-text); font: 600 var(--g-fs-sm) var(--g-font); cursor: pointer; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; padding: 0; list-style: none; color: color-mix(in oklab, var(--g-text) 45%, var(--g-muted)); font-size: var(--g-fs-sm); }
+.legenda li { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.legenda i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.rolagem { margin-top: 12px; overflow: auto; scrollbar-width: thin; }
+.tabela { width: 100%; border-collapse: collapse; font-size: var(--g-fs-sm); }
+.tabela :is(th, td) { padding: 8px 4px; border-bottom: 1px solid var(--g-border); font-weight: 400; text-align: start; }
+.tabela thead th { color: var(--g-muted); }
+.tabela :is(th, td):not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .troca { width: 44px; height: 44px; } .repetir { min-height: 44px; } }
+@media (forced-colors: active) { .area text { fill: CanvasText; } .legenda i { forced-color-adjust: none; } }

@@ -1,0 +1,23 @@
+/* Faces: textos ou ícones no mesmo lugar. O que sai apaga rápido; o que entra aparece um pouco mais devagar. */
+.faces { flex: 1 1 auto; min-width: 0; display: grid; align-items: center; justify-content: inherit; overflow-x: clip; }
+.face {
+  grid-area: 1 / 1; display: flex; align-items: center; justify-content: inherit; gap: 6px;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--g-instant) var(--g-ease-standard), visibility 0s linear var(--g-instant);
+}
+.face[data-current] { opacity: 1; visibility: visible; transition: opacity var(--g-enter) var(--g-ease); }
+/* Só a face atual ocupa lugar. As outras não contam na largura, e o que passa dela é cortado na área do texto, sem alargar a página. */
+.faces:not([data-reserve]) > .face:not([data-current]) { contain: inline-size; white-space: nowrap; }
+.faces:not([data-reserve]) > .face:not([data-current]) > * { flex: none; }
+/* Só onde o texto pode quebrar. Em tela larga, encolher cortaria o texto dentro do botão. */
+@media (max-width: 30rem) { .face { min-width: 0; } }
+
+.face > svg { flex: none; scale: calc(1 - 0.15 * var(--g-shift)); transition: scale 0s linear var(--g-instant); }
+.face[data-current] > svg { scale: 1; transition: scale var(--g-spring) var(--g-ease-spring); }
+/* A seta sai para a frente e volta na mola. */
+.face > svg.forward { translate: calc(4px * var(--g-shift)); transition: scale 0s linear var(--g-instant), translate var(--g-instant) var(--g-ease-standard); }
+.face[data-current] > svg.forward { translate: 0; transition: scale var(--g-spring) var(--g-ease-spring), translate var(--g-spring) var(--g-ease-spring); }
+/* O visto se desenha da esquerda para a direita, em vez de crescer. */
+.face > svg.draw { scale: 1; clip-path: inset(0 100% 0 0); transition: clip-path 0s linear var(--g-instant); }
+.face[data-current] > svg.draw { clip-path: inset(0); transition: clip-path var(--g-enter) var(--g-ease); }
+@media (prefers-reduced-motion: reduce) { .face > svg.draw { clip-path: inset(0); } }

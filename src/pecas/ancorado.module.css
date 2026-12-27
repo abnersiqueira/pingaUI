@@ -1,0 +1,27 @@
+/* O que um campo abre: a lista e o painel. O material vem do vidro; a entrada, de .flutua ou de .cresce. */
+.painel {
+  box-sizing: border-box; z-index: var(--g-z-menu); max-width: calc(100vw - 16px); max-height: min(var(--_alto, 300px), var(--radix-popover-content-available-height, 300px));
+  border-radius: var(--g-radius-panel); outline: none; font-family: var(--g-font); line-height: var(--g-leading); transform-origin: var(--radix-popover-content-transform-origin);
+}
+/* A posição é a referência da opção ativa. */
+.rola { position: relative; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.painel[data-moving] { overflow: hidden; }
+.painel[role="dialog"] { --_alto: 100dvh; }
+.painel[role="listbox"] { width: var(--_largura, var(--radix-popover-trigger-width)); padding: 5px; }
+.solido { border: 1px solid var(--g-border); background: var(--g-raised); color: var(--g-text); box-shadow: var(--g-shadow-float); }
+
+/* Nasce no tamanho do campo e se abre até o do painel. Só o recorte anda: a caixa, o texto e o desfoque ficam parados. A borda negativa deixa a sombra de fora aparecer. */
+.cresce { --espera: var(--g-spring); clip-path: inset(-80px round 80px); transition: clip-path var(--g-spring) var(--g-ease-spring), opacity var(--g-fast) var(--g-ease); }
+.cresce:not([data-pronto]) { clip-path: var(--de); transition: none; }
+.cresce[data-state="closed"] { clip-path: var(--de); opacity: 0; transition: clip-path var(--g-exit) var(--g-ease), opacity var(--g-exit) var(--g-ease-standard); }
+/* Um vidro em cima do próprio campo mostraria o texto dele borrado. O foco continua nele. */
+[data-coberto] { opacity: 0; }
+
+.opcao {
+  display: flex; box-sizing: border-box; width: 100%; min-height: 36px; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-radius: max(calc(8px * var(--g-round)), calc(var(--g-radius-panel) - 5px)); padding: 0 12px;
+  background: transparent; color: var(--g-text); font: inherit; font-size: var(--g-fs-sm); font-variant-numeric: tabular-nums; text-align: start; overflow-wrap: anywhere; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.opcao[aria-selected="true"] { color: var(--g-accent); }
+.opcao[data-active="true"] { background: var(--g-fill); }
+.opcao[aria-disabled="true"] { opacity: .42; cursor: not-allowed; }
+@media (pointer: coarse), (max-width: 640px) { .opcao { min-height: 44px; } }

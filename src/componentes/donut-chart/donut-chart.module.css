@@ -1,0 +1,25 @@
+.raiz { container-type: inline-size; }
+.lados { display: grid; justify-items: center; align-items: center; gap: 20px 28px; }
+.anel { position: relative; max-width: 100%; }
+.anel > svg { display: block; width: 100%; height: auto; }
+/* A borda da mesma cor, com junta redonda, é o que arredonda os cantos. */
+.parte { fill: var(--_cor); stroke: var(--_cor); stroke-width: 4; stroke-linejoin: round; transition: opacity var(--g-fast) var(--g-ease-standard); }
+.inteira, .trilho { fill: none; stroke: var(--_cor, var(--g-surface-2)); }
+.parte[data-longe] { opacity: 0.35; }
+.centro { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; margin: auto; color: var(--g-muted-strong); line-height: 18px; text-align: center; overflow-wrap: anywhere; pointer-events: none; }
+.centro strong { color: var(--g-text); font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: -0.015em; }
+.centro small, .legenda small { font-size: var(--g-fs-xs); }
+.legenda { width: 100%; }
+.legenda button { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 42px; margin: 0; padding: 4px 10px; border: 0; border-radius: var(--g-radius); background: none; color: var(--g-text); font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard); }
+.legenda i { flex: none; box-sizing: border-box; width: 10px; height: 10px; border: 1.5px solid var(--_cor); border-radius: 50%; background: var(--_cor); transition: background-color var(--g-fast) var(--g-ease-standard); }
+.legenda span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.legenda small { display: block; color: var(--g-muted); }
+.legenda em { color: var(--g-muted); font-style: normal; }
+.legenda strong { min-width: 40px; font-weight: 600; text-align: end; }
+.legenda button[data-acesa] { background: var(--g-surface-2); }
+.legenda button[data-oculta] { color: var(--g-muted); }
+.legenda button[data-oculta] i { background: none; }
+.legenda button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+@container (min-width: 380px) { .raiz[data-legenda] .lados { grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); } }
+@media (pointer: coarse) { .legenda button { min-height: 44px; } }
+@media (forced-colors: active) { .legenda i { forced-color-adjust: none; } .legenda button[data-acesa] { outline: 2px solid Highlight; outline-offset: -2px; } }

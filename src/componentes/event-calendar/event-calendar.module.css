@@ -1,0 +1,106 @@
+.agenda { box-sizing: border-box; container-type: inline-size; display: flex; flex-direction: column; min-width: 0; width: 100%; color: var(--g-text); font: var(--g-fs-md)/var(--g-leading) var(--g-font); --_hora: 52px; --_barra: 26px; --_relogio: 56px; }
+[data-tom="accent"] { --_tom: var(--g-accent); }
+[data-tom="success"] { --_tom: var(--g-success); }
+[data-tom="warning"] { --_tom: var(--g-warning); }
+[data-tom="danger"] { --_tom: var(--g-danger); }
+[data-tom="neutral"] { --_tom: var(--g-muted); }
+
+.barra { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 12px; }
+.navegar { display: flex; align-items: center; gap: 4px; }
+.titulo { flex: 1; min-width: 0; font-size: var(--g-fs-lg); font-weight: 600; }
+.titulo::first-letter { text-transform: uppercase; }
+@container (max-width: 620px) { .titulo { order: -1; flex-basis: 100%; } }
+
+.rolagem { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--g-border); border-radius: var(--g-radius-lg); background: var(--g-surface); scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+/* Onde sete dias não cabem legíveis, a semana mostra três por vez e rola de lado; as horas ficam. */
+.dias { display: grid; grid-template-columns: repeat(var(--_dias), minmax(var(--_coluna, 84px), 1fr)); min-width: 0; }
+@container (max-width: 645px) { .rolagem:not([data-mes]) { --_coluna: calc((100cqi - var(--_relogio) - 12px) / 3); } }
+
+.topo, .corpo { display: grid; grid-template-columns: var(--_relogio) minmax(min-content, 1fr); min-width: min-content; }
+.topo { position: sticky; inset-block-start: 0; z-index: 4; border-bottom: 1px solid var(--g-border); background: var(--g-surface); }
+.topo.dias { grid-template-columns: repeat(7, minmax(84px, 1fr)); }
+.topo > :first-child:not(.dia), .canto, .relogio { position: sticky; inset-inline-start: 0; z-index: 3; background: var(--g-surface); }
+.dia { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 4px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.dia b { min-width: 24px; box-sizing: border-box; padding-inline: 4px; border-radius: var(--g-radius-pill); color: var(--g-text); font-size: var(--g-fs-md); font-weight: 600; line-height: 24px; text-align: center; }
+[data-hoje] > b { background: var(--g-action); color: var(--g-on-action); }
+.canto { display: grid; align-items: center; padding: 2px 6px; border-top: 1px solid var(--g-border); color: var(--g-muted); font-size: 11px; line-height: 1.2; text-align: end; }
+.inteiros { position: relative; row-gap: 2px; padding-block: 2px; border-top: 1px solid var(--g-border); }
+.inteiros .casa { grid-row: 1 / -1; margin-block: -2px; }
+
+.relogio { height: calc(var(--_hora) * 24); }
+.relogio span { position: absolute; inset-block-start: calc(var(--_i) * var(--_hora) / 60 - 8px); inset-inline-end: 8px; color: var(--g-muted); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.coluna { position: relative; height: calc(var(--_hora) * 24); border-inline-start: 1px solid var(--g-border); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--_hora) - 1px), var(--g-border) calc(var(--_hora) - 1px) var(--_hora)); }
+.casa { position: relative; border-inline-start: 1px solid var(--g-border); }
+.vaga { display: block; width: 100%; height: var(--_hora); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.casa > .vaga { position: absolute; inset: 0; height: 100%; }
+.vaga:focus-visible { position: relative; outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.casa > .vaga:focus-visible { position: absolute; }
+.agora { position: absolute; inset-inline: 0; inset-block-start: calc(var(--_i) * var(--_hora) / 60); z-index: 2; height: 2px; margin-top: -1px; background: var(--g-danger); pointer-events: none; }
+.agora::before { content: ""; position: absolute; inset-block-start: -3px; inset-inline-start: -4px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+
+.evento, .barraDeDias {
+  box-sizing: border-box; min-width: 0; margin: 0; border: 1px solid var(--g-surface); border-radius: var(--g-radius-sm); overflow: hidden; color: var(--g-text); font: 500 var(--g-fs-xs)/1.35 var(--g-font); text-align: start; cursor: pointer;
+  background: color-mix(in oklab, var(--_tom) 26%, var(--g-surface)); -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
+  /* O cabeçalho dos dias e as horas ficam por cima da grade. */
+  scroll-margin: 96px 8px 8px 64px;
+}
+.evento {
+  container-type: inline-size; position: absolute; z-index: 1; inset-block-start: calc(var(--_i) * var(--_hora) / 60); height: calc((var(--_f) - var(--_i)) * var(--_hora) / 60);
+  inset-inline-start: calc(100% * var(--_c) / var(--_n)); width: calc(100% / var(--_n) - 4px); padding: 3px 6px; display: flex; flex-direction: column;
+}
+.evento[data-curto] { flex-direction: row; gap: 6px; align-items: center; padding-block: 0; }
+.evento .nome { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Só linhas inteiras: o que não cabe vira reticências, e não uma linha fatiada. */
+.evento:not([data-curto]) .nome { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--_l); }
+.evento[data-curto] .nome, .barraDeDias .nome { white-space: nowrap; text-overflow: ellipsis; }
+.hora { flex: none; color: color-mix(in oklab, var(--g-text) 75%, var(--g-surface)); font-weight: 400; font-variant-numeric: tabular-nums; }
+.evento .hora { white-space: nowrap; }
+.evento[data-curto] .hora { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+/* Sem lugar para os dois, fica o título: a posição já diz a hora, e o nome acessível traz os dois. */
+@container (max-width: 90px) { .evento .hora { display: none; } .evento:not([data-curto]) .nome { -webkit-line-clamp: calc(var(--_l) + 1); } }
+@container (max-width: 72px) { .evento .nome { white-space: nowrap; text-overflow: clip; } }
+/* clip, e não hidden: assim o título gruda na ponta à vista quando a grade rola de lado. */
+.barraDeDias { position: relative; overflow: clip; z-index: 1; display: flex; align-items: center; gap: 6px; height: calc(var(--_barra) - 2px); margin-inline: 1px 4px; padding: 0 7px; }
+.barraDeDias .nome { position: sticky; inset-inline-start: 7px; min-width: 0; overflow: hidden; }
+.inteiros .nome { inset-inline-start: calc(var(--_relogio) + 7px); }
+.barraDeDias[data-hora] { background: none; border-color: transparent; }
+.barraDeDias .ponto { flex: none; width: 7px; height: 7px; }
+.evento[data-antes] { border-start-start-radius: 0; border-start-end-radius: 0; }
+.evento[data-depois] { border-end-start-radius: 0; border-end-end-radius: 0; }
+.barraDeDias[data-antes] { border-start-start-radius: 0; border-end-start-radius: 0; }
+.barraDeDias[data-depois] { border-start-end-radius: 0; border-end-end-radius: 0; margin-inline-end: 0; }
+.borda { position: absolute; inset-inline: 0; inset-block-end: 0; height: 7px; cursor: ns-resize; }
+.bordaLateral { position: absolute; inset-block: 0; inset-inline-end: 0; width: 8px; cursor: ew-resize; }
+[data-fixo] > :is(.borda, .bordaLateral) { display: none; }
+
+:is(.evento, .barraDeDias, .mais):focus-visible { z-index: 3; outline: 2px solid var(--g-focus); outline-offset: 0; }
+:is(.evento, .barraDeDias)[data-pego] { z-index: 3; border-color: var(--_tom); background: color-mix(in oklab, var(--_tom) 38%, var(--g-surface)); box-shadow: var(--g-shadow-float); }
+:is(.evento, .barraDeDias)[aria-busy] { opacity: 0.6; cursor: progress; }
+.agenda[data-arrastando] { user-select: none; -webkit-user-select: none; }
+.agenda[data-arrastando="mover"] * { cursor: grabbing; }
+.agenda[data-arrastando="fim"] .evento { cursor: ns-resize; }
+.agenda[data-arrastando="fim"] .barraDeDias { cursor: ew-resize; }
+
+.semana { min-width: min-content; grid-template-rows: 32px repeat(3, var(--_barra)) minmax(24px, auto); }
+.semana + .semana { border-top: 1px solid var(--g-border); }
+.semana .casa { grid-row: 1 / -1; }
+.semana .casa:first-child { border-inline-start: 0; }
+.semana .casa b { position: relative; display: inline-block; box-sizing: border-box; min-width: 24px; margin: 4px; padding-inline: 4px; border-radius: var(--g-radius-pill); font-size: var(--g-fs-xs); font-weight: 600; line-height: 24px; text-align: center; pointer-events: none; }
+.semana .casa[data-fora] b { color: var(--g-muted); font-weight: 400; }
+.semana .casa[data-fora] { background: color-mix(in oklab, var(--g-bg) 50%, var(--g-surface)); }
+.mais { position: relative; z-index: 1; grid-row: 5; justify-self: start; min-height: 22px; margin: 0 4px 2px; padding: 0 6px; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted); font: 500 var(--g-fs-xs)/22px var(--g-font); cursor: pointer; }
+
+.rolagem[data-lista] { padding: 4px 8px 12px; }
+.data { padding: 14px 12px 4px; color: var(--g-muted); font-size: var(--g-fs-sm); font-weight: 600; }
+.data::first-letter { text-transform: uppercase; }
+.data[data-hoje] { color: var(--g-accent); }
+.ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--_tom); }
+.vazia { margin: 0; padding: 48px 16px; color: var(--g-muted); text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .vaga:hover { background: color-mix(in oklab, var(--g-accent) 7%, transparent); }
+  :is(.evento, .barraDeDias:not([data-hora])):hover:not([data-pego]) { background: color-mix(in oklab, var(--_tom) 34%, var(--g-surface)); }
+  .barraDeDias[data-hora]:hover:not([data-pego]), .mais:hover { background: var(--g-surface-2); color: var(--g-text); }
+}
+/* A altura de um evento é a duração dele, então não chega sempre a 44 px. A vista de lista tem linhas inteiras. */
+@media (pointer: coarse) { .agenda { --_hora: 72px; --_barra: 34px; } .evento { --_l: var(--_lt) !important; } .borda { height: 14px; } .bordaLateral { width: 16px; } .mais { min-height: 32px; } }
+@media (forced-colors: active) { .evento, .barraDeDias { border-color: CanvasText; } :is(.evento, .barraDeDias)[data-pego] { border-color: Highlight; } .agora { background: Highlight; } }

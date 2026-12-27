@@ -1,0 +1,27 @@
+.raiz { display: grid; grid-template-columns: minmax(0, 1fr); color: var(--g-text); font-family: var(--g-font); line-height: var(--g-leading); overflow-wrap: anywhere; }
+.raiz[data-disabled] :is(.cabeca, .pe) { opacity: .5; }
+.cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.cabeca > label { min-width: 0; font-size: var(--g-fs-sm); font-weight: 500; }
+.marca { flex: none; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.controle { min-width: 0; }
+/* Um controle puro do navegador ganha o desenho dos campos da casa. */
+.controle > :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select) {
+  box-sizing: border-box; width: 100%; min-height: var(--g-control-h); padding: 0 12px; border: 1px solid var(--g-control-border); border-radius: var(--g-radius); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-field)/var(--g-leading) var(--g-font);
+  transition: border-color var(--g-fast) var(--g-ease-standard);
+}
+.controle > textarea { padding-block: 10px; resize: vertical; }
+.controle > select { padding-inline-end: 34px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--g-muted) 50% 58%, transparent 58%), linear-gradient(-45deg, transparent 50%, var(--g-muted) 50% 58%, transparent 58%); background-position: right 16px center, right 11px center; background-size: 6px 6px; background-repeat: no-repeat; }
+[dir="rtl"] .controle > select { background-position: left 11px center, left 16px center; }
+.controle > ::placeholder, .controle[data-placeholder] > select { color: var(--g-muted); opacity: 1; }
+.controle > :is(input, textarea, select):focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.controle > :disabled { opacity: .5; cursor: not-allowed; }
+.raiz[data-invalid] > .controle > :is(input, textarea, select) { border-color: var(--g-danger); }
+.pe { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: var(--g-fs-xs); }
+.mensagem { flex: 1; min-width: 0; color: var(--g-muted); }
+.linha { display: flex; gap: 6px; padding-top: 6px; }
+.linha > svg { flex: none; width: 14px; height: 14px; margin-top: calc((1lh - 14px) / 2); }
+.linha[data-tone="error"] { color: var(--g-danger); }
+.linha[data-tone="success"] { color: var(--g-success); }
+.conta { flex: none; padding-top: 6px; color: var(--g-muted); font-variant-numeric: tabular-nums; }
+.conta[data-state="over"] { color: var(--g-danger); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .raiz:not([data-invalid]) > .controle > :is(input, textarea, select):hover:not(:disabled) { border-color: color-mix(in oklab, var(--g-muted) 70%, var(--g-control-border)); } }

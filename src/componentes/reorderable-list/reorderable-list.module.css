@@ -1,0 +1,11 @@
+.lista { position: relative; display: grid; gap: 8px; box-sizing: border-box; width: 100%; margin: 0; padding: 0; list-style: none; color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.item { position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 56px; padding: 8px 16px 8px 8px; border: 1px solid var(--g-border); border-radius: calc(var(--g-radius) + 2px * var(--g-round)); background: var(--g-surface); transition: border-color var(--g-fast) var(--g-ease-standard), box-shadow var(--g-fast) var(--g-ease-standard), background-color var(--g-fast) var(--g-ease-standard); }
+.item[data-pego] { z-index: 1; border-color: var(--g-accent); background: var(--g-raised); box-shadow: var(--g-shadow-float); }
+.alca { display: grid; flex: none; place-items: center; box-sizing: border-box; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: var(--g-radius-sm); background: none; color: var(--g-muted-strong); cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.alca:active { cursor: grabbing; }
+.alca:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -1px; }
+.texto { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.texto > strong { font-weight: 500; }
+.texto > small { color: var(--g-muted); font-size: var(--g-fs-xs); }
+@media (hover: hover) and (pointer: fine) { .alca:hover { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .alca { width: 44px; height: 44px; } }

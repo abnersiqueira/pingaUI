@@ -1,0 +1,12 @@
+/* Toque: encolhe rápido e volta na mola. A escala vem primeiro: applyTheme mantém só ela durante a troca de tema. */
+.toque {
+  transition-property: scale, background-color, border-color, color, opacity;
+  transition-duration: var(--g-spring), var(--g-fast), var(--g-fast), var(--g-fast), var(--g-fast);
+  transition-timing-function: var(--g-ease-spring), var(--g-ease-standard), var(--g-ease-standard), var(--g-ease-standard), var(--g-ease-standard);
+  scale: 1;
+}
+/* Quem abre uma camada responde só com cor: ela se posiciona pelo tamanho dele. */
+.toque:active:not(:disabled, [aria-disabled="true"], [aria-haspopup], [role="combobox"]) {
+  scale: var(--g-press);
+  transition-duration: var(--g-instant), var(--g-fast), var(--g-fast), var(--g-fast), var(--g-fast);
+}

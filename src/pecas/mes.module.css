@@ -1,0 +1,22 @@
+/* --_casa: o lado de um dia. */
+.mes { --_casa: 40px; width: 100%; font: var(--g-fs-sm)/1 var(--g-font); font-variant-numeric: tabular-nums; }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.semana > [role="columnheader"] { display: grid; place-items: center; height: 32px; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.semana > [role="gridcell"] { position: relative; display: grid; place-items: center; height: var(--_casa); }
+.dias[data-rumo] { animation: chega var(--g-spring) var(--g-ease) backwards; }
+@keyframes chega { from { opacity: 0; translate: calc(14px * var(--_rumo) * var(--g-shift)) 0; } }
+.dias[data-rumo="1"] { --_rumo: 1; }
+.dias[data-rumo="-1"] { --_rumo: -1; }
+.mes button {
+  position: relative; display: grid; place-items: center; box-sizing: border-box; width: min(100%, calc(var(--_casa) - 4px)); aspect-ratio: 1; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--g-text); font: inherit;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color var(--g-fast) var(--g-ease-standard), color var(--g-fast) var(--g-ease-standard);
+}
+.mes button[data-fora] { color: var(--g-muted); }
+.mes button:disabled { color: var(--g-muted); opacity: 0.5; cursor: default; }
+.mes button[aria-current] { font-weight: 600; }
+.mes button[aria-current]::after { content: ""; position: absolute; bottom: 5px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.mes button:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.mes [aria-selected="true"] > button { background: var(--g-action); color: var(--g-on-action); }
+@media (hover: hover) and (pointer: fine) { .mes [role="gridcell"]:not([aria-selected="true"]) > button:not(:disabled):hover { background: var(--g-fill); } }
+@media (pointer: coarse) { .mes { --_casa: 44px; } .mes button { width: 100%; } }
+@media (forced-colors: active) { .mes [aria-selected="true"] > button { outline: 2px solid Highlight; outline-offset: -2px; } }

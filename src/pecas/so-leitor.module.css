@@ -1,0 +1,2 @@
+/* Texto só para o leitor de tela. Um lugar para todas as peças: repetido em cada uma, custava mais de 1 KB. */
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

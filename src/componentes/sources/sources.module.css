@@ -1,0 +1,55 @@
+.raiz { position: relative; min-width: 0; }
+:is(.raiz, .painel, .citacao, .mais):focus-visible, .cabeca:has(:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: 2px; }
+
+.numero {
+  box-sizing: border-box; display: inline-flex; min-width: 1.7em; max-width: var(--g-sources-citation-width, 15em); padding: 0;
+  border: 1px solid transparent; border-radius: var(--g-sources-citation-radius, calc(6px * var(--g-round))); background: var(--g-accent-soft); color: var(--g-accent);
+  font: 600 var(--g-sources-citation-size, 11px)/1.5 var(--g-font);
+}
+.numero > span { position: relative; z-index: 1; flex: 1; overflow: hidden; padding: 0 0.4em; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.citacao { position: relative; margin-inline: 3px 1px; vertical-align: 0.15em; cursor: pointer; user-select: none; }
+.citacao[hidden] { display: none; }
+/* Tracejada: há algo a saber desta fonte antes de confiar nela. */
+.citacao:is([data-status="forbidden"], [data-status="unavailable"], [data-status="outdated"]) { border: 1px dashed currentColor; }
+.citacao[aria-expanded="true"] { border-color: transparent; background: var(--g-accent); color: var(--g-bg); }
+
+.raiz > .lista[data-appearance] { padding: 6px; border-radius: var(--g-sources-radius, var(--g-radius-lg)); }
+* + .lista { margin-block-start: 16px; }
+.lista ol { margin: 0; padding: 0; list-style: none; }
+.rotulo, .origem, .situacao { color: var(--g-muted); font-size: var(--g-fs-sm); }
+.rotulo { padding: 6px 10px 4px; }
+.mais, .titulo { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+.mais { width: 100%; min-height: 36px; padding: 0 10px; border-radius: var(--g-radius-sm); color: var(--g-accent); }
+
+.cabeca { position: relative; display: flex; align-items: start; gap: 10px; padding: 8px 10px; border-radius: var(--g-radius-sm); }
+.cabeca > .numero { flex: none; margin-block-start: 1px; }
+.texto { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 550; }
+.texto > div { font-weight: 400; }
+.titulo:focus-visible { outline: none; }
+/* A linha inteira abre a fonte. */
+.titulo::after { content: ""; position: absolute; inset: 0; }
+.titulo > svg { margin-inline-start: 4px; vertical-align: -0.15em; color: var(--g-muted); }
+.situacao { display: flex; gap: 6px; margin-block-start: 2px; }
+.situacao > svg { margin-block-start: 0.2em; }
+.situacao[data-situacao="outdated"] > svg { color: var(--g-warning); }
+.trecho { margin: 2px 10px 10px; padding: 8px 12px; border-radius: var(--g-radius-sm); background: var(--g-fill); font-size: var(--g-fs-sm); overflow-wrap: anywhere; white-space: pre-line; }
+
+.painel[role] {
+  position: fixed; z-index: var(--g-z-menu); inset: 0 auto auto 0; margin: 0; padding: 8px; overflow: auto;
+  width: min(var(--g-sources-panel-width, 360px), 100vw - 16px); max-height: min(var(--g-sources-panel-height, 420px), var(--_cabe, 100vh));
+  border-radius: var(--g-radius-panel); transition: var(--g-enter) var(--g-ease); transition-property: opacity, translate;
+}
+@starting-style { .painel[role] { opacity: 0; translate: 0 calc(-4px * var(--g-shift)); } }
+.fechar { --_x: 28px; position: absolute; inset: 10px 10px auto auto; background: none; }
+.painel .cabeca { padding-inline-end: 40px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .citacao[aria-expanded="false"]:hover { background: var(--g-accent-soft-hover); }
+  .cabeca:has(.titulo):hover, .mais:hover { background: var(--g-surface-2); }
+}
+@media (pointer: coarse) {
+  /* 44 px em volta da citação. O texto dela fica por cima (z-index): entre duas próximas, o toque direto sempre acerta. */
+  .citacao::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: 44px; translate: -50% -50%; }
+  .cabeca, .mais { min-height: 44px; }
+  .fechar { --_x: 44px; inset: 4px 4px auto auto; }
+}

@@ -1,0 +1,11 @@
+.raiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g-space-2); color: var(--g-muted-strong); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.topo { display: flex; justify-content: space-between; gap: var(--g-space-3); }
+.nome { min-width: 0; overflow-wrap: anywhere; }
+.valor { flex: none; display: flex; align-items: center; gap: 6px; color: var(--g-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.valor svg { color: var(--g-success); clip-path: inset(0); animation: desenhar var(--g-spring) var(--g-ease); }
+.trilho { height: 6px; border-radius: var(--g-radius-pill); background: color-mix(in oklab, var(--g-text) 16%, transparent); overflow: hidden; }
+.trilho > span { display: block; height: 100%; border-radius: inherit; background: var(--g-action); transition: width var(--g-spring-slow) var(--g-ease-spring), background-color var(--g-enter) var(--g-ease); }
+.raiz[data-done] .trilho > span { background: var(--g-success); }
+@keyframes desenhar { from { clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: reduce) { .trilho > span { transition-duration: 0s; } .valor svg { animation: none; } }
+@media (forced-colors: active) { .trilho { outline: 1px solid CanvasText; } .trilho > span { forced-color-adjust: none; background: Highlight !important; } }

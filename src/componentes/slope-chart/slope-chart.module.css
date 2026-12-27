@@ -1,0 +1,16 @@
+.momento { position: absolute; top: 0; translate: -50% 0; color: var(--g-muted); white-space: nowrap; }
+.linha, .textos { transition: opacity var(--g-fast) var(--g-ease-standard); }
+.linha { --_cor: color-mix(in oklab, var(--g-text) 42%, var(--g-surface)); }
+.linha :is(line, .fio) { fill: none; stroke: var(--_cor); stroke-width: 2; stroke-linecap: round; transition: stroke var(--g-fast) var(--g-ease-standard); }
+.linha .fio { stroke-width: 1; opacity: 0.6; }
+.linha circle { fill: var(--_cor); stroke: var(--g-bg); stroke-width: 2; paint-order: stroke; }
+.linha:is([data-ativa], [data-destaque]) { --_cor: var(--g-accent); }
+.linha[data-longe] { --_cor: color-mix(in oklab, var(--g-text) 42%, var(--g-surface)); opacity: 0.25; }
+.textos { color: var(--g-muted-strong); }
+.textos > span { position: absolute; display: flex; align-items: baseline; gap: 8px; translate: 0 -50%; line-height: 20px; white-space: nowrap; }
+.textos em { min-width: 0; overflow: hidden; font-style: normal; text-overflow: ellipsis; }
+.textos strong { color: var(--g-text); font-weight: 500; }
+.textos small { display: inline-flex; align-items: center; color: var(--g-muted); font-size: var(--g-fs-xs); }
+.textos:is([data-destaque], [data-ativa]) em { color: var(--g-text); }
+.textos[data-ativa] em { color: var(--g-accent); }
+.textos[data-longe] { opacity: 0.35; }

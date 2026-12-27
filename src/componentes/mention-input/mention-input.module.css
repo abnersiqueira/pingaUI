@@ -1,0 +1,23 @@
+.caixa { position: relative; display: grid; box-sizing: border-box; min-width: 0; border: 1px solid var(--g-control-border); border-radius: var(--g-radius); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/22px var(--g-font); transition: border-color var(--g-fast) var(--g-ease-standard); }
+.caixa:has(> textarea:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+.caixa[data-disabled] { opacity: .5; }
+.area, .espelho { box-sizing: border-box; width: 100%; min-height: calc(var(--_min) * 22px + 24px); max-height: calc(var(--_max) * 22px + 24px); margin: 0; padding: 12px 14px; border: 0; font: inherit; letter-spacing: inherit; text-align: start; white-space: pre-wrap; overflow-wrap: break-word; scrollbar-width: thin; }
+.area { position: absolute; inset: 0; display: block; height: 100%; background: none; color: transparent; caret-color: var(--g-accent); resize: none; outline: 0; overflow-y: auto; }
+.area::placeholder { color: var(--g-muted); opacity: 1; }
+.area::selection { background: color-mix(in oklab, var(--g-accent) 30%, transparent); }
+.area:disabled { cursor: not-allowed; }
+.espelho { overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
+/* Só cor e sombra: qualquer largura a mais tiraria o texto de baixo do cursor. */
+.ficha { border-radius: calc(6px * var(--g-round)); background: var(--g-fill); box-shadow: 0 0 0 2px var(--g-fill); color: var(--g-accent); }
+.ancora { display: inline-block; width: 0; height: 22px; vertical-align: bottom; }
+.lista { --_largura: min(272px, calc(100vw - 16px)); }
+.opcao { justify-content: flex-start; gap: 10px; padding: 6px 8px; }
+.opcao.opcao[aria-selected="true"] { color: inherit; }
+.figura { display: grid; flex: none; place-items: center; width: 28px; color: var(--g-muted); }
+.nome { display: grid; flex: 1; min-width: 0; line-height: 1.35; }
+.nome > span { font-weight: 500; }
+.nome > small { overflow: hidden; color: var(--g-muted-strong); font-size: var(--g-fs-xs); text-overflow: ellipsis; white-space: nowrap; }
+.membros { flex: none; color: var(--g-muted-strong); font-size: var(--g-fs-xs); }
+@media (pointer: coarse), (max-width: 640px) { .caixa { font-size: 16px; } }
+@media (hover: hover) and (pointer: fine) { .caixa:hover:not([data-disabled]) { border-color: color-mix(in oklab, var(--g-muted) 70%, var(--g-control-border)); } }
+@media (forced-colors: active) { .area { color: CanvasText; } .espelho { color: transparent; } .ficha { outline: 1px solid CanvasText; } }

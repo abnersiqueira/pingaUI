@@ -1,0 +1,41 @@
+/* Em repouso a barra não tem cor nenhuma. O material vem de src/pecas/vidro.module.css. */
+.bar { --_y: 1; --_alta: 56px; display: flex; align-items: center; gap: var(--g-sticky-bar-gap, 12px); box-sizing: border-box; min-width: 0; min-height: calc(var(--g-sticky-bar-height, var(--_alta)) + var(--_borda, 0px)); padding: 0 var(--g-sticky-bar-padding, 16px); font: 400 var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.bar.bar { position: sticky; z-index: var(--g-z-bar); }
+.bar[data-size="compact"] { --_alta: 48px; }
+.bar:where([data-side="top"]) { top: 0; }
+.bar:where([data-side="bottom"]) { --_y: -1; bottom: 0; }
+/* Encostada na tela de um celular com recorte. */
+.bar[data-edge][data-side="top"] { --_borda: env(safe-area-inset-top, 0px); padding-top: var(--_borda); }
+.bar[data-edge][data-side="bottom"] { --_borda: env(safe-area-inset-bottom, 0px); padding-bottom: var(--_borda); }
+/* De ponta a ponta: só o lado do conteúdo tem linha e sombra. */
+.bar.bar::before { border-width: 0 0 1px; box-shadow: 0 calc(3px * var(--_y)) 14px color-mix(in oklab, var(--g-scrim) 30%, transparent); }
+.bar.bar[data-side="bottom"]::before { border-width: 1px 0 0; }
+.bar.bar[data-tone]::before { border-color: transparent; }
+
+.start, .end { flex: none; display: flex; align-items: center; gap: 8px; }
+/* Sem espaço, a situação desce para baixo do título. As duas linhas cabem na altura da barra. */
+.text { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
+.title { min-width: 0; margin: 0; overflow: hidden; color: inherit; font: 600 var(--g-sticky-bar-title-size, 15px)/20px var(--g-font); letter-spacing: -0.01em; text-overflow: ellipsis; white-space: nowrap; }
+.title[aria-hidden] { opacity: 0; translate: 0 calc(6px * var(--g-shift)); transition: opacity var(--g-exit) var(--g-ease-standard), translate var(--g-exit) var(--g-ease-standard); }
+.bar[data-titled] .title { opacity: 1; translate: 0 0; transition-duration: var(--g-enter); }
+.heading { margin: 0; padding: 4px var(--g-sticky-bar-padding, 16px) 12px; color: var(--g-text); font: 700 var(--g-sticky-bar-heading-size, var(--g-fs-3xl))/var(--g-leading-title) var(--g-font); letter-spacing: -0.022em; overflow-wrap: anywhere; text-wrap: balance; }
+
+.bar { --_tom: var(--g-accent); }
+.bar[data-tone="success"] { --_tom: var(--g-success); }
+.bar[data-tone="warning"] { --_tom: var(--g-warning); }
+.bar[data-tone="danger"] { --_tom: var(--g-danger); }
+.status { min-width: 0; overflow: hidden; color: var(--_tom); font: 500 var(--g-fs-sm)/16px var(--g-font); text-overflow: ellipsis; white-space: nowrap; }
+.status:empty { position: absolute; }
+.bar[data-tone="warning"] .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 7px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+/* A forma também muda: lisa, com um ponto junto ao texto, dupla. Em andamento, um trecho que corre. */
+.line { position: absolute; inset: auto 0 0; overflow: hidden; border-bottom: 2px solid var(--_tom); pointer-events: none; }
+.bar[data-side="bottom"] .line { inset: 0 0 auto; }
+.line[data-tone="danger"] { border-bottom: 3px double var(--_tom); }
+.line[data-tone="busy"] { height: 2px; border: 0; background: color-mix(in oklab, var(--_tom) 28%, transparent); }
+/* Laço registrado em docs/regras-de-interface.md: só enquanto algo está de fato em andamento. */
+.line[data-tone="busy"]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 32%; background: var(--_tom); animation: correr 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes correr { from { transform: translateX(-100%); } to { transform: translateX(313%); } }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .line[data-tone="busy"] { height: 0; border-bottom: 2px dotted var(--_tom); background: none; }
+  .line[data-tone="busy"]::before { content: none; animation: none; }
+}

@@ -1,0 +1,16 @@
+/* A dica que acompanha o ponteiro em todo gráfico. A posição vem do gráfico, por transform; o resto é daqui. */
+.dica {
+  position: absolute; z-index: var(--g-z-tip); top: 0; left: 0; --x: 0px; --y: 4px; display: grid; width: max-content; max-width: min(260px, 100%); gap: 2px; padding: 8px 12px; border-radius: var(--g-radius);
+  font: var(--g-fs-sm)/var(--g-leading) var(--g-font); font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.dica.dica { transition: opacity var(--g-fast) var(--g-ease), translate var(--g-spring) var(--g-ease-spring), scale var(--g-spring) var(--g-ease-spring), transform calc(var(--g-fast) * var(--g-shift)) var(--g-ease); }
+.dica > * { margin: 0; }
+.linha > i { flex: none; width: 9px; height: 9px; border-radius: 2.5px; background: var(--_cor); }
+.linha > i[data-linha] { width: 12px; height: 2px; }
+.titulo, .nota { color: var(--g-muted); font-size: var(--g-fs-xs); }
+.linha { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.linha[data-dim] .valor { color: var(--g-muted); font-weight: 400; }
+.nome { min-width: 0; flex: 1; overflow: hidden; color: var(--g-muted); text-overflow: ellipsis; white-space: nowrap; }
+.linha[data-active] .nome { color: inherit; }
+.valor { flex: none; margin-inline-start: auto; padding-inline-start: 8px; font-weight: 500; white-space: nowrap; }
+.forte { font-weight: 500; }

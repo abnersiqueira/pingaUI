@@ -1,0 +1,58 @@
+/* Uma coluna de linhas. O que separa é o espaço e o peso do texto, não uma caixa por ajuste. */
+.painel.painel {
+  --_l: var(--g-control-panel-row, 48px); --_x: 36px;
+  box-sizing: border-box; width: 100%; max-width: var(--g-control-panel-width, 320px); padding: var(--g-control-panel-padding, 8px); overflow: hidden auto; overscroll-behavior: contain;
+  font: 400 var(--g-fs-sm)/1.4 var(--g-font); outline: none;
+}
+/* Flutuando, quem está em volta não tem largura. */
+.painel[data-weight] { width: var(--g-control-panel-width, 320px); max-width: calc(100vw - 20px); max-height: var(--radix-popover-content-available-height); }
+/* Há mais embaixo: a linha cortada some aos poucos, atrás de uma seta. Não ocupa altura. */
+.painel[data-more] { scroll-padding-bottom: 32px; }
+.mais { display: none; }
+[data-more] > .mais { position: sticky; z-index: 1; bottom: calc(-1 * var(--g-control-panel-padding, 8px)); display: grid; place-items: end center; height: 40px; margin: -40px -8px 0; padding-bottom: 4px; box-sizing: border-box; background: linear-gradient(transparent, var(--g-raised) 60%); color: var(--g-muted); pointer-events: none; }
+/* Crescendo ou encolhendo: a barra de rolagem não pisca. */
+.painel[data-moving] { overflow: hidden; }
+/* Quem chega já nasce legível: a troca nunca passa por um quadro vazio. */
+.face:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); transition: opacity var(--g-enter) var(--g-ease-standard), translate var(--g-spring) var(--g-ease-spring); }
+@starting-style { .face { opacity: .5; translate: calc(-12px * var(--g-shift)) 0; } .secao { translate: calc(12px * var(--g-shift)) 0; } }
+
+.linha { position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: var(--_l); padding-inline: 8px; border-radius: var(--g-radius-sm); }
+.nome { flex: 999 1 96px; display: flex; align-items: center; gap: 10px; align-self: stretch; box-sizing: border-box; min-height: var(--_l); padding: 6px 16px 6px 0; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: start; -webkit-tap-highlight-color: transparent; }
+/* Sem controle ao lado, a seta fica na mesma borda que as chaves. */
+.nome:last-child { padding-inline-end: 0; }
+.alvo:not([data-locked]) .nome { cursor: pointer; }
+.nome:focus-visible, .opcao:has(:focus-visible) { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.icone, .seta, .visto { flex: none; color: var(--g-muted); }
+.icone { display: grid; width: 20px; place-items: center; }
+.icone svg { width: 18px; height: 18px; }
+.texto { flex: 1; display: grid; overflow-wrap: anywhere; }
+.rotulo { font-weight: 500; }
+.valor { display: flex; gap: 5px; color: var(--g-muted); font-size: var(--g-fs-xs); font-variant-numeric: tabular-nums; }
+.valor > :is(svg, [data-spinning]) { --_giro: 10px; flex: none; align-self: flex-start; margin-top: 3px; }
+.valor[data-status="failed"] { color: var(--g-danger); }
+.alvo:active { background: var(--g-fill); }
+@media (hover: hover) and (pointer: fine) { .alvo:hover:not([data-locked]) { background: var(--g-fill); } }
+
+/* As peças da casa, sem o rótulo e o valor que a linha já escreve. */
+.chave[aria-disabled], .opcao[data-locked] { opacity: .5; cursor: default; }
+/* Misto: o botão para no meio, e o texto diz. */
+.chave > span > span { transition: translate var(--g-fast) var(--g-ease-standard); }
+.chave[data-mixed] > span > span { translate: 9px 0; }
+[data-abre] + .chave::before { content: ""; width: 1px; height: 20px; background: var(--g-border); }
+.faixa.faixa { flex: 1 0 148px; width: auto; }
+.faixa :is([data-cabeca], [data-marca]) { display: none; }
+/* Misto: sem trecho preenchido, que diria um valor. */
+.mista { --_cheio: transparent; }
+.escolha.escolha { flex: 1 1 auto; width: auto; }
+
+/* Na lista, a situação fica em cima das opções. */
+.lista > .texto { padding-inline: 8px; }
+.opcao { cursor: pointer; }
+.opcao input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.opcao:has(:checked), .visto { color: var(--g-accent); }
+input:not(:checked) ~ .visto { visibility: hidden; }
+
+.topo { display: flex; align-items: center; gap: 4px; min-height: var(--_l); padding-inline: 0 8px; }
+.titulo { font-weight: 600; font-size: var(--g-fs-md); }
+@media (pointer: coarse) { .painel.painel { --_x: 44px; --_l: max(44px, var(--g-control-panel-row, 48px)); } .escolha { margin-block: 4px; } }
+@media (prefers-reduced-motion: reduce) { .valor > [data-spinning] { animation: none; } }

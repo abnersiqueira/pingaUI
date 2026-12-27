@@ -1,0 +1,21 @@
+.raiz { box-sizing: border-box; min-width: 0; overflow: hidden; border: 1px solid var(--g-border); border-radius: var(--g-radius-panel); background: var(--g-surface); color: var(--g-text); font: var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.topo { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 48px; padding: 7px 14px 7px 18px; border-bottom: 1px solid var(--g-border); }
+.topo > svg { flex: none; color: var(--g-muted); }
+.nome { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.lingua { flex: none; color: var(--g-muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.lingua::before { content: "·"; margin-inline-end: 8px; }
+.copiar { flex: none; margin-inline-start: auto; }
+.pre { margin: 0; padding: 18px; overflow: auto; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; scrollbar-width: thin; }
+.pre:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; border-radius: var(--g-radius-sm); }
+.pre[data-recolhe] { box-sizing: content-box; padding-block: 18px 0; overflow: hidden auto; overflow: hidden; mask-image: linear-gradient(#000 calc(100% - 34px), transparent); }
+.mais { display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; width: 100%; min-height: 40px; margin: 0; padding: 0 16px; border: 0; border-top: 1px solid var(--g-border); background: none; color: var(--g-muted-strong); font: 500 var(--g-fs-xs) var(--g-font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mais:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; }
+.mais > svg { transition: rotate var(--g-spring) var(--g-ease-spring); }
+.mais[aria-expanded="true"] > svg { rotate: 180deg; }
+@media (hover: hover) and (pointer: fine) { .mais:hover { background: var(--g-fill); color: var(--g-text); } }
+@media (pointer: coarse) { .mais { min-height: 44px; } }
+.pedaco::highlight(pinga-code-comment) { color: var(--g-muted); }
+.pedaco::highlight(pinga-code-string) { color: var(--pinga-code-string); }
+.pedaco::highlight(pinga-code-number) { color: var(--pinga-code-number); }
+.pedaco::highlight(pinga-code-keyword) { color: var(--pinga-code-keyword); }
+.pedaco::highlight(pinga-code-function) { color: var(--pinga-code-function); }

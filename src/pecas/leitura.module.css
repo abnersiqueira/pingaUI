@@ -1,0 +1,5 @@
+.casas { display: inline-flex; max-width: 100%; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.casa { display: inline-block; height: 1.2em; overflow: hidden; }
+.rolo { display: block; transition: transform var(--g-spring-slow) var(--g-ease-spring); }
+.rolo i { display: block; height: 1.2em; font-style: normal; }
+.letra { white-space: pre; }

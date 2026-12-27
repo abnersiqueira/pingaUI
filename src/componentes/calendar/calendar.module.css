@@ -1,0 +1,5 @@
+.raiz { box-sizing: border-box; width: 100%; max-width: 330px; color: var(--g-text); font-family: var(--g-font); }
+.topo { display: flex; align-items: center; margin-bottom: 4px; }
+.topo h2 { flex: 1; min-width: 0; margin: 0; padding-inline-start: 12px; font: 500 var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.topo [aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.raiz [role="rowgroup"] { --_casa: 46px; }

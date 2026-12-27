@@ -1,0 +1,11 @@
+.vazio {
+  box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; padding: var(--g-space-8) 18px; min-height: 213px;
+  color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); text-align: center;
+}
+.vazio:focus { outline: none; }
+.vazio:focus-visible { outline: 2px solid var(--g-focus); outline-offset: -2px; border-radius: var(--g-radius); }
+.icone { display: grid; margin-bottom: var(--g-space-3); }
+.titulo { width: 100%; margin: 0; font: 500 var(--g-fs-md)/var(--g-leading) var(--g-font); }
+.descricao { width: 100%; max-width: 288px; margin: 4px 0 0; color: var(--g-muted-strong); }
+.line { display: block; overflow-wrap: anywhere; }
+.acao { margin-top: 18px; max-width: 100%; }

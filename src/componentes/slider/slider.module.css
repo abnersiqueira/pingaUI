@@ -1,0 +1,24 @@
+.raiz { display: grid; box-sizing: border-box; width: 100%; min-width: 0; color: var(--g-text); font: 400 var(--g-fs-sm)/var(--g-leading) var(--g-font); }
+.cabeca { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.rotulo { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.valor { flex: none; margin-inline-start: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.valor > i { margin-inline: 4px; color: var(--g-muted); font-style: normal; font-weight: 400; }
+/* Ocupa a linha do rótulo sem crescer com ela. */
+.voltar {
+  position: relative; flex: none; margin-block: -3px; padding: 2px 8px; border: 0; border-radius: var(--g-radius-pill); background: var(--g-fill); color: var(--g-muted-strong); font: 500 var(--g-fs-xs)/1.4 var(--g-font); cursor: pointer; touch-action: manipulation;
+  transition: opacity var(--g-enter) var(--g-ease);
+}
+.voltar::before { content: ""; position: absolute; inset: -4px 0; }
+.voltar:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 1px; }
+@starting-style { .voltar { opacity: 0; } }
+.corpo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.corpo > .faixa { grid-area: 1 / 2; }
+.ponta { display: grid; color: var(--g-muted); }
+.ponta:first-child { margin-inline-end: 8px; }
+.ponta:not(:first-child) { grid-area: 1 / 3; margin-inline-start: 8px; }
+.marcas { position: relative; grid-area: 2 / 2; height: 17px; margin-inline: 11px; color: var(--g-muted); font-size: var(--g-fs-xs); line-height: 17px; }
+.marcas > span { position: absolute; inset-inline-start: calc(var(--_em) * 100%); translate: -50% 0; white-space: nowrap; }
+[dir="rtl"] .marcas > span { translate: 50% 0; }
+.marcas > [data-on] { color: var(--g-text); }
+@media (hover: hover) and (pointer: fine) { .voltar:hover { color: var(--g-text); } }
+@media (pointer: coarse) { .voltar::before { inset: -10px 0; } }

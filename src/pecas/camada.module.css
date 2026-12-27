@@ -1,0 +1,18 @@
+/* Camadas (janela, aviso) entram e saem por transição, para partir de onde estão quando alguém muda de ideia no meio.
+   O Radix só espera a saída quando há um @keyframes. Este não muda nada na tela e dura --espera, a saída mais longa da peça. */
+@keyframes espera { to { --g-espera: 1; } }
+/* !important: o Radix grava pointer-events no style, e a camada que sai seguraria o clique. */
+.espera[data-state="closed"] { animation: espera var(--espera, var(--g-enter)) linear; pointer-events: none !important; }
+
+/* Menu, painel e dica nascem do lado de quem os chamou e voltam para lá. --x e --y dizem de onde vêm. */
+.flutua {
+  --x: 0px; --y: -6px; --espera: var(--g-exit); translate: 0 0; scale: 1;
+  transition: opacity var(--g-fast) var(--g-ease), translate var(--g-spring) var(--g-ease-spring), scale var(--g-spring) var(--g-ease-spring);
+}
+/* De um gatilho direto a outro, a próxima só aparece, sem percorrer nada. */
+.flutua[data-instant] { --g-shift: 0; }
+.flutua[data-side="top"] { --y: 6px; }
+.flutua[data-side="left"] { --x: 6px; --y: 0px; }
+.flutua[data-side="right"] { --x: -6px; --y: 0px; }
+.flutua[data-state="closed"] { opacity: 0; translate: calc(var(--x) * .5 * var(--g-shift)) calc(var(--y) * .5 * var(--g-shift)); scale: calc(1 - .02 * var(--g-shift)); transition-duration: var(--g-exit); transition-timing-function: var(--g-ease-standard); }
+@starting-style { .flutua:not([data-state="closed"]) { opacity: 0; translate: calc(var(--x) * var(--g-shift)) calc(var(--y) * var(--g-shift)); scale: calc(1 - .05 * var(--g-shift)); } }
