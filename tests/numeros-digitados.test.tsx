@@ -272,9 +272,9 @@ describe("NumberField: o separador", () => {
 describe("milhar em todo número da mesma frase", () => {
   it("BillingPrice: o preço riscado tem ponto como o preço", () => {
     const { container, rerender } = render(<BillingPrice amount={1200} was={1500} currency="R$" />);
-    expect(container.querySelector("del")).toHaveTextContent("R$1.500");
+    expect(container.querySelector("del")).toHaveTextContent("R$ 1.500");
     rerender(<BillingPrice amount={1200.5} was={1500.5} decimals={2} currency="R$" />);
-    expect(container.querySelector("del")).toHaveTextContent("R$1.500,50");
+    expect(container.querySelector("del")).toHaveTextContent("R$ 1.500,50");
   });
   it("UsageMeter: limite, livre e o texto do leitor de tela", () => {
     const { container } = render(<UsageMeter label="Mensagens" limit={20000} decimals={0} unit="msgs" segments={[{ id: "a", label: "Enviadas", value: 12500 }]} />);

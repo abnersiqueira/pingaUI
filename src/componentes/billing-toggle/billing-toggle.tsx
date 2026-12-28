@@ -25,7 +25,7 @@ export interface BillingToggleProps {
   className?: string;
 }
 
-const DEFAULT_OPTIONS: BillingToggleOption[] = [{ value: "monthly", label: "Mensal" }, { value: "yearly", label: "Anual", badge: "Economize 20%" }];
+const DEFAULT_OPTIONS: BillingToggleOption[] = [{ value: "monthly", label: "Mensal" }, { value: "yearly", label: "Anual" }];
 
 export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS, label = "Período de cobrança", size = "md", className }: BillingToggleProps) {
   const lugar = useRef<DOMRect | null>(null), parada = options.some(o => o.value === value) ? value : options[0]?.value;
@@ -53,20 +53,21 @@ export interface BillingPriceProps {
   /** O preço de antes, riscado. */
   was?: number;
   decimals?: number;
+  /** O que será cobrado, embaixo do preço: "R$ 2.868 cobrados uma vez por ano". */
+  note?: string;
   className?: string;
 }
 
-export function BillingPrice({ amount, currency = "R$", period, was, decimals = 0, className }: BillingPriceProps) {
+export function BillingPrice({ amount, currency = "R$", period, was, decimals = 0, note, className }: BillingPriceProps) {
   const dinheiro = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   return (
-    <span className={juntar(styles.preco, className)}>
-      <span className={styles.valor}><span className={styles.moeda}>{currency}</span><Numero texto={dinheiro(amount)} valor={amount} /></span>
-      {was !== undefined || period ? (
-        <span className={styles.lado}>
-          {was !== undefined ? <del><span className={leitor.srOnly}>antes </span>{currency}{dinheiro(was)}</del> : null}
-          {period ? <span>{period}</span> : null}
-        </span>
-      ) : null}
+    <span className={juntar(styles.preco, className)} aria-live="polite" aria-atomic="true">
+      <span className={styles.linha}>
+        <span className={styles.valor}>{currency}{"\u00a0"}<Numero texto={dinheiro(amount)} valor={amount} /></span>
+        {period ? <span>{period}</span> : null}
+        {was !== undefined ? <del><span className={leitor.srOnly}>antes </span>{currency}{"\u00a0"}{dinheiro(was)}</del> : null}
+      </span>
+      {note ? <span className={styles.nota}>{note}</span> : null}
     </span>
   );
 }

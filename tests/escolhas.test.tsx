@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
-import { BillingToggle, Checkbox, ChipGroup, Combobox, histogram, MorphSelect, MultiSelect, RadioCards, RangeHistogramSlider, Rating, RulerSlider, SegmentedControl, Slider, ToggleGroup, ToggleGroupItem } from "../src";
+import { BillingPrice, BillingToggle, Checkbox, ChipGroup, Combobox, histogram, MorphSelect, MultiSelect, RadioCards, RangeHistogramSlider, Rating, RulerSlider, SegmentedControl, Slider, ToggleGroup, ToggleGroupItem } from "../src";
 
 const pessoa = userEvent.setup();
 const abc = ["a", "b", "c"].map(value => ({ value, label: value.toUpperCase() }));
@@ -49,6 +49,13 @@ for (const [nome, papel, peca] of [
   expect(screen.getByRole(papel, { name: "C" })).toHaveFocus();
   await pessoa.tab();
   expect(screen.getByText("depois")).toHaveFocus();
+});
+
+it("BillingPrice: preço, período, preço de antes e nota, com ponto de milhar em todos", () => {
+  const { container, rerender } = render(<BillingPrice amount={1200} was={1500} period="por mês" note="R$ 14.400 por ano" />);
+  expect(container.firstElementChild).toHaveTextContent("R$ 1.200por mêsantes R$ 1.500R$ 14.400 por ano");
+  rerender(<BillingPrice amount={0} was={0} />);
+  expect(container.firstElementChild).toHaveTextContent("R$ 0antes R$ 0");
 });
 
 it("RadioCards: vai no formulário, pula o desligado e diz por que ele está assim", async () => {

@@ -1,6 +1,6 @@
 # BillingToggle
 
-Alterna mensal e anual, com preço que rola.
+Alterna mensal e anual, com o total cobrado e a economia junto do preço.
 
 <!-- busca: cobrança, preço, anual -->
 <!-- grupo: Escolhas -->
@@ -11,15 +11,17 @@ import { BillingPrice, BillingToggle } from "pingaui";
 import { useState } from "react";
 
 export default function Exemplo() {
-  const [periodo, setPeriodo] = useState("monthly");
+  const [periodo, setPeriodo] = useState("monthly"), anual = periodo === "yearly";
   return (
-    <div style={{ display: "grid", gap: 16, justifyItems: "center" }}>
+    <div style={{ display: "grid", gap: 16, justifyItems: "start" }}>
       <BillingToggle value={periodo} onValueChange={setPeriodo} />
-      <BillingPrice amount={periodo === "monthly" ? 299 : 239} period="por mês" />
+      <BillingPrice amount={anual ? 239 : 299} was={anual ? 299 : undefined} period="por mês" note={anual ? "R$ 2.868 cobrados uma vez por ano, R$ 720 a menos" : "Cobrado todo mês. No anual, R$ 720 a menos por ano"} />
     </div>
   );
 }
 ```
+
+O `BillingToggle` só diz o período, e um só pode comandar vários planos. Em cada `BillingPrice`, `was` mostra o preço de antes e `note` diz quanto será cobrado de uma vez. Para pôr a economia no controle, use `badge` na opção.
 
 ## Propriedades
 ### BillingToggleOption
@@ -48,4 +50,5 @@ export default function Exemplo() {
 | `period` | `string` | – |
 | `was` | `number` | – |
 | `decimals` | `number` | `0` |
+| `note` | `string` | – |
 | `className` | `string` | – |
